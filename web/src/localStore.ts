@@ -1,15 +1,18 @@
 import { content, resolvePattern, resolveRecipe } from '../../src/content.mjs';
 import { getLibraryRecord, libraryCardText } from './kpopLibrary';
+import { validateCharacterSnapshot } from './characters';
+import type { CharacterSnapshot } from './characters';
 
 type PatternRecipe = { version: string; topicId: string; patternId: string; choices: Record<string, string>; artId: string };
 type BranchRecipe = { version: string; topicId: string; branchId: string; artId: string };
 type LibraryRecipe = { version: string; topicId: string; libraryId: string; artId: string };
-type Recipe = PatternRecipe | BranchRecipe | LibraryRecipe;
+type CharacterPostRecipe = PatternRecipe & { character: CharacterSnapshot };
+type Recipe = PatternRecipe | BranchRecipe | LibraryRecipe | CharacterPostRecipe;
 export const presets = ['zoom', 'slide', 'pop', 'type-on', 'party', 'spotlight'] as const;
 export type Preset = typeof presets[number];
 type StoredPost = { postId: string; recipe: Recipe; createdAt: number; seeded: boolean; animation?: { version: 1; preset: Preset } };
 type State = { posts: StoredPost[]; likes: string[]; replies: Record<string, string[]> };
-export type Post = StoredPost & { topicId: string; artId: string; patternId?: string; branchId?: string; libraryId?: string; text: string; liked: boolean; likeCount: number; replies: { reactionId: string; text: string }[] };
+export type Post = StoredPost & { topicId: string; artId: string; patternId?: string; branchId?: string; libraryId?: string; character?: CharacterSnapshot; text: string; liked: boolean; likeCount: number; replies: { reactionId: string; text: string }[] };
 const KEY = 'meme-garden-prototype-v1';
 const replyText = new Map(content.replies.map(reply => [reply.id, reply.text]));
 
@@ -27,12 +30,17 @@ function resolve(value: unknown): { recipe: Recipe; text: string } | null {
     if (!record || !topic?.art.includes(v.artId)) return null;
     return { recipe: { version: content.version, topicId: 'kpop', libraryId: record.id, artId: v.artId }, text: libraryCardText(record) };
   }
-  if (Object.keys(v).sort().join(',') !== 'artId,choices,patternId,topicId,version' || typeof v.version !== 'string' || typeof v.topicId !== 'string' || typeof v.patternId !== 'string' || typeof v.artId !== 'string') return null;
+  const keys = Object.keys(v).sort().join(',');
+  if ((keys !== 'artId,choices,patternId,topicId,version' && keys !== 'artId,character,choices,patternId,topicId,version') || typeof v.version !== 'string' || typeof v.topicId !== 'string' || typeof v.patternId !== 'string' || typeof v.artId !== 'string') return null;
   if (!content.topics.find(t => t.id === v.topicId)?.art.includes(v.artId)) return null;
   if (v.topicId === 'kpop' && (v.choices as Record<string, string>)?.member !== v.artId) return null;
+  const character = 'character' in v ? validateCharacterSnapshot(v.character) : undefined;
+  if ('character' in v && !character) return null;
   const text = resolvePattern(v.version, v.topicId, v.patternId, v.choices);
   if (!text) return null;
-  return { recipe: { version: v.version, topicId: v.topicId, patternId: v.patternId, choices: { ...(v.choices as Record<string, string>) }, artId: v.artId }, text };
+  // The post stores an immutable snapshot of the character recipe, so later
+  // edits or deletion of the library artifact never change this post.
+  return { recipe: { version: v.version, topicId: v.topicId, patternId: v.patternId, choices: { ...(v.choices as Record<string, string>) }, artId: v.artId, ...(character ? { character } : {}) }, text };
 }
 function seeds(): State {
   const posts = content.topics.flatMap(topic => topic.branches.map((branch, i) => ({ postId: `seed-${branch.id}`, recipe: { version: content.version, topicId: topic.id, branchId: branch.id, artId: branch.artId ?? topic.art[i % topic.art.length] }, createdAt: i, seeded: true })));
@@ -74,7 +82,7 @@ export function getPosts(): Post[] {
   const state = read();
   return state.posts.map(p => ({ ...p, ...p.recipe, text: resolve(p.recipe)!.text, liked: state.likes.includes(p.postId), likeCount: Number(state.likes.includes(p.postId)), replies: (state.replies[p.postId] ?? []).map(id => ({ reactionId: id, text: replyText.get(id)! })) }));
 }
-export function addPost(recipe: PatternRecipe, preset: Preset = 'zoom'): string {
+export function addPost(recipe: PatternRecipe & { character?: CharacterSnapshot }, preset: Preset = 'zoom'): string {
   if (!presets.includes(preset)) throw new Error('Choose an approved animation.');
   const resolved = resolve(recipe);
   if (!resolved || !('patternId' in resolved.recipe)) throw new Error('Choose an approved sentence and illustration.');
