@@ -1,0 +1,86 @@
+import { content, resolvePattern, resolveRecipe } from '../../src/content.mjs';
+
+type PatternRecipe = { version: string; topicId: string; patternId: string; choices: Record<string, string>; artId: string };
+type BranchRecipe = { version: string; topicId: string; branchId: string; artId: string };
+type Recipe = PatternRecipe | BranchRecipe;
+type StoredPost = { postId: string; recipe: Recipe; createdAt: number; seeded: boolean };
+type State = { posts: StoredPost[]; likes: string[]; replies: Record<string, string[]> };
+export type Post = StoredPost & { topicId: string; artId: string; patternId?: string; branchId?: string; text: string; liked: boolean; likeCount: number; replies: { reactionId: string; text: string }[] };
+const KEY = 'meme-garden-prototype-v1';
+const replyText = new Map(content.replies.map(reply => [reply.id, reply.text]));
+
+function resolve(value: unknown): { recipe: Recipe; text: string } | null {
+  const branch = resolveRecipe(value);
+  if (branch) {
+    const text = content.topics.find(t => t.id === branch.topicId)?.branches.find(b => b.id === branch.branchId)?.text;
+    return text ? { recipe: branch, text } : null;
+  }
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const v = value as Record<string, unknown>;
+  if (Object.keys(v).sort().join(',') !== 'artId,choices,patternId,topicId,version' || typeof v.version !== 'string' || typeof v.topicId !== 'string' || typeof v.patternId !== 'string' || typeof v.artId !== 'string') return null;
+  if (!content.topics.find(t => t.id === v.topicId)?.art.includes(v.artId)) return null;
+  const text = resolvePattern(v.version, v.topicId, v.patternId, v.choices);
+  if (!text) return null;
+  return { recipe: { version: v.version, topicId: v.topicId, patternId: v.patternId, choices: { ...(v.choices as Record<string, string>) }, artId: v.artId }, text };
+}
+function seeds(): State {
+  const posts = content.topics.flatMap(topic => topic.branches.map((branch, i) => ({ postId: `seed-${branch.id}`, recipe: { version: content.version, topicId: topic.id, branchId: branch.id, artId: topic.art[i % topic.art.length] }, createdAt: i, seeded: true })));
+  return { posts, likes: [], replies: {} };
+}
+function read(): State {
+  let raw: string | null;
+  try { raw = localStorage.getItem(KEY); } catch { throw new Error('Local storage is unavailable. Your garden could not be loaded.'); }
+  if (raw === null) { const initial = seeds(); write(initial); return initial; }
+  try {
+    const data: unknown = JSON.parse(raw);
+    if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error();
+    const state = data as Record<string, unknown>;
+    if (!Array.isArray(state.posts) || !Array.isArray(state.likes) || !state.replies || typeof state.replies !== 'object' || Array.isArray(state.replies)) throw new Error();
+    const ids = new Set<string>();
+    const posts: StoredPost[] = [];
+    for (const item of state.posts) {
+      if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+      const p = item as Record<string, unknown>;
+      const resolved = resolve(p.recipe);
+      if (typeof p.postId !== 'string' || !/^(seed-[a-z0-9-]+|[0-9a-f-]{36})$/.test(p.postId) || ids.has(p.postId) || typeof p.createdAt !== 'number' || !Number.isFinite(p.createdAt) || typeof p.seeded !== 'boolean' || !resolved) continue;
+      if (p.seeded && !seeds().posts.some(seed => seed.postId === p.postId && JSON.stringify(seed.recipe) === JSON.stringify(resolved.recipe))) continue;
+      ids.add(p.postId); posts.push({ postId: p.postId, recipe: resolved.recipe, createdAt: p.createdAt, seeded: p.seeded });
+    }
+    const likes = [...new Set(state.likes.filter((id): id is string => typeof id === 'string' && ids.has(id)))];
+    const replies: Record<string, string[]> = {};
+    for (const [id, list] of Object.entries(state.replies)) if (ids.has(id) && Array.isArray(list)) replies[id] = list.filter((r): r is string => typeof r === 'string' && replyText.has(r)).slice(0, 100);
+    return { posts, likes, replies };
+  } catch { throw new Error('Saved garden data is invalid. Clear this site’s storage to start a new garden.'); }
+}
+function write(state: State) {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { throw new Error('Could not save to this device. Check your browser storage settings.'); }
+}
+export function getPosts(): Post[] {
+  const state = read();
+  return state.posts.map(p => ({ ...p, ...p.recipe, text: resolve(p.recipe)!.text, liked: state.likes.includes(p.postId), likeCount: Number(state.likes.includes(p.postId)), replies: (state.replies[p.postId] ?? []).map(id => ({ reactionId: id, text: replyText.get(id)! })) }));
+}
+export function addPost(recipe: PatternRecipe): void {
+  const resolved = resolve(recipe);
+  if (!resolved || !('patternId' in resolved.recipe)) throw new Error('Choose an approved sentence and illustration.');
+  const state = read();
+  state.posts.push({ postId: crypto.randomUUID(), recipe: resolved.recipe, createdAt: Date.now(), seeded: false });
+  write(state);
+}
+export function toggleLike(postId: string): void {
+  const state = read();
+  if (!state.posts.some(p => p.postId === postId)) throw new Error('This meme is unavailable.');
+  state.likes = state.likes.includes(postId) ? state.likes.filter(id => id !== postId) : [...state.likes, postId];
+  write(state);
+}
+export function addReply(postId: string, reactionId: string): void {
+  const state = read();
+  if (!state.posts.some(p => p.postId === postId) || !replyText.has(reactionId)) throw new Error('Choose an approved reply.');
+  const replies = state.replies[postId] ?? [];
+  if (replies.length >= 100) throw new Error('This meme has reached its reply limit.');
+  state.replies[postId] = [...replies, reactionId]; write(state);
+}
+export function removeOwnPost(postId: string): void {
+  const state = read();
+  if (!state.posts.some(p => p.postId === postId && !p.seeded)) throw new Error('This meme cannot be removed.');
+  state.posts = state.posts.filter(p => p.postId !== postId); state.likes = state.likes.filter(id => id !== postId); delete state.replies[postId]; write(state);
+}

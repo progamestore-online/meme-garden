@@ -1,16 +1,14 @@
-﻿import { useEffect, useState } from 'react';
-import { getPatterns, resolvePattern } from '../../src/content.mjs';
-import type { Topic } from '../../src/content.mjs';
+import { useEffect, useState } from 'react';
+import { content, getPatterns, resolvePattern } from '../../src/content.mjs';
+import { addPost, addReply, getPosts, removeOwnPost, toggleLike } from './localStore';
+import type { Post } from './localStore';
+import { artAssets } from './artAssets';
 
-type Post = { postId: string; topicId: string; branchId?: string; patternId?: string; text: string; artId: string; createdAt: number; seeded: boolean; likeCount: number; replies: { reactionId: string; text: string }[] };
-const replies = [
-  ['haha', 'That made me smile!'], ['wow', 'What a fun idea!'], ['same', 'I can relate!'],
-  ['mood', 'I know that feeling!'], ['fire', 'That is wonderful!'],
-];
+const replies = content.replies.map(reply => [reply.id, reply.text]);
 const label = (id: string) => id.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 
 function Art({ id }: { id: string }) {
-  return <div className={`art art-${id}`} aria-label={`${label(id)} illustration`} role="img">
+  return <div className={`art art-${id}`} aria-label={`${artAssets[id] ?? label(id)} illustration`} role="img">
     <svg viewBox="0 0 200 130" aria-hidden="true">
       {(id === 'cat' || id === 'dog') && <g><ellipse cx="100" cy="78" rx="48" ry="39" fill="#f4b67d"/><path d={id === 'cat' ? 'M62 62 L63 21 L89 44 M111 44 L137 21 L138 62' : 'M64 43 Q36 26 47 83 L64 73 M136 43 Q164 26 153 83 L136 73'} fill="#e59369" stroke="#754937" strokeWidth="4" strokeLinejoin="round"/><circle cx="84" cy="72" r="4" fill="#493a35"/><circle cx="116" cy="72" r="4" fill="#493a35"/><path d="M94 85 Q100 94 106 85" fill="none" stroke="#754937" strokeWidth="4" strokeLinecap="round"/></g>}
       {id === 'pizza' && <g><path d="M42 35 Q100 12 158 35 L100 116 Z" fill="#ffd873" stroke="#cb814d" strokeWidth="6" strokeLinejoin="round"/><path d="M42 35 Q100 12 158 35" fill="none" stroke="#eaa36c" strokeWidth="13" strokeLinecap="round"/><circle cx="85" cy="53" r="8" fill="#e77a69"/><circle cx="116" cy="55" r="8" fill="#e77a69"/><circle cx="100" cy="81" r="8" fill="#e77a69"/></g>}
@@ -20,21 +18,13 @@ function Art({ id }: { id: string }) {
     </svg>
   </div>;
 }
-async function api<T>(path: string, options?: RequestInit): Promise<T> {
-  const response = await fetch(path, { credentials: 'same-origin', ...options });
-  if (!response.ok) {
-    const body = await response.json().catch(() => null) as { error?: string } | null;
-    throw new Error(body?.error || `Request failed (${response.status})`);
-  }
-  return response.json() as Promise<T>;
-}
 export default function MemeComposer() {
-  const [version, setVersion] = useState('');
-  const [topics, setTopics] = useState<Topic[]>([]);
-  const [topicId, setTopicId] = useState('');
-  const [patternId, setPatternId] = useState('');
+  const version = content.version;
+  const topics = content.topics;
+  const [topicId, setTopicId] = useState(topics[0]?.id ?? '');
+  const [patternId, setPatternId] = useState(topics[0]?.patterns[0]?.id ?? '');
   const [choices, setChoices] = useState<Record<string, string>>({});
-  const [artId, setArtId] = useState('');
+  const [artId, setArtId] = useState(topics[0]?.art[0] ?? '');
   const [posts, setPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);
   const [replyPost, setReplyPost] = useState<string | null>(null);
@@ -46,22 +36,14 @@ export default function MemeComposer() {
   const pattern = patterns.find(item => item.id === patternId);
   const selected = Object.fromEntries((pattern?.slots ?? []).map(slot => [slot.id, choices[slot.id] ?? slot.choices[0]?.id]));
   const preview = pattern ? resolvePattern(version, topicId, pattern.id, selected) : null;
-  async function loadPosts() { setPosts(await api<Post[]>('/api/posts')); }
   useEffect(() => {
-    let active = true;
-    Promise.all([api<{ version: string; topics: Topic[] }>('/api/topics'), api<Post[]>('/api/posts')])
-      .then(([data, feed]) => {
-        if (!active) return;
-        setVersion(data.version); setTopics(data.topics); setPosts(feed);
-        const first = data.topics[0];
-        if (first) { setTopicId(first.id); setPatternId(first.patterns[0]?.id ?? ''); setArtId(first.art[0] ?? ''); }
-      }).catch(reason => { if (active) setError(reason instanceof Error ? reason.message : 'Could not load the garden.'); })
-      .finally(() => { if (active) setLoading(false); });
-    return () => { active = false; };
+    try { setPosts(getPosts()); }
+    catch (reason) { setError(reason instanceof Error ? reason.message : 'Could not load the garden.'); }
+    finally { setLoading(false); }
   }, []);
-  async function perform(action: () => Promise<unknown>) {
+  function perform(action: () => void) {
     setBusy(true); setError('');
-    try { await action(); await loadPosts(); }
+    try { action(); setPosts(getPosts()); }
     catch (reason) { setError(reason instanceof Error ? reason.message : 'Something went wrong.'); }
     finally { setBusy(false); }
   }
@@ -81,18 +63,18 @@ export default function MemeComposer() {
         </div>
         <div className="step"><div className="step-title"><span>3</span><h3>Choose your art</h3></div><div className="art-choices">{topic.art.map(art => <button className="art-choice" aria-pressed={artId === art} key={art} onClick={() => setArtId(art)}><Art id={art}/><span>{label(art)}</span></button>)}</div></div>
         <div className="preview"><span className="eyebrow">Your preview</span><div className="preview-content"><Art id={artId}/><p>{preview}</p></div></div>
-        <button className="primary" disabled={busy || !preview || !artId} onClick={() => void perform(() => api('/api/posts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ version, topicId, patternId, choices: selected, artId }) }))}>Post to the garden <span aria-hidden="true">↗</span></button>
+        <button className="primary" disabled={busy || !preview || !artId} onClick={() => perform(() => addPost({ version, topicId, patternId, choices: selected, artId }))}>Post to the garden <span aria-hidden="true">↗</span></button>
       </>}
     </section>
-    <section className="feed" aria-labelledby="feed-heading"><div className="section-heading"><div><span className="eyebrow">Fresh from the garden</span><h2 id="feed-heading">The feed</h2></div><span className="heading-icon" aria-hidden="true">✦</span></div>
+    <section className="feed" aria-labelledby="feed-heading"><div className="section-heading"><div><span className="eyebrow">Saved on this device</span><h2 id="feed-heading">The feed</h2></div><span className="heading-icon" aria-hidden="true">✦</span></div>
       {loading ? <p className="notice" role="status">Loading the garden…</p> : posts.length === 0 && !error ? <p className="notice">The garden is quiet. Plant the first meme!</p> : null}
       {[...posts].sort((a, b) => b.createdAt - a.createdAt).map(post => <article className="post" key={post.postId}>
-        <div className="post-author"><span className="avatar" aria-hidden="true">✿</span><div><strong>{post.seeded ? 'Garden inspiration' : 'Garden friend'}</strong><small>{post.seeded ? 'Fictional seed post' : 'Anonymous creator'}</small></div></div>
+        <div className="post-author"><span className="avatar" aria-hidden="true">✿</span><div><strong>{post.seeded ? 'Garden inspiration' : 'Your meme'}</strong><small>{post.seeded ? 'Fictional example' : 'Saved on this device'}</small></div></div>
         <div className="meme"><Art id={post.artId}/><p>{post.text}</p></div>
         <div className="badges"><span>{label(post.topicId)}</span><span>{label(post.branchId ?? post.patternId ?? 'sentence')}</span><span>{label(post.artId)}</span></div>
-        <div className="post-actions"><button disabled={busy} onClick={() => void perform(() => api(`/api/posts/${post.postId}/like`, { method: 'POST' }))}>👍 <span>{post.likeCount}</span><span className="sr-only"> likes</span></button><button disabled={busy} aria-expanded={replyPost === post.postId} onClick={() => { setReplyPost(replyPost === post.postId ? null : post.postId); setReplyId(replies[0][0]); }}>Reply</button></div>
-        {replyPost === post.postId && <div className="reply-picker"><h3>Pick a reply</h3><div className="chips">{replies.map(([id, text]) => <button className="chip" aria-pressed={replyId === id} key={id} onClick={() => setReplyId(id)}>{text}</button>)}</div><button className="primary" disabled={busy} onClick={() => void perform(async () => { await api(`/api/posts/${post.postId}/reply`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ reactionId: replyId }) }); setReplyPost(null); })}>Send reply</button></div>}
-        {post.replies.length > 0 && <ul className="replies" aria-label="Replies">{post.replies.map((reply, index) => <li key={`${reply.reactionId}-${index}`}><span className="avatar small" aria-hidden="true">✿</span><div><strong>Garden friend</strong><p>{reply.text}</p></div></li>)}</ul>}
+        <div className="post-actions"><button disabled={busy} aria-pressed={post.liked} onClick={() => perform(() => toggleLike(post.postId))}>👍 <span>{post.likeCount}</span><span className="sr-only"> likes</span></button><button disabled={busy} aria-expanded={replyPost === post.postId} onClick={() => { setReplyPost(replyPost === post.postId ? null : post.postId); setReplyId(replies[0][0]); }}>Reply</button>{!post.seeded && <button disabled={busy} aria-label="Remove your meme" onClick={() => perform(() => removeOwnPost(post.postId))}>? Remove</button>}</div>
+        {replyPost === post.postId && <div className="reply-picker"><h3>Pick a reply</h3><div className="chips">{replies.map(([id, text]) => <button className="chip" aria-pressed={replyId === id} key={id} onClick={() => setReplyId(id)}>{text}</button>)}</div><button className="primary" disabled={busy} onClick={() => perform(() => { addReply(post.postId, replyId); setReplyPost(null); })}>Send reply</button></div>}
+        {post.replies.length > 0 && <ul className="replies" aria-label="Replies">{post.replies.map((reply, index) => <li key={`${reply.reactionId}-${index}`}><span className="avatar small" aria-hidden="true">✿</span><div><strong>Your reply</strong><p>{reply.text}</p></div></li>)}</ul>}
       </article>)}
     </section>
   </>;

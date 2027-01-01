@@ -1,14 +1,12 @@
 {
   "name": "promeme-garden",
-  "main": "src/worker.ts",
+  "main": "src/static-worker.ts",
   "compatibility_date": "2026-05-01",
   "assets": {
     "directory": "./web/dist",
     "binding": "ASSETS",
+    "run_worker_first": true,
     "not_found_handling": "single-page-application"
-  },
-  "durable_objects": {
-    "bindings": [{ "name": "GAME", "class_name": "GameDO" }, { "name": "GARDEN", "class_name": "GardenDO" }]
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["GameDO"] }, { "tag": "v2", "new_sqlite_classes": ["GardenDO"] }],
   "routes": [{ "pattern": "meme-garden.progamestore.online/*", "zone_name": "progamestore.online" }]
