@@ -1,15 +1,24 @@
 {
-  "name": "APPNAME",
+  "name": "meme-garden",
   "private": true,
   "packageManager": "pnpm@10.30.3",
-  "engines": { "node": ">=22" },
-  "pnpm": { "onlyBuiltDependencies": ["esbuild"] },
+  "engines": {
+    "node": ">=22"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  },
   "scripts": {
-    "dev": "pnpm --filter @APPNAME/web dev",
-    "build": "pnpm --filter @APPNAME/web build",
-    "preview": "pnpm --filter @APPNAME/web preview",
-    "typecheck": "pnpm --filter @APPNAME/web exec tsc -b",
-    "test": "pnpm --filter @APPNAME/web test",
+    "dev": "pnpm --filter @meme-garden/web dev",
+    "build": "pnpm --filter @meme-garden/web build",
+    "preview": "pnpm --filter @meme-garden/web preview",
+    "typecheck": "pnpm --filter @meme-garden/web exec tsc -b",
+    "test": "pnpm --filter @meme-garden/web test",
     "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.94.0"
   }
 }

@@ -20,7 +20,7 @@ export default function App() {
   const [opponentConnected, setOpponentConnected] = useState(false);
 
   const room = useRooms<ServerMsg, ClientMsg>({
-    gameId: 'APPNAME',
+    gameId: "meme-garden",
     roomId,
     onMessage(msg) {
       if (msg.type === 'state') {
@@ -46,7 +46,7 @@ export default function App() {
   }
 
   return (
-    <GameShell topbar={<GameTopbar title="APPNAME" />}>
+    <GameShell topbar={<GameTopbar title="Meme Garden" />}>
       <GameAuth />
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', gap: '1rem', padding: '2rem' }}>
         {!roomId ? (
@@ -70,7 +70,7 @@ function Lobby({ onCreate, onJoin }: { onCreate: () => void; onJoin: (id: string
 
   return (
     <>
-      <h1 style={{ fontSize: '2rem', fontWeight: 800 }}>APPNAME</h1>
+      <h1 style={{ fontSize: '2rem', fontWeight: 800 }}>Meme Garden</h1>
       <p style={{ color: 'var(--muted)' }}>Multiplayer turn-based game on ProGameStore</p>
       <GameButton variant="primary" size="lg" onClick={onCreate}>Create Room</GameButton>
       <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
