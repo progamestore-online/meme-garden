@@ -1,7 +1,7 @@
 import { artAssets } from './artAssets';
 const label = (id: string) => id.replace(/-/g, ' ');
 export function Art({ id }: { id: string }) {
-  if (/^(?:(?:bp|illit|bm|bts|skz|ive|lsf|aes|aespa|kat|kse|cor|crt|cortis|iu|ch|cha|chungha)-[a-z0-9-]+|iu|chungha)$/.test(id)) return <div className="art" role="img" aria-label={`${label(id)} fan art`}><img src={`/art/kpop/${id}.svg`} alt="" /></div>;
+  if (/^(?:(?:bp|illit|bm|bts|skz|ive|lsf|aes|aespa|kat|kse|cor|crt|cortis|iu|ch|cha|chungha)-[a-z0-9-]+|iu|chungha)$/.test(id)) return <div className="art art-kpop" role="img" aria-label={`${label(id)} fan art`}><img className="art-kpop-bg" src={`/art/kpop/${id}.webp`} alt="" aria-hidden="true" /><img className="art-kpop-img" src={`/art/kpop/${id}.webp`} alt="" /></div>;
   return <div className={`art art-${id}`} aria-label={`${artAssets[id] ?? label(id)} illustration`} role="img">
     <svg viewBox="0 0 200 130" aria-hidden="true">
       {(id === 'cat' || id === 'dog') && <g><ellipse cx="100" cy="78" rx="48" ry="39" fill="#f4b67d"/><path d={id === 'cat' ? 'M62 62 L63 21 L89 44 M111 44 L137 21 L138 62' : 'M64 43 Q36 26 47 83 L64 73 M136 43 Q164 26 153 83 L136 73'} fill="#e59369" stroke="#754937" strokeWidth="4" strokeLinejoin="round"/><circle cx="84" cy="72" r="4" fill="#493a35"/><circle cx="116" cy="72" r="4" fill="#493a35"/><path d="M94 85 Q100 94 106 85" fill="none" stroke="#754937" strokeWidth="4" strokeLinecap="round"/></g>}
