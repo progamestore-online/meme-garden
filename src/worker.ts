@@ -1,5 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import { getOrCreatePlayerId } from './playerSession';
+import { content, getTopics } from './content.ts';
 export { GardenDO } from './GardenDO';
 
 // --- Helpers ---
@@ -159,14 +160,15 @@ export class GameDO extends DurableObject {
 
 interface Env {
   GAME: DurableObjectNamespace;
+  GARDEN: DurableObjectNamespace;
   ASSETS: { fetch: (req: Request) => Promise<Response> };
 }
 
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const sessionHeaders = new Headers();
-    getOrCreatePlayerId(req, sessionHeaders);
-    const response = await routeRequest(req, env);
+    const playerId = getOrCreatePlayerId(req, sessionHeaders);
+    const response = await routeRequest(req, env, playerId);
     const cookie = sessionHeaders.get('Set-Cookie');
     if (!cookie) return response;
     const headers = new Headers(response.headers);
@@ -180,10 +182,15 @@ export default {
   },
 };
 
-async function routeRequest(req: Request, env: Env): Promise<Response> {
+async function routeRequest(req: Request, env: Env, playerId: string): Promise<Response> {
     const url = new URL(req.url);
 
-    // TODO: Route /api/garden/* to GardenDO in Phase 2b.
+    if (url.pathname === '/api/topics' && req.method === 'GET') return Response.json({ version: content.version, topics: getTopics(content.version) });
+    if (url.pathname === '/api/posts' || url.pathname.startsWith('/api/posts/')) {
+      const headers = new Headers(req.headers);
+      headers.set('X-Meme-Garden-Player', playerId);
+      return env.GARDEN.get(env.GARDEN.idFromName('garden')).fetch(new Request(req, { headers }));
+    }
 
     // POST /api/rooms/new — create a room
     if (url.pathname === '/api/rooms/new') {
