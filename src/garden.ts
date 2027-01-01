@@ -1,7 +1,9 @@
-import { content, resolveRecipe } from './content.mjs';
+import { content, resolveRecipe, resolvePattern } from './content.mjs';
 
-type Recipe = { version: string; topicId: string; branchId: string; artId: string };
-type Post = { postId: string; playerId: string; recipe: Recipe; createdAt: number; seeded: boolean; deleted: boolean; likes: string[]; replies: { playerId: string; reactionId: string }[] };
+type BranchRecipe = { version: string; topicId: string; branchId: string; artId: string };
+type PatternRecipe = { version: string; topicId: string; patternId: string; choices: Record<string, string>; artId: string };
+type Recipe = BranchRecipe | PatternRecipe;
+type Post = { postId: string; playerId: string; recipe: Recipe; text?: string; createdAt: number; seeded: boolean; deleted: boolean; likes: string[]; replies: { playerId: string; reactionId: string }[] };
 type Storage = { get<T>(key: string): Promise<T | undefined>; put(key: string, value: unknown): Promise<void> };
 const replies: Record<string, string> = { haha: 'That made me smile!', wow: 'What a fun idea!', same: 'I can relate!', mood: 'I know that feeling!', fire: 'That is wonderful!' };
 
@@ -20,22 +22,34 @@ export class Garden {
   }
 
   async createPost(playerId: string, input: unknown) {
-    const recipe = resolveRecipe(input) as Recipe | null;
+    let recipe: Recipe | null = resolveRecipe(input);
+    let text: string | undefined;
+    if (!recipe && input && typeof input === 'object' && !Array.isArray(input) && Object.keys(input).sort().join(',') === 'artId,choices,patternId,topicId,version') {
+      const value = input as Record<string, unknown>;
+      const topic = content.topics.find(t => t.id === value.topicId);
+      if (typeof value.version === 'string' && typeof value.topicId === 'string' && typeof value.patternId === 'string' && typeof value.artId === 'string' && topic?.art.includes(value.artId)) {
+        const resolved = resolvePattern(value.version, value.topicId, value.patternId, value.choices);
+        if (resolved?.trim()) {
+          text = resolved;
+          recipe = { version: value.version, topicId: value.topicId, patternId: value.patternId, choices: { ...(value.choices as Record<string, string>) }, artId: value.artId };
+        }
+      }
+    }
     if (!recipe) return { status: 400, body: { error: 'Invalid recipe' } };
     const posts = await this.read();
     if (posts.filter(p => p.playerId === playerId).length >= 20) return { status: 429, body: { error: 'Post limit reached' } };
     const postId = crypto.randomUUID();
-    posts.push({ postId, playerId, recipe: { ...recipe }, createdAt: Date.now(), seeded: false, deleted: false, likes: [], replies: [] });
+    posts.push({ postId, playerId, recipe, ...(text === undefined ? {} : { text }), createdAt: Date.now(), seeded: false, deleted: false, likes: [], replies: [] });
     await this.storage.put('posts', posts);
-    return { status: 201, body: { postId } };
+    return { status: 201, body: { postId, ...(text === undefined ? {} : { text }) } };
   }
 
   async getPosts(playerId?: string) {
     const posts = await this.read();
     return posts.filter(p => !p.deleted && (!playerId || p.playerId === playerId)).map(p => {
       const topic = content.topics.find((t: typeof content.topics[number]) => t.id === p.recipe.topicId);
-      const branch = topic?.branches.find((b: { id: string; text: string }) => b.id === p.recipe.branchId);
-      return { postId: p.postId, version: p.recipe.version, topicId: p.recipe.topicId, branchId: p.recipe.branchId, artId: p.recipe.artId, text: branch?.text, createdAt: p.createdAt, seeded: p.seeded, likeCount: p.likes.length, replies: p.replies.map(r => ({ reactionId: r.reactionId, text: replies[r.reactionId] })) };
+      const branch = 'branchId' in p.recipe ? topic?.branches.find(b => b.id === (p.recipe as BranchRecipe).branchId) : undefined;
+      return { postId: p.postId, ...p.recipe, text: p.text ?? branch?.text, createdAt: p.createdAt, seeded: p.seeded, likeCount: p.likes.length, replies: p.replies.map(r => ({ reactionId: r.reactionId, text: replies[r.reactionId] })) };
     });
   }
 

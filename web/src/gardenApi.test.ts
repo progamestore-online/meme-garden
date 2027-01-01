@@ -15,6 +15,27 @@ const call = (path: string, player: string, method = 'GET', body?: unknown) => g
 beforeEach(() => { storage = new MemoryStorage(); garden = new Garden(storage); });
 
 describe('garden API', () => {
+  it('creates and returns a server-resolved pattern post with copied choices', async () => {
+    const recipe = { version: '1', topicId: 'pets', patternId: 'pet-pattern-1', choices: { animal: 'cat', mood: 'napping' }, artId: 'cat' };
+    const result = await garden.createPost('a', recipe);
+    expect(result.status).toBe(201);
+    expect(result.body).toMatchObject({ text: 'My cat is always napping!' });
+    recipe.choices.mood = 'hungry';
+    const posts = await garden.getPosts('a');
+    expect(posts[0]).toMatchObject({ patternId: 'pet-pattern-1', choices: { animal: 'cat', mood: 'napping' }, text: 'My cat is always napping!' });
+  });
+  it('rejects invalid pattern recipes and arbitrary text', async () => {
+    const recipe = { version: '1', topicId: 'pets', patternId: 'pet-pattern-1', choices: { animal: 'cat', mood: 'napping' }, artId: 'cat' };
+    for (const invalid of [
+      { ...recipe, patternId: 'missing' }, { ...recipe, choices: { animal: 'cat', mood: 'missing' } },
+      { ...recipe, choices: { animal: 'cat' } }, { ...recipe, choices: { ...recipe.choices, extra: 'x' } },
+      { ...recipe, text: '<script>' }, { ...recipe, artId: 'pizza' }, { ...recipe, version: '2' },
+      { ...recipe, branchId: 'pet-nap' },
+    ]) expect((await call('/api/posts', 'a', 'POST', invalid)).status).toBe(400);
+    const response = await call('/api/posts', 'a', 'POST', recipe);
+    expect(response.status).toBe(201);
+    expect(await response.json()).toMatchObject({ text: 'My cat is always napping!' });
+  });
   it('resolves every approved branch and compatible art', async () => {
     const topics = getTopics('1')!;
     expect(getTopics('unknown')).toBeNull();
