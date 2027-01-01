@@ -26,6 +26,10 @@ export function resolvePattern(version, topicId, patternId, slotChoices) {
     if (!choice) return null;
     selections.set(slot.id, choice.text);
   }
+  if (topicId === 'kpop') {
+    const member = pattern.slots.find(slot => slot.id === 'member')?.choices.find(choice => choice.id === slotChoices.member);
+    if (!member || member.groupId !== slotChoices.group) return null;
+  }
   return pattern.template.replace(/\{([^{}]+)\}/g, (placeholder, id) => selections.get(id) ?? placeholder);
 }
 

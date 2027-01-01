@@ -1,0 +1,28 @@
+﻿import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import registry from '../../content/kpop-registry.v1.json';
+import { content, resolvePattern } from '../../src/content.mjs';
+
+describe('fictional illustration registry', () => {
+  it('records one original piece per listed member and group with unique files', () => {
+    expect(registry.artworks).toHaveLength(19);
+    const ids = registry.artworks.map(a => a.artId);
+    expect(new Set(ids).size).toBe(19);
+    const images = ids.map(id => readFileSync(new URL(`../public/art/kpop/${id}.svg`, import.meta.url), 'utf8'));
+    expect(new Set(images).size).toBe(19);
+    for (const art of registry.artworks) {
+      expect(art.attribution).toBe('original fictional artwork');
+      expect(art.description).toBeTruthy(); expect(art.styleNotes).toBeTruthy();
+    }
+  });
+  it('allows each full group only with its own group art', () => {
+    const topic = content.topics.find(t => t.id === 'kpop')!;
+    for (const pattern of topic.patterns) for (const group of registry.groups) {
+      const member = pattern.slots.find(s => s.id === 'member')!.choices.find(c => c.groupId === group.id && c.id.endsWith('-group'))!;
+      const choices: Record<string,string> = { group: group.id, member: member.id };
+      if (pattern.slots.some(s => s.id === 'count')) choices.count = '3';
+      expect(resolvePattern('1','kpop',pattern.id,choices)).toBeTruthy();
+      for (const other of registry.groups.filter(g => g.id !== group.id)) expect(resolvePattern('1','kpop',pattern.id,{...choices,group:other.id})).toBeNull();
+    }
+  });
+});

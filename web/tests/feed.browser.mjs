@@ -11,6 +11,11 @@ try {
     await page.goto('http://127.0.0.1:5173');
     const caption = () => page.locator('.scene-caption').innerText();
     await page.locator('.scene-caption').waitFor();
+    await page.getByLabel('Search topics and artists').fill('Yunah');
+    assert.equal(await page.getByRole('button', { name: 'Yunah', exact: true }).count(), 1);
+    await page.getByRole('button', { name: 'Yunah', exact: true }).tap();
+    assert.equal(await page.getByLabel('Search topics and artists').inputValue(), '');
+    await page.getByRole('button', { name: 'All', exact: true }).tap();
     const first = await caption();
     await page.locator('.stage-tap').tap();
     assert.notEqual(await caption(), first, 'stage tap advances');
@@ -33,7 +38,12 @@ try {
     await page.getByLabel('Pause animation').tap();
     assert.equal(await page.locator('.scene.paused').count(), 1);
     await page.getByText('Create', { exact: true }).tap();
+    await page.getByRole('button', { name: /K-pop/ }).first().tap();
     await page.getByRole('button', { name: 'Next', exact: true }).tap();
+    await page.getByRole('button', { name: 'ILLIT', exact: true }).tap();
+    const memberSlot = page.locator('.slot').filter({ has: page.getByRole('heading', { name: 'Choose member' }) });
+    assert.deepEqual(await memberSlot.locator('button').allTextContents(), ['Yunah', 'Minju', 'Moka', 'Wonhee', 'Iroha', 'the whole group']);
+    await memberSlot.getByRole('button', { name: 'Moka' }).tap();
     await page.getByRole('button', { name: 'Next', exact: true }).tap();
     for (const name of ['Zoom', 'Slide', 'Pop', 'Type On', 'Party', 'Spotlight']) {
       await page.getByRole('button', { name, exact: true }).tap();

@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "id": "blackpink",
+      "name": "BLACKPINK",
+      "source": "https://ygfamily.com/en/artists/blackpink/profile",
+      "members": [
+        "Jisoo",
+        "Jennie",
+        "Rosé",
+        "Lisa"
+      ]
+    },
+    {
+      "id": "illit",
+      "name": "ILLIT",
+      "source": "https://beliftlab.com/artist/profile/ILLIT",
+      "members": [
+        "Yunah",
+        "Minju",
+        "Moka",
+        "Wonhee",
+        "Iroha"
+      ]
+    },
+    {
+      "id": "babymonster",
+      "name": "BABYMONSTER",
+      "source": "https://www.ygfamily.com/ko/artists/babymonster/profile",
+      "members": [
+        "Rora",
+        "Pharita",
+        "Asa",
+        "Rami",
+        "Chiquita",
+        "Ruka",
+        "Ahyeon"
+      ]
+    }
+  ],
+  "artworks": [
+    {
+      "artId": "bp-jisoo",
+      "depicts": "Jisoo",
+      "group": "BLACKPINK",
+      "description": "Stylized fictional fan portrait of Jisoo",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Geometric hairstyle 1, #f5b3de background and #783a36 outfit."
+    },
+    {
+      "artId": "bp-jennie",
+      "depicts": "Jennie",
+      "group": "BLACKPINK",
+      "description": "Stylized fictional fan portrait of Jennie",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Geometric hairstyle 2, #f5b3be background and #7a5c37 outfit."
+    },
+    {
+      "artId": "bp-rose",
+      "depicts": "Rosé",
+      "group": "BLACKPINK",
+      "description": "Stylized fictional fan portrait of Rosé",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Geometric hairstyle 3, #f5c7b3 background and #7b7d38 outfit."
+    },
+    {
+      "artId": "bp-lisa",
+      "depicts": "Lisa",
+      "group": "BLACKPINK",
+      "description": "Stylized fictional fan portrait of Lisa",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Geometric hairstyle 4, #f5e7b3 background and #5b8039 outfit."
+    },
+    {
+      "artId": "bp-group",
+      "depicts": "BLACKPINK",
+      "group": "BLACKPINK",
+      "description": "Stylized fictional ensemble scene",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Abstract stage with 4 performer silhouettes."
+    },
+    {
+      "artId": "illit-yunah",
+      "depicts": "Yunah",
+      "group": "ILLIT",
+      "description": "Stylized fictional fan portrait of Yunah",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Geometric hairstyle 5, #edb3f5 background and #823b57 outfit."
+    },
+    {
+      "artId": "illit-minju",
+      "depicts": "Minju",
+      "group": "ILLIT",
+      "description": "Stylized fictional fan portrait of Minju",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Geometric hairstyle 6, #f5b3dc background and #85423c outfit."
+    },
+    {
+      "artId": "illit-moka",
+      "depicts": "Moka",
+      "group": "ILLIT",
+      "description": "Stylized fictional fan portrait of Moka",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Geometric hairstyle 7, #f5b3bc background and #87683d outfit."
+    },
+    {
+      "artId": "illit-wonhee",
+      "depicts": "Wonhee",
+      "group": "ILLIT",
+      "description": "Stylized fictional fan portrait of Wonhee",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Geometric hairstyle 8, #f5c9b3 background and #858a3e outfit."
+    },
+    {
+      "artId": "illit-iroha",
+      "depicts": "Iroha",
+      "group": "ILLIT",
+      "description": "Stylized fictional fan portrait of Iroha",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Geometric hairstyle 9, #f5e9b3 background and #628c3f outfit."
+    },
+    {
+      "artId": "illit-group",
+      "depicts": "ILLIT",
+      "group": "ILLIT",
+      "description": "Stylized fictional ensemble scene",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Abstract stage with 5 performer silhouettes."
+    },
+    {
+      "artId": "bm-rora",
+      "depicts": "Rora",
+      "group": "BABYMONSTER",
+      "description": "Stylized fictional fan portrait of Rora",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Geometric hairstyle 10, #cfb3f5 background and #8f4083 outfit."
+    },
+    {
+      "artId": "bm-pharita",
+      "depicts": "Pharita",
+      "group": "BABYMONSTER",
+      "description": "Stylized fictional fan portrait of Pharita",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Geometric hairstyle 11, #f0b3f5 background and #91415e outfit."
+    },
+    {
+      "artId": "bm-asa",
+      "depicts": "Asa",
+      "group": "BABYMONSTER",
+      "description": "Stylized fictional fan portrait of Asa",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Geometric hairstyle 12, #f5b3da background and #944d43 outfit."
+    },
+    {
+      "artId": "bm-rami",
+      "depicts": "Rami",
+      "group": "BABYMONSTER",
+      "description": "Stylized fictional fan portrait of Rami",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Geometric hairstyle 13, #f5b3ba background and #967644 outfit."
+    },
+    {
+      "artId": "bm-chiquita",
+      "depicts": "Chiquita",
+      "group": "BABYMONSTER",
+      "description": "Stylized fictional fan portrait of Chiquita",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Geometric hairstyle 14, #f5ccb3 background and #919945 outfit."
+    },
+    {
+      "artId": "bm-ruka",
+      "depicts": "Ruka",
+      "group": "BABYMONSTER",
+      "description": "Stylized fictional fan portrait of Ruka",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Geometric hairstyle 15, #f5ecb3 background and #6a9c46 outfit."
+    },
+    {
+      "artId": "bm-ahyeon",
+      "depicts": "Ahyeon",
+      "group": "BABYMONSTER",
+      "description": "Stylized fictional fan portrait of Ahyeon",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Geometric hairstyle 16, #def5b3 background and #479e4d outfit."
+    },
+    {
+      "artId": "bm-group",
+      "depicts": "BABYMONSTER",
+      "group": "BABYMONSTER",
+      "description": "Stylized fictional ensemble scene",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Abstract stage with 7 performer silhouettes."
+    }
+  ]
+}

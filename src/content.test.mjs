@@ -35,6 +35,7 @@ test('every curated pattern combination resolves without placeholders', () => {
     for (const slot of pattern.slots) combinations = combinations.flatMap(selection => slot.choices.map(choice => ({ ...selection, [slot.id]: choice.id })));
     for (const choices of combinations) {
       const sentence = resolvePattern(content.version, topic.id, pattern.id, choices);
+      if (topic.id === 'kpop' && pattern.slots.find(s => s.id === 'member').choices.find(c => c.id === choices.member).groupId !== choices.group) { assert.equal(sentence, null); continue; }
       assert.equal(typeof sentence, 'string');
       assert.doesNotMatch(sentence, /[{}]/);
     }

@@ -21,6 +21,7 @@ function resolve(value: unknown): { recipe: Recipe; text: string } | null {
   const v = value as Record<string, unknown>;
   if (Object.keys(v).sort().join(',') !== 'artId,choices,patternId,topicId,version' || typeof v.version !== 'string' || typeof v.topicId !== 'string' || typeof v.patternId !== 'string' || typeof v.artId !== 'string') return null;
   if (!content.topics.find(t => t.id === v.topicId)?.art.includes(v.artId)) return null;
+  if (v.topicId === 'kpop' && (v.choices as Record<string, string>)?.member !== v.artId) return null;
   const text = resolvePattern(v.version, v.topicId, v.patternId, v.choices);
   if (!text) return null;
   return { recipe: { version: v.version, topicId: v.topicId, patternId: v.patternId, choices: { ...(v.choices as Record<string, string>) }, artId: v.artId }, text };
@@ -53,6 +54,8 @@ function read(): State {
     const likes = [...new Set(state.likes.filter((id): id is string => typeof id === 'string' && ids.has(id)))];
     const replies: Record<string, string[]> = {};
     for (const [id, list] of Object.entries(state.replies)) if (ids.has(id) && Array.isArray(list)) replies[id] = list.filter((r): r is string => typeof r === 'string' && replyText.has(r)).slice(0, 100);
+    // Add new fictional seeds without changing existing saved records.
+    for (const seed of seeds().posts) if (seed.recipe.topicId === 'kpop' && !ids.has(seed.postId)) posts.push(seed);
     return { posts, likes, replies };
   } catch { throw new Error('Saved garden data is invalid. Clear this site’s storage to start a new garden.'); }
 }
