@@ -110,6 +110,33 @@ try {
     await page.getByText('Home', { exact: true }).tap();
     assert.equal(await page.locator('.feed-stage .character-art').count(), 1, 'post snapshot survives delete');
     await page.getByLabel('Remove your meme').tap();
+    // Templates: gallery, casting from celebrity + own character, lines,
+    // preview pause, post, feed playback and remix.
+    await page.getByText('Create', { exact: true }).tap();
+    await page.getByRole('button', { name: 'Browse templates' }).tap();
+    assert.ok(await page.locator('.template-card').count() >= 8, 'template gallery');
+    await page.getByRole('button', { name: 'Chat', exact: true }).tap();
+    assert.equal(await page.locator('.template-card').count(), 2, 'category filter');
+    await page.locator('.template-card').filter({ hasText: 'Group Chat Chaos' }).getByRole('button', { name: 'Use template' }).tap();
+    await page.getByLabel('Search celebrities').fill('Lisa');
+    await page.locator('.template-cast-choices').getByRole('button', { name: /Lisa/ }).first().tap();
+    await page.getByRole('button', { name: /Chat friend 2/ }).tap();
+    await page.getByRole('button', { name: 'My characters', exact: true }).tap();
+    await page.locator('.template-cast-choices button').first().tap();
+    await page.getByRole('button', { name: 'new teaser just dropped!!' }).tap();
+    assert.equal(await page.locator('.templates textarea, .templates input[type=text]').count(), 0, 'no typed template fields');
+    await page.getByRole('button', { name: 'Pause scene' }).tap();
+    assert.equal(await page.locator('.template-preview-stage .template-scene.paused').count(), 1, 'preview pauses');
+    await page.getByRole('button', { name: 'Post template meme' }).tap();
+    assert.equal(await page.locator('.feed-stage .template-scene').count(), 1, 'template plays in feed');
+    assert.match(await page.locator('.post-meta').innerText(), /Template scene/);
+    await page.reload();
+    assert.equal(await page.locator('.feed-stage .template-scene').count(), 1, 'template post persists');
+    await page.getByLabel('Remix template').tap();
+    assert.equal(await page.getByText('Group Chat Chaos').count() >= 1, true, 'remix reopens scene');
+    await page.getByLabel('Back to templates').tap();
+    await page.getByLabel('Close templates').tap();
+    await page.getByLabel('Remove your meme').tap();
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     assert.deepEqual(writes, []);
     await context.close();
