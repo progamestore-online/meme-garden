@@ -1,0 +1,10 @@
+﻿{
+  "version": "1",
+  "topics": [
+    {"id":"pets","label":"Pets","branches":[{"id":"pet-nap","text":"My pet is the champion of naps."},{"id":"pet-snack","text":"My pet heard the snack packet from another room."}],"art":["cat","dog"]},
+    {"id":"food","label":"Food","branches":[{"id":"food-pizza","text":"Pizza night deserves a tiny parade."},{"id":"food-pancake","text":"This pancake stack is reaching for the clouds."}],"art":["pizza","pancake"]},
+    {"id":"school","label":"School","branches":[{"id":"school-pencil","text":"My pencil is ready for a big idea."},{"id":"school-book","text":"This book took my imagination on a trip."}],"art":["pencil","book"]}
+  ],
+  "reactions":[{"id":"like","label":"Thumbs up"},{"id":"heart","label":"Heart"}],
+  "replies":[{"id":"funny","text":"That made me smile!"},{"id":"great","text":"What a fun idea!"}]
+}
