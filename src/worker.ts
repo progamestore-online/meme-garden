@@ -1,4 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
+import { getOrCreatePlayerId } from './playerSession';
+export { GardenDO } from './GardenDO';
 
 // --- Helpers ---
 
@@ -162,7 +164,26 @@ interface Env {
 
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
+    const sessionHeaders = new Headers();
+    getOrCreatePlayerId(req, sessionHeaders);
+    const response = await routeRequest(req, env);
+    const cookie = sessionHeaders.get('Set-Cookie');
+    if (!cookie) return response;
+    const headers = new Headers(response.headers);
+    headers.append('Set-Cookie', cookie);
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+      webSocket: response.webSocket,
+    } as ResponseInit);
+  },
+};
+
+async function routeRequest(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
+
+    // TODO: Route /api/garden/* to GardenDO in Phase 2b.
 
     // POST /api/rooms/new — create a room
     if (url.pathname === '/api/rooms/new') {
@@ -187,5 +208,4 @@ export default {
     }
 
     return env.ASSETS.fetch(req);
-  },
-};
+}
