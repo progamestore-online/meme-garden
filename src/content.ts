@@ -5,3 +5,5 @@ export function getTopics(version: string) {
 }
 
 export { content };
+export { getPatterns, resolvePattern } from './content.mjs';
+export type { Pattern, Topic, Recipe } from './content.mjs';

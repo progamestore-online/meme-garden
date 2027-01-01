@@ -10,6 +10,25 @@ function deepFreeze(value) {
 
 export const content = deepFreeze(data);
 
+export function getPatterns(version, topicId) {
+  if (version !== content.version) return null;
+  return content.topics.find(topic => topic.id === topicId)?.patterns ?? null;
+}
+
+export function resolvePattern(version, topicId, patternId, slotChoices) {
+  const pattern = getPatterns(version, topicId)?.find(item => item.id === patternId);
+  if (!pattern || !slotChoices || typeof slotChoices !== 'object' || Array.isArray(slotChoices)) return null;
+  const keys = Object.keys(slotChoices);
+  if (keys.length !== pattern.slots.length || pattern.slots.some(slot => !Object.hasOwn(slotChoices, slot.id))) return null;
+  const selections = new Map();
+  for (const slot of pattern.slots) {
+    const choice = slot.choices.find(item => item.id === slotChoices[slot.id]);
+    if (!choice) return null;
+    selections.set(slot.id, choice.text);
+  }
+  return pattern.template.replace(/\{([^{}]+)\}/g, (placeholder, id) => selections.get(id) ?? placeholder);
+}
+
 // Recipes are complete approved sentences, not arbitrary concatenated fragments.
 export function resolveRecipe(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;

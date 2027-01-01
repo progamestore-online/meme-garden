@@ -1,10 +1,313 @@
-﻿{
+{
   "version": "1",
   "topics": [
-    {"id":"pets","label":"Pets","branches":[{"id":"pet-nap","text":"My pet is the champion of naps."},{"id":"pet-snack","text":"My pet heard the snack packet from another room."}],"art":["cat","dog"]},
-    {"id":"food","label":"Food","branches":[{"id":"food-pizza","text":"Pizza night deserves a tiny parade."},{"id":"food-pancake","text":"This pancake stack is reaching for the clouds."}],"art":["pizza","pancake"]},
-    {"id":"school","label":"School","branches":[{"id":"school-pencil","text":"My pencil is ready for a big idea."},{"id":"school-book","text":"This book took my imagination on a trip."}],"art":["pencil","book"]}
+    {
+      "id": "pets",
+      "label": "Pets",
+      "branches": [
+        {
+          "id": "pet-nap",
+          "text": "My pet is the champion of naps."
+        },
+        {
+          "id": "pet-snack",
+          "text": "My pet heard the snack packet from another room."
+        }
+      ],
+      "art": [
+        "cat",
+        "dog"
+      ],
+      "patterns": [
+        {
+          "id": "pet-pattern-1",
+          "slots": [
+            {
+              "id": "animal",
+              "choices": [
+                {
+                  "id": "cat",
+                  "text": "cat"
+                },
+                {
+                  "id": "dog",
+                  "text": "dog"
+                }
+              ]
+            },
+            {
+              "id": "mood",
+              "choices": [
+                {
+                  "id": "napping",
+                  "text": "napping"
+                },
+                {
+                  "id": "hungry",
+                  "text": "hungry"
+                },
+                {
+                  "id": "dramatic",
+                  "text": "dramatic"
+                }
+              ]
+            }
+          ],
+          "template": "My {animal} is always {mood}!"
+        },
+        {
+          "id": "pet-pattern-2",
+          "slots": [
+            {
+              "id": "animal",
+              "choices": [
+                {
+                  "id": "cat",
+                  "text": "cat"
+                },
+                {
+                  "id": "dog",
+                  "text": "dog"
+                }
+              ]
+            },
+            {
+              "id": "thing",
+              "choices": [
+                {
+                  "id": "snacks",
+                  "text": "snacks"
+                },
+                {
+                  "id": "attention",
+                  "text": "attention"
+                },
+                {
+                  "id": "zoomies",
+                  "text": "zoomies"
+                }
+              ]
+            }
+          ],
+          "template": "When my {animal} wants {thing}, there's no stopping them."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "label": "Food",
+      "branches": [
+        {
+          "id": "food-pizza",
+          "text": "Pizza night deserves a tiny parade."
+        },
+        {
+          "id": "food-pancake",
+          "text": "This pancake stack is reaching for the clouds."
+        }
+      ],
+      "art": [
+        "pizza",
+        "pancake"
+      ],
+      "patterns": [
+        {
+          "id": "food-pattern-1",
+          "slots": [
+            {
+              "id": "food",
+              "choices": [
+                {
+                  "id": "pizza",
+                  "text": "pizza"
+                },
+                {
+                  "id": "pancakes",
+                  "text": "pancakes"
+                }
+              ]
+            },
+            {
+              "id": "meal",
+              "choices": [
+                {
+                  "id": "breakfast",
+                  "text": "breakfast"
+                },
+                {
+                  "id": "lunch",
+                  "text": "lunch"
+                },
+                {
+                  "id": "dinner",
+                  "text": "dinner"
+                }
+              ]
+            }
+          ],
+          "template": "I could eat {food} for {meal} every single day."
+        },
+        {
+          "id": "food-pattern-2",
+          "slots": [
+            {
+              "id": "food",
+              "choices": [
+                {
+                  "id": "pizza",
+                  "text": "pizza"
+                },
+                {
+                  "id": "pancakes",
+                  "text": "pancakes"
+                }
+              ]
+            },
+            {
+              "id": "feeling",
+              "choices": [
+                {
+                  "id": "tired",
+                  "text": "tired"
+                },
+                {
+                  "id": "happy",
+                  "text": "happy"
+                },
+                {
+                  "id": "hungry",
+                  "text": "hungry"
+                }
+              ]
+            }
+          ],
+          "template": "Nothing hits like {food} when you're {feeling}."
+        }
+      ]
+    },
+    {
+      "id": "school",
+      "label": "School",
+      "branches": [
+        {
+          "id": "school-pencil",
+          "text": "My pencil is ready for a big idea."
+        },
+        {
+          "id": "school-book",
+          "text": "This book took my imagination on a trip."
+        }
+      ],
+      "art": [
+        "pencil",
+        "book"
+      ],
+      "patterns": [
+        {
+          "id": "school-pattern-1",
+          "slots": [
+            {
+              "id": "tool",
+              "choices": [
+                {
+                  "id": "pencil",
+                  "text": "pencil"
+                },
+                {
+                  "id": "book",
+                  "text": "book"
+                }
+              ]
+            },
+            {
+              "id": "verdict",
+              "choices": [
+                {
+                  "id": "underrated",
+                  "text": "underrated"
+                },
+                {
+                  "id": "iconic",
+                  "text": "iconic"
+                },
+                {
+                  "id": "essential",
+                  "text": "essential"
+                }
+              ]
+            }
+          ],
+          "template": "Using a {tool} in class is {verdict}."
+        },
+        {
+          "id": "school-pattern-2",
+          "slots": [
+            {
+              "id": "tool",
+              "choices": [
+                {
+                  "id": "pencil",
+                  "text": "pencil"
+                },
+                {
+                  "id": "book",
+                  "text": "book"
+                }
+              ]
+            },
+            {
+              "id": "action",
+              "choices": [
+                {
+                  "id": "saved",
+                  "text": "saved"
+                },
+                {
+                  "id": "betrayed",
+                  "text": "betrayed"
+                },
+                {
+                  "id": "surprised",
+                  "text": "surprised"
+                }
+              ]
+            }
+          ],
+          "template": "My {tool} just {action} me."
+        }
+      ]
+    }
   ],
-  "reactions":[{"id":"like","label":"Thumbs up"},{"id":"heart","label":"Heart"}],
-  "replies":[{"id":"funny","text":"That made me smile!"},{"id":"great","text":"What a fun idea!"}]
+  "reactions": [
+    {
+      "id": "like",
+      "label": "Thumbs up"
+    },
+    {
+      "id": "heart",
+      "label": "Heart"
+    }
+  ],
+  "replies": [
+    {
+      "id": "haha",
+      "text": "That made me smile!"
+    },
+    {
+      "id": "wow",
+      "text": "What a fun idea!"
+    },
+    {
+      "id": "same",
+      "text": "I can relate!"
+    },
+    {
+      "id": "mood",
+      "text": "I know that feeling!"
+    },
+    {
+      "id": "fire",
+      "text": "That is wonderful!"
+    }
+  ]
 }
