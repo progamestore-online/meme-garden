@@ -1,0 +1,25 @@
+name: Meme Garden Release
+
+on:
+  workflow_run:
+    workflows: [Meme Garden Build]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  actions: read
+  id-token: write
+
+concurrency:
+  group: meme-garden-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >-
+      vars.PGS_TRUSTED_PILOT_ENABLED == 'true' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.id == github.event.repository.id
+    uses: progamestore-online/platform/.github/workflows/pgs-trusted-release.yml@8c276132b8b1b53004fd831f3ed824c5ebfae7b3
