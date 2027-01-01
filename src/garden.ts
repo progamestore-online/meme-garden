@@ -37,9 +37,11 @@ export class Garden {
     }
     if (!recipe) return { status: 400, body: { error: 'Invalid recipe' } };
     const posts = await this.read();
+    const now = Date.now();
+    if (posts.filter(p => p.playerId === playerId && p.createdAt > now - 60_000 && p.createdAt <= now).length >= 3) return { status: 429, body: { error: 'Posting too quickly' } };
     if (posts.filter(p => p.playerId === playerId).length >= 20) return { status: 429, body: { error: 'Post limit reached' } };
     const postId = crypto.randomUUID();
-    posts.push({ postId, playerId, recipe, ...(text === undefined ? {} : { text }), createdAt: Date.now(), seeded: false, deleted: false, likes: [], replies: [] });
+    posts.push({ postId, playerId, recipe, ...(text === undefined ? {} : { text }), createdAt: now, seeded: false, deleted: false, likes: [], replies: [] });
     await this.storage.put('posts', posts);
     return { status: 201, body: { postId, ...(text === undefined ? {} : { text }) } };
   }

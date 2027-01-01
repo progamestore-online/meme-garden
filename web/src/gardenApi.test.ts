@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Garden } from '../../src/garden';
 import { getTopics } from '../../src/content.ts';
 
@@ -13,6 +13,7 @@ let storage: MemoryStorage;
 const call = (path: string, player: string, method = 'GET', body?: unknown) => garden.fetch(new Request(`https://example.test${path}`, { method, ...(body === undefined ? {} : { body: JSON.stringify(body) }) }), player);
 
 beforeEach(() => { storage = new MemoryStorage(); garden = new Garden(storage); });
+afterEach(() => { vi.useRealTimers(); });
 
 describe('garden API', () => {
   it('creates and returns a server-resolved pattern post with copied choices', async () => {
@@ -35,6 +36,33 @@ describe('garden API', () => {
     const response = await call('/api/posts', 'a', 'POST', recipe);
     expect(response.status).toBe(201);
     expect(await response.json()).toMatchObject({ text: 'My cat is always napping!' });
+  });
+  it.each([
+    ['unknown pattern', { patternId: 'missing' }],
+    ['incompatible art', { artId: 'pizza' }],
+    ['unknown choice key', { choices: { animal: 'cat', mood: 'napping', extra: 'x' } }],
+    ['unknown choice value', { choices: { animal: 'cat', mood: 'missing' } }],
+  ])('returns a safe JSON error for %s', async (_description, change) => {
+    const recipe = { version: '1', topicId: 'pets', patternId: 'pet-pattern-1', choices: { animal: 'cat', mood: 'napping' }, artId: 'cat', ...change };
+    const response = await call('/api/posts', 'a', 'POST', recipe);
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ error: 'Invalid recipe' });
+  });
+  it('limits posts per player over a rolling minute, including deleted posts', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2027-01-01T00:00:00Z'));
+    const first = await call('/api/posts', 'a', 'POST', valid);
+    const { postId } = await first.json();
+    expect(first.status).toBe(201);
+    expect((await call(`/api/posts/${postId}`, 'a', 'DELETE')).status).toBe(200);
+    expect((await call('/api/posts', 'a', 'POST', valid)).status).toBe(201);
+    expect((await call('/api/posts', 'a', 'POST', valid)).status).toBe(201);
+    const limited = await call('/api/posts', 'a', 'POST', valid);
+    expect(limited.status).toBe(429);
+    expect(await limited.json()).toEqual({ error: 'Posting too quickly' });
+    expect((await call('/api/posts', 'b', 'POST', valid)).status).toBe(201);
+    vi.advanceTimersByTime(60_000);
+    expect((await call('/api/posts', 'a', 'POST', valid)).status).toBe(201);
   });
   it('resolves every approved branch and compatible art', async () => {
     const topics = getTopics('1')!;
@@ -79,7 +107,11 @@ describe('garden API', () => {
   });
   it('caps posts per player and seeds three fictional posts once', async () => {
     expect((await garden.getPosts()).filter(p => p.seeded)).toHaveLength(3);
-    for (let i = 0; i < 20; i++) expect((await garden.createPost('a', valid)).status).toBe(201);
+    vi.useFakeTimers();
+    for (let i = 0; i < 20; i++) {
+      expect((await garden.createPost('a', valid)).status).toBe(201);
+      vi.advanceTimersByTime(60_000);
+    }
     expect((await garden.createPost('a', valid)).status).toBe(429);
     expect((await garden.getPosts()).filter(p => p.seeded)).toHaveLength(3);
   });
