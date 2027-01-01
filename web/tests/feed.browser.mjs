@@ -45,6 +45,14 @@ try {
     assert.deepEqual(await memberSlot.locator('button').allTextContents(), ['Yunah', 'Minju', 'Moka', 'Wonhee', 'Iroha', 'the whole group']);
     await memberSlot.getByRole('button', { name: 'Moka' }).tap();
     await page.getByRole('button', { name: 'Next', exact: true }).tap();
+    const artSearch = page.getByLabel('Search illustrations');
+    await artSearch.fill('Jisoo');
+    await page.locator('.art-choices').getByRole('button', { name: /Jisoo/ }).tap();
+    assert.match(await page.locator('.preview-stage .scene-caption').innerText(), /BLACKPINK.*Jisoo/);
+    await artSearch.fill('Moka');
+    await page.locator('.art-choices').getByRole('button', { name: /Moka/ }).tap();
+    assert.match(await page.locator('.preview-stage .scene-caption').innerText(), /ILLIT.*Moka/);
+    await artSearch.fill('');
     for (const name of ['Zoom', 'Slide', 'Pop', 'Type On', 'Party', 'Spotlight']) {
       await page.getByRole('button', { name, exact: true }).tap();
       assert.equal(await page.getByRole('button', { name, exact: true }).getAttribute('aria-pressed'), 'true');
@@ -56,6 +64,20 @@ try {
     assert.equal(await page.locator('.preset-spotlight').count(), 1);
     await page.getByLabel('Remove your meme').tap();
     assert.equal(await page.getByText('✿ Your meme').count(), 0);
+    await page.getByText('Create', { exact: true }).tap();
+    await page.getByRole('button', { name: 'Next', exact: true }).tap();
+    await page.getByRole('button', { name: /^Idea 9:/ }).tap();
+    await page.getByRole('button', { name: 'Stray Kids', exact: true }).tap();
+    await page.getByRole('button', { name: 'FELIX', exact: true }).tap();
+    await page.getByRole('button', { name: 'Next', exact: true }).tap();
+    await page.getByLabel('Search illustrations').fill('FELIX');
+    await page.locator('.art-choices').getByRole('button', { name: /FELIX/ }).tap();
+    assert.equal(await page.locator('.preview-stage img').getAttribute('src'), '/art/kpop/skz-felix.svg');
+    await page.getByRole('button', { name: 'Next', exact: true }).tap();
+    await page.getByRole('button', { name: 'Post to garden' }).tap();
+    await page.reload();
+    assert.match(await page.locator('.scene-caption').innerText(), /FELIX.*Stray\s*Kids/);
+    await page.getByLabel('Remove your meme').tap();
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     assert.deepEqual(writes, []);
     await context.close();

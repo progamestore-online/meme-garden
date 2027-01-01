@@ -37,6 +37,51 @@
         {
           "id": "kpop-seed-8",
           "text": "My playlist is in its happy era."
+        },
+        {
+          "id": "kpop-bts-seed",
+          "text": "Celebrating BTS with a little fan excitement!",
+          "artId": "bts-group"
+        },
+        {
+          "id": "kpop-skz-seed",
+          "text": "Celebrating Stray Kids with a little fan excitement!",
+          "artId": "skz-group"
+        },
+        {
+          "id": "kpop-ive-seed",
+          "text": "Celebrating IVE with a little fan excitement!",
+          "artId": "ive-group"
+        },
+        {
+          "id": "kpop-lsf-seed",
+          "text": "Celebrating LE SSERAFIM with a little fan excitement!",
+          "artId": "lsf-group"
+        },
+        {
+          "id": "kpop-aes-seed",
+          "text": "Celebrating aespa with a little fan excitement!",
+          "artId": "aes-group"
+        },
+        {
+          "id": "kpop-kse-seed",
+          "text": "Celebrating KATSEYE with a little fan excitement!",
+          "artId": "kse-group"
+        },
+        {
+          "id": "kpop-crt-seed",
+          "text": "Celebrating CORTIS with a little fan excitement!",
+          "artId": "crt-group"
+        },
+        {
+          "id": "kpop-iu-seed",
+          "text": "My fan playlist has a little space for IU.",
+          "artId": "iu-iu"
+        },
+        {
+          "id": "kpop-ch-seed",
+          "text": "My fan playlist has a little space for CHUNG HA.",
+          "artId": "ch-chungha"
         }
       ],
       "art": [
@@ -58,7 +103,57 @@
         "bm-ahyeon",
         "bp-group",
         "illit-group",
-        "bm-group"
+        "bm-group",
+        "bts-rm",
+        "bts-jin",
+        "bts-suga",
+        "bts-j-hope",
+        "bts-jimin",
+        "bts-v",
+        "bts-jungkook",
+        "bts-group",
+        "skz-bang",
+        "skz-lee-know",
+        "skz-changbin",
+        "skz-hyunjin",
+        "skz-han",
+        "skz-felix",
+        "skz-seungmin",
+        "skz-i-n",
+        "skz-group",
+        "ive-yujin",
+        "ive-gaeul",
+        "ive-rei",
+        "ive-wonyoung",
+        "ive-liz",
+        "ive-leeseo",
+        "ive-group",
+        "lsf-chaewon",
+        "lsf-sakura",
+        "lsf-yunjin",
+        "lsf-kazuha",
+        "lsf-eunchae",
+        "lsf-group",
+        "aes-karina",
+        "aes-giselle",
+        "aes-winter",
+        "aes-ningning",
+        "aes-group",
+        "kse-manon",
+        "kse-lara",
+        "kse-daniela",
+        "kse-megan",
+        "kse-sophia",
+        "kse-yoonchae",
+        "kse-group",
+        "crt-martin",
+        "crt-james",
+        "crt-juhoon",
+        "crt-seonghyeon",
+        "crt-keonho",
+        "crt-group",
+        "iu-iu",
+        "ch-chungha"
       ],
       "patterns": [
         {
@@ -1069,6 +1164,623 @@
                 {
                   "id": "100",
                   "text": "100"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kpop-pattern-expanded",
+          "template": "My fan collection celebrates {member} from {group}.",
+          "slots": [
+            {
+              "id": "group",
+              "choices": [
+                {
+                  "id": "bts",
+                  "text": "BTS"
+                },
+                {
+                  "id": "skz",
+                  "text": "Stray Kids"
+                },
+                {
+                  "id": "ive",
+                  "text": "IVE"
+                },
+                {
+                  "id": "lsf",
+                  "text": "LE SSERAFIM"
+                },
+                {
+                  "id": "aes",
+                  "text": "aespa"
+                },
+                {
+                  "id": "kse",
+                  "text": "KATSEYE"
+                },
+                {
+                  "id": "crt",
+                  "text": "CORTIS"
+                },
+                {
+                  "id": "iu",
+                  "text": "IU"
+                },
+                {
+                  "id": "ch",
+                  "text": "CHUNG HA"
+                }
+              ]
+            },
+            {
+              "id": "member",
+              "choices": [
+                {
+                  "id": "bts-rm",
+                  "text": "RM",
+                  "groupId": "bts"
+                },
+                {
+                  "id": "bts-jin",
+                  "text": "Jin",
+                  "groupId": "bts"
+                },
+                {
+                  "id": "bts-suga",
+                  "text": "SUGA",
+                  "groupId": "bts"
+                },
+                {
+                  "id": "bts-j-hope",
+                  "text": "j-hope",
+                  "groupId": "bts"
+                },
+                {
+                  "id": "bts-jimin",
+                  "text": "Jimin",
+                  "groupId": "bts"
+                },
+                {
+                  "id": "bts-v",
+                  "text": "V",
+                  "groupId": "bts"
+                },
+                {
+                  "id": "bts-jungkook",
+                  "text": "Jung Kook",
+                  "groupId": "bts"
+                },
+                {
+                  "id": "bts-group",
+                  "text": "the whole group",
+                  "groupId": "bts"
+                },
+                {
+                  "id": "skz-bang",
+                  "text": "BANG CHAN",
+                  "groupId": "skz"
+                },
+                {
+                  "id": "skz-lee-know",
+                  "text": "LEE KNOW",
+                  "groupId": "skz"
+                },
+                {
+                  "id": "skz-changbin",
+                  "text": "CHANGBIN",
+                  "groupId": "skz"
+                },
+                {
+                  "id": "skz-hyunjin",
+                  "text": "HYUNJIN",
+                  "groupId": "skz"
+                },
+                {
+                  "id": "skz-han",
+                  "text": "HAN",
+                  "groupId": "skz"
+                },
+                {
+                  "id": "skz-felix",
+                  "text": "FELIX",
+                  "groupId": "skz"
+                },
+                {
+                  "id": "skz-seungmin",
+                  "text": "SEUNGMIN",
+                  "groupId": "skz"
+                },
+                {
+                  "id": "skz-i-n",
+                  "text": "I.N.",
+                  "groupId": "skz"
+                },
+                {
+                  "id": "skz-group",
+                  "text": "the whole group",
+                  "groupId": "skz"
+                },
+                {
+                  "id": "ive-yujin",
+                  "text": "ANYUJIN",
+                  "groupId": "ive"
+                },
+                {
+                  "id": "ive-gaeul",
+                  "text": "GAEUL",
+                  "groupId": "ive"
+                },
+                {
+                  "id": "ive-rei",
+                  "text": "REI",
+                  "groupId": "ive"
+                },
+                {
+                  "id": "ive-wonyoung",
+                  "text": "JANGWONYOUNG",
+                  "groupId": "ive"
+                },
+                {
+                  "id": "ive-liz",
+                  "text": "LIZ",
+                  "groupId": "ive"
+                },
+                {
+                  "id": "ive-leeseo",
+                  "text": "LEESEO",
+                  "groupId": "ive"
+                },
+                {
+                  "id": "ive-group",
+                  "text": "the whole group",
+                  "groupId": "ive"
+                },
+                {
+                  "id": "lsf-chaewon",
+                  "text": "KIM CHAEWON",
+                  "groupId": "lsf"
+                },
+                {
+                  "id": "lsf-sakura",
+                  "text": "SAKURA",
+                  "groupId": "lsf"
+                },
+                {
+                  "id": "lsf-yunjin",
+                  "text": "HUH YUNJIN",
+                  "groupId": "lsf"
+                },
+                {
+                  "id": "lsf-kazuha",
+                  "text": "KAZUHA",
+                  "groupId": "lsf"
+                },
+                {
+                  "id": "lsf-eunchae",
+                  "text": "HONG EUNCHAE",
+                  "groupId": "lsf"
+                },
+                {
+                  "id": "lsf-group",
+                  "text": "the whole group",
+                  "groupId": "lsf"
+                },
+                {
+                  "id": "aes-karina",
+                  "text": "KARINA",
+                  "groupId": "aes"
+                },
+                {
+                  "id": "aes-giselle",
+                  "text": "GISELLE",
+                  "groupId": "aes"
+                },
+                {
+                  "id": "aes-winter",
+                  "text": "WINTER",
+                  "groupId": "aes"
+                },
+                {
+                  "id": "aes-ningning",
+                  "text": "NINGNING",
+                  "groupId": "aes"
+                },
+                {
+                  "id": "aes-group",
+                  "text": "the whole group",
+                  "groupId": "aes"
+                },
+                {
+                  "id": "kse-manon",
+                  "text": "MANON",
+                  "groupId": "kse"
+                },
+                {
+                  "id": "kse-lara",
+                  "text": "LARA",
+                  "groupId": "kse"
+                },
+                {
+                  "id": "kse-daniela",
+                  "text": "DANIELA",
+                  "groupId": "kse"
+                },
+                {
+                  "id": "kse-megan",
+                  "text": "MEGAN",
+                  "groupId": "kse"
+                },
+                {
+                  "id": "kse-sophia",
+                  "text": "SOPHIA",
+                  "groupId": "kse"
+                },
+                {
+                  "id": "kse-yoonchae",
+                  "text": "YOONCHAE",
+                  "groupId": "kse"
+                },
+                {
+                  "id": "kse-group",
+                  "text": "the whole group",
+                  "groupId": "kse"
+                },
+                {
+                  "id": "crt-martin",
+                  "text": "MARTIN",
+                  "groupId": "crt"
+                },
+                {
+                  "id": "crt-james",
+                  "text": "JAMES",
+                  "groupId": "crt"
+                },
+                {
+                  "id": "crt-juhoon",
+                  "text": "JUHOON",
+                  "groupId": "crt"
+                },
+                {
+                  "id": "crt-seonghyeon",
+                  "text": "SEONGHYEON",
+                  "groupId": "crt"
+                },
+                {
+                  "id": "crt-keonho",
+                  "text": "KEONHO",
+                  "groupId": "crt"
+                },
+                {
+                  "id": "crt-group",
+                  "text": "the whole group",
+                  "groupId": "crt"
+                },
+                {
+                  "id": "iu-iu",
+                  "text": "IU",
+                  "groupId": "iu"
+                },
+                {
+                  "id": "ch-chungha",
+                  "text": "CHUNG HA",
+                  "groupId": "ch"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kpop-pattern-solo-spotlight",
+          "template": "My fan collection has a spotlight for {member}.",
+          "slots": [
+            {
+              "id": "group",
+              "choices": [
+                {
+                  "id": "solo-spotlight",
+                  "text": "Solo spotlight"
+                }
+              ]
+            },
+            {
+              "id": "member",
+              "choices": [
+                {
+                  "id": "bp-jisoo",
+                  "text": "Jisoo",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "bp-jennie",
+                  "text": "Jennie",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "bp-rose",
+                  "text": "Rosé",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "bp-lisa",
+                  "text": "Lisa",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "illit-yunah",
+                  "text": "Yunah",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "illit-minju",
+                  "text": "Minju",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "illit-moka",
+                  "text": "Moka",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "illit-wonhee",
+                  "text": "Wonhee",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "illit-iroha",
+                  "text": "Iroha",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "bm-rora",
+                  "text": "Rora",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "bm-pharita",
+                  "text": "Pharita",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "bm-asa",
+                  "text": "Asa",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "bm-rami",
+                  "text": "Rami",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "bm-chiquita",
+                  "text": "Chiquita",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "bm-ruka",
+                  "text": "Ruka",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "bm-ahyeon",
+                  "text": "Ahyeon",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "bts-rm",
+                  "text": "RM",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "bts-jin",
+                  "text": "Jin",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "bts-suga",
+                  "text": "SUGA",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "bts-j-hope",
+                  "text": "j-hope",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "bts-jimin",
+                  "text": "Jimin",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "bts-v",
+                  "text": "V",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "bts-jungkook",
+                  "text": "Jung Kook",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "skz-bang",
+                  "text": "BANG CHAN",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "skz-lee-know",
+                  "text": "LEE KNOW",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "skz-changbin",
+                  "text": "CHANGBIN",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "skz-hyunjin",
+                  "text": "HYUNJIN",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "skz-han",
+                  "text": "HAN",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "skz-felix",
+                  "text": "FELIX",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "skz-seungmin",
+                  "text": "SEUNGMIN",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "skz-i-n",
+                  "text": "I.N.",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "ive-yujin",
+                  "text": "ANYUJIN",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "ive-gaeul",
+                  "text": "GAEUL",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "ive-rei",
+                  "text": "REI",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "ive-wonyoung",
+                  "text": "JANGWONYOUNG",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "ive-liz",
+                  "text": "LIZ",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "ive-leeseo",
+                  "text": "LEESEO",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "lsf-chaewon",
+                  "text": "KIM CHAEWON",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "lsf-sakura",
+                  "text": "SAKURA",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "lsf-yunjin",
+                  "text": "HUH YUNJIN",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "lsf-kazuha",
+                  "text": "KAZUHA",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "lsf-eunchae",
+                  "text": "HONG EUNCHAE",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "aes-karina",
+                  "text": "KARINA",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "aes-giselle",
+                  "text": "GISELLE",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "aes-winter",
+                  "text": "WINTER",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "aes-ningning",
+                  "text": "NINGNING",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "kse-manon",
+                  "text": "MANON",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "kse-lara",
+                  "text": "LARA",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "kse-daniela",
+                  "text": "DANIELA",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "kse-megan",
+                  "text": "MEGAN",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "kse-sophia",
+                  "text": "SOPHIA",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "kse-yoonchae",
+                  "text": "YOONCHAE",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "crt-martin",
+                  "text": "MARTIN",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "crt-james",
+                  "text": "JAMES",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "crt-juhoon",
+                  "text": "JUHOON",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "crt-seonghyeon",
+                  "text": "SEONGHYEON",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "crt-keonho",
+                  "text": "KEONHO",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "iu-iu",
+                  "text": "IU",
+                  "groupId": "solo-spotlight"
+                },
+                {
+                  "id": "ch-chungha",
+                  "text": "CHUNG HA",
+                  "groupId": "solo-spotlight"
                 }
               ]
             }

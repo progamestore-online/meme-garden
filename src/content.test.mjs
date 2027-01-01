@@ -7,6 +7,14 @@ test('all approved branches and compatible art resolve', () => {
     assert.ok(resolveRecipe({version: content.version, topicId: topic.id, branchId: branch.id, artId}));
   }
 });
+test('explicit seed artwork belongs to its topic', () => {
+  for (const topic of content.topics) for (const branch of topic.branches) {
+    if (branch.artId !== undefined) {
+      assert.ok(topic.art.includes(branch.artId), `${topic.id}/${branch.id} references unknown art ${branch.artId}`);
+      assert.ok(resolveRecipe({version: content.version, topicId: topic.id, branchId: branch.id, artId: branch.artId}));
+    }
+  }
+});
 test('rejects extra fields, unknown ids, incompatible branches and versions', () => {
   const valid = {version:'1', topicId:'pets', branchId:'pet-nap', artId:'cat'};
   for (const invalid of [null, [], {...valid, text:'<script>'}, {...valid, artId:'https://example.com'}, {...valid, branchId:'food-pizza'}, {...valid, topicId:'unknown'}, {...valid, version:'2'}]) assert.equal(resolveRecipe(invalid), null);

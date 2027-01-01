@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img">
+  <title>Keonho - original fictional fan art</title>
+  <circle cx="80" cy="80" r="77" fill="#d4d9f1"/>
+  <path d="M32 72 Q22 11 80 11 Q138 11 128 72 L132 103 Q80 115 28 103 Z" fill="#7a4f3a"/>
+  <path d="M20 158 Q28 118 61 105 L99 105 Q132 118 140 158Z" fill="#7b7d38"/>
+  <path d="M61 106 L80 130 L99 106 L93 157 L67 157Z" fill="#d4d9f1" opacity=".9"/>
+  <rect x="72" y="89" width="16" height="24" rx="7" fill="#e9bd9c"/>
+  <ellipse cx="80" cy="64" rx="31" ry="39" fill="#e9bd9c"/>
+  <path d="M48 53 Q44 17 79 15 Q115 14 112 53 Q97 50 85 36 Q68 49 48 53Z" fill="#7a4f3a"/>
+  <circle cx="68" cy="67" r="2.5" fill="#302835"/><circle cx="92" cy="67" r="2.5" fill="#302835"/>
+  <path d="M72 83 Q80 88 88 83" fill="none" stroke="#995b66" stroke-width="2" stroke-linecap="round"/>
+  <path d="M121 40 l5 -7 l5 7 l-5 7Z" fill="#7b7d38"/><circle cx="112" cy="74" r="2.5" fill="#f8e5a6"/>
+</svg>

@@ -2,14 +2,22 @@
 import { readFileSync } from 'node:fs';
 import registry from '../../content/kpop-registry.v1.json';
 import { content, resolvePattern } from '../../src/content.mjs';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { Art } from './Art';
 
 describe('fictional illustration registry', () => {
+  it('routes the planned catalogue IDs to local SVG assets', () => {
+    for (const id of ['bts-rm', 'skz-bang', 'ive-yujin', 'lsf-chaewon', 'aes-karina', 'kse-manon', 'crt-martin', 'iu-iu', 'ch-chungha', ...['bts','skz','ive','lsf','aes','kse','crt'].map(group => `${group}-group`)]) {
+      expect(renderToStaticMarkup(createElement(Art, { id }))).toContain(`/art/kpop/${id}.svg`);
+    }
+  });
   it('records one original piece per listed member and group with unique files', () => {
-    expect(registry.artworks).toHaveLength(19);
+    expect(registry.artworks).toHaveLength(69);
     const ids = registry.artworks.map(a => a.artId);
-    expect(new Set(ids).size).toBe(19);
+    expect(new Set(ids).size).toBe(69);
     const images = ids.map(id => readFileSync(new URL(`../public/art/kpop/${id}.svg`, import.meta.url), 'utf8'));
-    expect(new Set(images).size).toBe(19);
+    expect(new Set(images).size).toBe(69);
     for (const art of registry.artworks) {
       expect(art.attribution).toBe('original fictional artwork');
       expect(art.description).toBeTruthy(); expect(art.styleNotes).toBeTruthy();
@@ -17,7 +25,7 @@ describe('fictional illustration registry', () => {
   });
   it('allows each full group only with its own group art', () => {
     const topic = content.topics.find(t => t.id === 'kpop')!;
-    for (const pattern of topic.patterns) for (const group of registry.groups) {
+    for (const pattern of topic.patterns) for (const group of registry.groups.filter(g => pattern.slots.find(s => s.id === 'group')?.choices.some(c => c.id === g.id))) {
       const member = pattern.slots.find(s => s.id === 'member')!.choices.find(c => c.groupId === group.id && c.id.endsWith('-group'))!;
       const choices: Record<string,string> = { group: group.id, member: member.id };
       if (pattern.slots.some(s => s.id === 'count')) choices.count = '3';

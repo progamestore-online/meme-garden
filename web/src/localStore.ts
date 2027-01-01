@@ -27,7 +27,7 @@ function resolve(value: unknown): { recipe: Recipe; text: string } | null {
   return { recipe: { version: v.version, topicId: v.topicId, patternId: v.patternId, choices: { ...(v.choices as Record<string, string>) }, artId: v.artId }, text };
 }
 function seeds(): State {
-  const posts = content.topics.flatMap(topic => topic.branches.map((branch, i) => ({ postId: `seed-${branch.id}`, recipe: { version: content.version, topicId: topic.id, branchId: branch.id, artId: topic.art[i % topic.art.length] }, createdAt: i, seeded: true })));
+  const posts = content.topics.flatMap(topic => topic.branches.map((branch, i) => ({ postId: `seed-${branch.id}`, recipe: { version: content.version, topicId: topic.id, branchId: branch.id, artId: branch.artId ?? topic.art[i % topic.art.length] }, createdAt: i, seeded: true })));
   return { posts, likes: [], replies: {} };
 }
 function read(): State {

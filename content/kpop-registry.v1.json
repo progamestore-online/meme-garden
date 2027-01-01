@@ -37,6 +37,289 @@
         "Ruka",
         "Ahyeon"
       ]
+    },
+    {
+      "id": "bts",
+      "name": "BTS",
+      "source": "https://ibighit.com/en/bts",
+      "members": [
+        "RM",
+        "Jin",
+        "SUGA",
+        "j-hope",
+        "Jimin",
+        "V",
+        "Jung Kook"
+      ],
+      "artPrefix": "bts-",
+      "groupArt": "bts-group",
+      "memberRecords": [
+        {
+          "id": "bts-rm",
+          "name": "RM"
+        },
+        {
+          "id": "bts-jin",
+          "name": "Jin"
+        },
+        {
+          "id": "bts-suga",
+          "name": "SUGA"
+        },
+        {
+          "id": "bts-j-hope",
+          "name": "j-hope"
+        },
+        {
+          "id": "bts-jimin",
+          "name": "Jimin"
+        },
+        {
+          "id": "bts-v",
+          "name": "V"
+        },
+        {
+          "id": "bts-jungkook",
+          "name": "Jung Kook"
+        }
+      ]
+    },
+    {
+      "id": "skz",
+      "name": "Stray Kids",
+      "source": "https://straykids.jype.com/profile?Idx=6",
+      "members": [
+        "BANG CHAN",
+        "LEE KNOW",
+        "CHANGBIN",
+        "HYUNJIN",
+        "HAN",
+        "FELIX",
+        "SEUNGMIN",
+        "I.N."
+      ],
+      "artPrefix": "skz-",
+      "groupArt": "skz-group",
+      "memberRecords": [
+        {
+          "id": "skz-bang",
+          "name": "BANG CHAN"
+        },
+        {
+          "id": "skz-lee-know",
+          "name": "LEE KNOW"
+        },
+        {
+          "id": "skz-changbin",
+          "name": "CHANGBIN"
+        },
+        {
+          "id": "skz-hyunjin",
+          "name": "HYUNJIN"
+        },
+        {
+          "id": "skz-han",
+          "name": "HAN"
+        },
+        {
+          "id": "skz-felix",
+          "name": "FELIX"
+        },
+        {
+          "id": "skz-seungmin",
+          "name": "SEUNGMIN"
+        },
+        {
+          "id": "skz-i-n",
+          "name": "I.N."
+        }
+      ]
+    },
+    {
+      "id": "ive",
+      "name": "IVE",
+      "source": "https://starship-ent.com/musician/ive?tab=1",
+      "members": [
+        "ANYUJIN",
+        "GAEUL",
+        "REI",
+        "JANGWONYOUNG",
+        "LIZ",
+        "LEESEO"
+      ],
+      "artPrefix": "ive-",
+      "groupArt": "ive-group",
+      "memberRecords": [
+        {
+          "id": "ive-yujin",
+          "name": "ANYUJIN"
+        },
+        {
+          "id": "ive-gaeul",
+          "name": "GAEUL"
+        },
+        {
+          "id": "ive-rei",
+          "name": "REI"
+        },
+        {
+          "id": "ive-wonyoung",
+          "name": "JANGWONYOUNG"
+        },
+        {
+          "id": "ive-liz",
+          "name": "LIZ"
+        },
+        {
+          "id": "ive-leeseo",
+          "name": "LEESEO"
+        }
+      ]
+    },
+    {
+      "id": "lsf",
+      "name": "LE SSERAFIM",
+      "source": "https://sourcemusic.com/en/lesserafim/profile",
+      "members": [
+        "KIM CHAEWON",
+        "SAKURA",
+        "HUH YUNJIN",
+        "KAZUHA",
+        "HONG EUNCHAE"
+      ],
+      "artPrefix": "lsf-",
+      "groupArt": "lsf-group",
+      "memberRecords": [
+        {
+          "id": "lsf-chaewon",
+          "name": "KIM CHAEWON"
+        },
+        {
+          "id": "lsf-sakura",
+          "name": "SAKURA"
+        },
+        {
+          "id": "lsf-yunjin",
+          "name": "HUH YUNJIN"
+        },
+        {
+          "id": "lsf-kazuha",
+          "name": "KAZUHA"
+        },
+        {
+          "id": "lsf-eunchae",
+          "name": "HONG EUNCHAE"
+        }
+      ]
+    },
+    {
+      "id": "aes",
+      "name": "aespa",
+      "source": "https://shop-us.aespa.com/products/the-2nd-album-lemonade-mutant-ver",
+      "members": [
+        "KARINA",
+        "GISELLE",
+        "WINTER",
+        "NINGNING"
+      ],
+      "artPrefix": "aes-",
+      "groupArt": "aes-group",
+      "memberRecords": [
+        {
+          "id": "aes-karina",
+          "name": "KARINA"
+        },
+        {
+          "id": "aes-giselle",
+          "name": "GISELLE"
+        },
+        {
+          "id": "aes-winter",
+          "name": "WINTER"
+        },
+        {
+          "id": "aes-ningning",
+          "name": "NINGNING"
+        }
+      ]
+    },
+    {
+      "id": "kse",
+      "name": "KATSEYE",
+      "source": "https://shop.katseye.world/collections/music/products/katseye-sis-soft-is-strong-digital-album",
+      "members": [
+        "MANON",
+        "LARA",
+        "DANIELA",
+        "MEGAN",
+        "SOPHIA",
+        "YOONCHAE"
+      ],
+      "artPrefix": "kse-",
+      "groupArt": "kse-group",
+      "memberRecords": [
+        {
+          "id": "kse-manon",
+          "name": "MANON"
+        },
+        {
+          "id": "kse-lara",
+          "name": "LARA"
+        },
+        {
+          "id": "kse-daniela",
+          "name": "DANIELA"
+        },
+        {
+          "id": "kse-megan",
+          "name": "MEGAN"
+        },
+        {
+          "id": "kse-sophia",
+          "name": "SOPHIA"
+        },
+        {
+          "id": "kse-yoonchae",
+          "name": "YOONCHAE"
+        }
+      ],
+      "membershipNote": "Official debut roster; availability and performance lineups may differ."
+    },
+    {
+      "id": "crt",
+      "name": "CORTIS",
+      "source": "https://ibighit.com/en/cortis/profile/",
+      "members": [
+        "MARTIN",
+        "JAMES",
+        "JUHOON",
+        "SEONGHYEON",
+        "KEONHO"
+      ],
+      "artPrefix": "crt-",
+      "groupArt": "crt-group",
+      "memberRecords": [
+        {
+          "id": "crt-martin",
+          "name": "MARTIN"
+        },
+        {
+          "id": "crt-james",
+          "name": "JAMES"
+        },
+        {
+          "id": "crt-juhoon",
+          "name": "JUHOON"
+        },
+        {
+          "id": "crt-seonghyeon",
+          "name": "SEONGHYEON"
+        },
+        {
+          "id": "crt-keonho",
+          "name": "KEONHO"
+        }
+      ]
     }
   ],
   "artworks": [
@@ -191,6 +474,522 @@
       "description": "Stylized fictional ensemble scene",
       "attribution": "original fictional artwork",
       "styleNotes": "Abstract stage with 7 performer silhouettes."
+    },
+    {
+      "artId": "bts-rm",
+      "depicts": "RM",
+      "group": "BTS",
+      "groupId": "bts",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of RM",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "bts-jin",
+      "depicts": "Jin",
+      "group": "BTS",
+      "groupId": "bts",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of Jin",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "bts-suga",
+      "depicts": "SUGA",
+      "group": "BTS",
+      "groupId": "bts",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of SUGA",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "bts-j-hope",
+      "depicts": "j-hope",
+      "group": "BTS",
+      "groupId": "bts",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of j-hope",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "bts-jimin",
+      "depicts": "Jimin",
+      "group": "BTS",
+      "groupId": "bts",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of Jimin",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "bts-v",
+      "depicts": "V",
+      "group": "BTS",
+      "groupId": "bts",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of V",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "bts-jungkook",
+      "depicts": "Jung Kook",
+      "group": "BTS",
+      "groupId": "bts",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of Jung Kook",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "bts-group",
+      "depicts": "BTS",
+      "group": "BTS",
+      "groupId": "bts",
+      "role": "group",
+      "description": "Stylized fictional fan group scene of BTS",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG featuring the full group."
+    },
+    {
+      "artId": "skz-bang",
+      "depicts": "BANG CHAN",
+      "group": "Stray Kids",
+      "groupId": "skz",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of BANG CHAN",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "skz-lee-know",
+      "depicts": "LEE KNOW",
+      "group": "Stray Kids",
+      "groupId": "skz",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of LEE KNOW",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "skz-changbin",
+      "depicts": "CHANGBIN",
+      "group": "Stray Kids",
+      "groupId": "skz",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of CHANGBIN",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "skz-hyunjin",
+      "depicts": "HYUNJIN",
+      "group": "Stray Kids",
+      "groupId": "skz",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of HYUNJIN",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "skz-han",
+      "depicts": "HAN",
+      "group": "Stray Kids",
+      "groupId": "skz",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of HAN",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "skz-felix",
+      "depicts": "FELIX",
+      "group": "Stray Kids",
+      "groupId": "skz",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of FELIX",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "skz-seungmin",
+      "depicts": "SEUNGMIN",
+      "group": "Stray Kids",
+      "groupId": "skz",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of SEUNGMIN",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "skz-i-n",
+      "depicts": "I.N.",
+      "group": "Stray Kids",
+      "groupId": "skz",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of I.N.",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "skz-group",
+      "depicts": "Stray Kids",
+      "group": "Stray Kids",
+      "groupId": "skz",
+      "role": "group",
+      "description": "Stylized fictional fan group scene of Stray Kids",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG featuring the full group."
+    },
+    {
+      "artId": "ive-yujin",
+      "depicts": "ANYUJIN",
+      "group": "IVE",
+      "groupId": "ive",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of ANYUJIN",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "ive-gaeul",
+      "depicts": "GAEUL",
+      "group": "IVE",
+      "groupId": "ive",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of GAEUL",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "ive-rei",
+      "depicts": "REI",
+      "group": "IVE",
+      "groupId": "ive",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of REI",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "ive-wonyoung",
+      "depicts": "JANGWONYOUNG",
+      "group": "IVE",
+      "groupId": "ive",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of JANGWONYOUNG",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "ive-liz",
+      "depicts": "LIZ",
+      "group": "IVE",
+      "groupId": "ive",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of LIZ",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "ive-leeseo",
+      "depicts": "LEESEO",
+      "group": "IVE",
+      "groupId": "ive",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of LEESEO",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "ive-group",
+      "depicts": "IVE",
+      "group": "IVE",
+      "groupId": "ive",
+      "role": "group",
+      "description": "Stylized fictional fan group scene of IVE",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG featuring the full group."
+    },
+    {
+      "artId": "lsf-chaewon",
+      "depicts": "KIM CHAEWON",
+      "group": "LE SSERAFIM",
+      "groupId": "lsf",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of KIM CHAEWON",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "lsf-sakura",
+      "depicts": "SAKURA",
+      "group": "LE SSERAFIM",
+      "groupId": "lsf",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of SAKURA",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "lsf-yunjin",
+      "depicts": "HUH YUNJIN",
+      "group": "LE SSERAFIM",
+      "groupId": "lsf",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of HUH YUNJIN",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "lsf-kazuha",
+      "depicts": "KAZUHA",
+      "group": "LE SSERAFIM",
+      "groupId": "lsf",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of KAZUHA",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "lsf-eunchae",
+      "depicts": "HONG EUNCHAE",
+      "group": "LE SSERAFIM",
+      "groupId": "lsf",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of HONG EUNCHAE",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "lsf-group",
+      "depicts": "LE SSERAFIM",
+      "group": "LE SSERAFIM",
+      "groupId": "lsf",
+      "role": "group",
+      "description": "Stylized fictional fan group scene of LE SSERAFIM",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG featuring the full group."
+    },
+    {
+      "artId": "aes-karina",
+      "depicts": "KARINA",
+      "group": "aespa",
+      "groupId": "aes",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of KARINA",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "aes-giselle",
+      "depicts": "GISELLE",
+      "group": "aespa",
+      "groupId": "aes",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of GISELLE",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "aes-winter",
+      "depicts": "WINTER",
+      "group": "aespa",
+      "groupId": "aes",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of WINTER",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "aes-ningning",
+      "depicts": "NINGNING",
+      "group": "aespa",
+      "groupId": "aes",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of NINGNING",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "aes-group",
+      "depicts": "aespa",
+      "group": "aespa",
+      "groupId": "aes",
+      "role": "group",
+      "description": "Stylized fictional fan group scene of aespa",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG featuring the full group."
+    },
+    {
+      "artId": "kse-manon",
+      "depicts": "MANON",
+      "group": "KATSEYE",
+      "groupId": "kse",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of MANON",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "kse-lara",
+      "depicts": "LARA",
+      "group": "KATSEYE",
+      "groupId": "kse",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of LARA",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "kse-daniela",
+      "depicts": "DANIELA",
+      "group": "KATSEYE",
+      "groupId": "kse",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of DANIELA",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "kse-megan",
+      "depicts": "MEGAN",
+      "group": "KATSEYE",
+      "groupId": "kse",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of MEGAN",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "kse-sophia",
+      "depicts": "SOPHIA",
+      "group": "KATSEYE",
+      "groupId": "kse",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of SOPHIA",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "kse-yoonchae",
+      "depicts": "YOONCHAE",
+      "group": "KATSEYE",
+      "groupId": "kse",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of YOONCHAE",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "kse-group",
+      "depicts": "KATSEYE",
+      "group": "KATSEYE",
+      "groupId": "kse",
+      "role": "group",
+      "description": "Stylized fictional fan group scene of KATSEYE",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG featuring the full group."
+    },
+    {
+      "artId": "crt-martin",
+      "depicts": "MARTIN",
+      "group": "CORTIS",
+      "groupId": "crt",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of MARTIN",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "crt-james",
+      "depicts": "JAMES",
+      "group": "CORTIS",
+      "groupId": "crt",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of JAMES",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "crt-juhoon",
+      "depicts": "JUHOON",
+      "group": "CORTIS",
+      "groupId": "crt",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of JUHOON",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "crt-seonghyeon",
+      "depicts": "SEONGHYEON",
+      "group": "CORTIS",
+      "groupId": "crt",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of SEONGHYEON",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "crt-keonho",
+      "depicts": "KEONHO",
+      "group": "CORTIS",
+      "groupId": "crt",
+      "role": "member",
+      "description": "Stylized fictional fan portrait of KEONHO",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "crt-group",
+      "depicts": "CORTIS",
+      "group": "CORTIS",
+      "groupId": "crt",
+      "role": "group",
+      "description": "Stylized fictional fan group scene of CORTIS",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG featuring the full group."
+    },
+    {
+      "artId": "iu-iu",
+      "depicts": "IU",
+      "group": "IU",
+      "groupId": "iu",
+      "role": "solo",
+      "description": "Stylized fictional fan portrait of IU",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    },
+    {
+      "artId": "ch-chungha",
+      "depicts": "CHUNG HA",
+      "group": "CHUNG HA",
+      "groupId": "ch",
+      "role": "solo",
+      "description": "Stylized fictional fan portrait of CHUNG HA",
+      "attribution": "original fictional artwork",
+      "styleNotes": "Original geometric SVG; distinct palette and character design."
+    }
+  ],
+  "solos": [
+    {
+      "id": "iu",
+      "name": "IU",
+      "artId": "iu-iu",
+      "solo": true,
+      "source": "https://www.edam-ent.com/eng/sub03/sub03_0301_view"
+    },
+    {
+      "id": "ch",
+      "name": "CHUNG HA",
+      "artId": "ch-chungha",
+      "solo": true,
+      "source": "https://www.youtube.com/@CHUNGHA__Official"
     }
   ]
 }

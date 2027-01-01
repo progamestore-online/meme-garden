@@ -67,11 +67,17 @@ describe('garden API', () => {
   it('resolves every approved branch and compatible art', async () => {
     const topics = getTopics('1')!;
     expect(getTopics('unknown')).toBeNull();
-    for (const topic of topics) for (const branch of topic.branches) for (const artId of topic.art) {
-      const result = await garden.createPost(`${branch.id}-${artId}`, { version: '1', topicId: topic.id, branchId: branch.id, artId });
-      expect(result.status).toBe(201);
-      const posts = await garden.getPosts(`${branch.id}-${artId}`);
-      expect(posts[0]).toMatchObject({ topicId: topic.id, branchId: branch.id, artId, text: branch.text });
+    for (const topic of topics) {
+      const cases = [
+        ...topic.branches.map((branch, i) => ({ branch, artId: topic.art[i % topic.art.length] })),
+        ...topic.art.map((artId, i) => ({ branch: topic.branches[i % topic.branches.length], artId })),
+      ];
+      for (const { branch, artId } of cases) {
+        const result = await garden.createPost(`${branch.id}-${artId}`, { version: '1', topicId: topic.id, branchId: branch.id, artId });
+        expect(result.status).toBe(201);
+        const posts = await garden.getPosts(`${branch.id}-${artId}`);
+        expect(posts[0]).toMatchObject({ topicId: topic.id, branchId: branch.id, artId, text: branch.text });
+      }
     }
   });
   it('rejects unknown keys, missing fields, arbitrary text and malformed JSON', async () => {

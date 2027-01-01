@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img">
+  <title>Eunchae - original fictional fan art</title>
+  <circle cx="80" cy="80" r="77" fill="#c8e5ed"/>
+  <path d="M32 72 Q22 11 80 11 Q138 11 128 72 L132 91 Q80 103 28 91 Z" fill="#d4a0c0"/>
+  <path d="M20 158 Q28 118 61 105 L99 105 Q132 118 140 158Z" fill="#a64b35"/>
+  <path d="M61 106 L80 130 L99 106 L93 157 L67 157Z" fill="#c8e5ed" opacity=".9"/>
+  <rect x="72" y="89" width="16" height="24" rx="7" fill="#9d6755"/>
+  <ellipse cx="80" cy="64" rx="31" ry="39" fill="#9d6755"/>
+  <path d="M47 54 Q42 18 80 14 Q118 18 113 54 Q108 37 102 39 Q99 51 93 47 Q89 34 83 38 Q79 51 72 47 Q67 35 62 39 Q56 51 47 54Z" fill="#d4a0c0"/>
+  <circle cx="68" cy="64" r="2.5" fill="#302835"/><circle cx="92" cy="64" r="2.5" fill="#302835"/>
+  <path d="M72 83 Q80 93 88 83" fill="none" stroke="#995b66" stroke-width="2" stroke-linecap="round"/>
+  <path d="M121 40 l5 -7 l5 7 l-5 7Z" fill="#a64b35"/><circle cx="112" cy="74" r="2.5" fill="#f8e5a6"/>
+</svg>

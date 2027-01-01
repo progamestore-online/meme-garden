@@ -10,7 +10,7 @@ beforeEach(() => {
 });
 describe('local prototype', () => {
   it('seeds fictional posts and persists choices, likes, replies and removal', () => {
-    expect(getPosts()).toHaveLength(14);
+    expect(getPosts()).toHaveLength(23);
     expect(getPosts().every(p => p.seeded)).toBe(true);
     addPost(recipe);
     const post = getPosts().find(p => !p.seeded)!;
@@ -19,7 +19,7 @@ describe('local prototype', () => {
     expect(getPosts().find(p => p.postId === post.postId)).toMatchObject({ liked: true, likeCount: 1, replies: [{ text: 'That made me smile!' }] });
     expect(() => removeOwnPost(getPosts().find(p => p.seeded)!.postId)).toThrow();
     removeOwnPost(post.postId);
-    expect(getPosts()).toHaveLength(14);
+    expect(getPosts()).toHaveLength(23);
   });
   it('preserves legacy data and validates animation metadata', () => {
     const seed = getPosts()[0];
@@ -32,6 +32,15 @@ describe('local prototype', () => {
     state.posts.find((p: { postId: string }) => p.postId === id).animation = { version: 99, preset: 'party' };
     data.set('meme-garden-prototype-v1', JSON.stringify(state));
     expect(getPosts().find(p => p.postId === id)?.animation).toBeUndefined();
+  });
+  it('keeps the first-wave seed recipes stable', () => {
+    const posts = getPosts();
+    const artIds = ['bp-jisoo', 'bp-jennie', 'bp-rose', 'bp-lisa', 'illit-yunah', 'illit-minju', 'illit-moka', 'illit-wonhee'];
+    for (const [index, artId] of artIds.entries()) {
+      expect(posts.find(post => post.postId === `seed-kpop-seed-${index + 1}`)?.recipe).toEqual({
+        version: '1', topicId: 'kpop', branchId: `kpop-seed-${index + 1}`, artId,
+      });
+    }
   });
   it('rejects unapproved recipes and replies', () => {
     expect(() => addPost({ ...recipe, artId: 'pizza' })).toThrow();

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img">
+  <title>Megan - original fictional fan art</title>
+  <circle cx="80" cy="80" r="77" fill="#d4d9f1"/>
+  <path d="M32 72 Q22 11 80 11 Q138 11 128 72 L132 117 Q80 129 28 117 Z" fill="#3f6d70"/>
+  <path d="M20 158 Q28 118 61 105 L99 105 Q132 118 140 158Z" fill="#c84b4b"/>
+  <path d="M61 106 L80 133 L99 106 L93 157 L67 157Z" fill="#d4d9f1" opacity=".9"/>
+  <rect x="72" y="89" width="16" height="24" rx="7" fill="#e9bd9c"/>
+  <ellipse cx="80" cy="64" rx="31" ry="39" fill="#e9bd9c"/>
+  <path d="M47 54 Q43 15 80 14 Q117 15 113 54 Q94 29 72 27 Q65 47 47 54Z" fill="#3f6d70"/>
+  <circle cx="68" cy="64" r="2.5" fill="#302835"/><circle cx="92" cy="64" r="2.5" fill="#302835"/>
+  <path d="M72 83 Q80 88 88 83" fill="none" stroke="#995b66" stroke-width="2" stroke-linecap="round"/>
+  <path d="M108 40 l5 -7 l5 7 l-5 7Z" fill="#c84b4b"/><circle cx="112" cy="74" r="2.5" fill="#f8e5a6"/>
+</svg>
