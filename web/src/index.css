@@ -1,13 +1,8 @@
-
-
-/* Mobile app frame: keep browser zoom and page overflow out of app gestures. */
-@layer base {
-  html,
-  body,
-  #root {
-    min-width: 0;
-    max-width: 100%;
-    overflow-x: clip;
-    touch-action: pan-x pan-y;
-  }
-}
+﻿html, body, #root { min-width: 0; max-width: 100%; margin: 0; }
+body { font-family: system-ui, sans-serif; color: #22332a; background: #f4f8f0; }
+main { max-width: 42rem; margin: auto; padding: 1rem; padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+section, article, fieldset { background: white; border: 1px solid #cad8c8; border-radius: .6rem; padding: 1rem; margin: 1rem 0; }
+label { display: block; margin: .75rem 0; }
+select { display: block; max-width: 100%; margin-top: .25rem; padding: .5rem; }
+button { padding: .5rem .8rem; cursor: pointer; }
+button:disabled { cursor: default; }
