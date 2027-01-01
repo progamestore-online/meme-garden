@@ -1,13 +1,15 @@
 import { content, resolvePattern, resolveRecipe } from '../../src/content.mjs';
+import { getLibraryRecord, libraryCardText } from './kpopLibrary';
 
 type PatternRecipe = { version: string; topicId: string; patternId: string; choices: Record<string, string>; artId: string };
 type BranchRecipe = { version: string; topicId: string; branchId: string; artId: string };
-type Recipe = PatternRecipe | BranchRecipe;
+type LibraryRecipe = { version: string; topicId: string; libraryId: string; artId: string };
+type Recipe = PatternRecipe | BranchRecipe | LibraryRecipe;
 export const presets = ['zoom', 'slide', 'pop', 'type-on', 'party', 'spotlight'] as const;
 export type Preset = typeof presets[number];
 type StoredPost = { postId: string; recipe: Recipe; createdAt: number; seeded: boolean; animation?: { version: 1; preset: Preset } };
 type State = { posts: StoredPost[]; likes: string[]; replies: Record<string, string[]> };
-export type Post = StoredPost & { topicId: string; artId: string; patternId?: string; branchId?: string; text: string; liked: boolean; likeCount: number; replies: { reactionId: string; text: string }[] };
+export type Post = StoredPost & { topicId: string; artId: string; patternId?: string; branchId?: string; libraryId?: string; text: string; liked: boolean; likeCount: number; replies: { reactionId: string; text: string }[] };
 const KEY = 'meme-garden-prototype-v1';
 const replyText = new Map(content.replies.map(reply => [reply.id, reply.text]));
 
@@ -19,6 +21,12 @@ function resolve(value: unknown): { recipe: Recipe; text: string } | null {
   }
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
   const v = value as Record<string, unknown>;
+  if (Object.keys(v).sort().join(',') === 'artId,libraryId,topicId,version' && v.version === content.version && v.topicId === 'kpop' && typeof v.libraryId === 'string' && typeof v.artId === 'string') {
+    const record = getLibraryRecord(v.libraryId);
+    const topic = content.topics.find(t => t.id === 'kpop');
+    if (!record || !topic?.art.includes(v.artId)) return null;
+    return { recipe: { version: content.version, topicId: 'kpop', libraryId: record.id, artId: v.artId }, text: libraryCardText(record) };
+  }
   if (Object.keys(v).sort().join(',') !== 'artId,choices,patternId,topicId,version' || typeof v.version !== 'string' || typeof v.topicId !== 'string' || typeof v.patternId !== 'string' || typeof v.artId !== 'string') return null;
   if (!content.topics.find(t => t.id === v.topicId)?.art.includes(v.artId)) return null;
   if (v.topicId === 'kpop' && (v.choices as Record<string, string>)?.member !== v.artId) return null;
@@ -73,6 +81,18 @@ export function addPost(recipe: PatternRecipe, preset: Preset = 'zoom'): string 
   const state = read();
   const postId = crypto.randomUUID();
   state.posts.push({ postId, recipe: resolved.recipe, createdAt: Date.now(), seeded: false, animation: { version: 1, preset } });
+  write(state);
+  return postId;
+}
+export function addLibraryPost(libraryId: string, preset: Preset = 'pop'): string {
+  if (!presets.includes(preset)) throw new Error('Choose an approved animation.');
+  const record = getLibraryRecord(libraryId);
+  if (!record) throw new Error('Choose an approved library card.');
+  const recipe: LibraryRecipe = { version: content.version, topicId: 'kpop', libraryId: record.id, artId: record.artId };
+  if (!resolve(recipe)) throw new Error('Choose an approved library card.');
+  const state = read();
+  const postId = crypto.randomUUID();
+  state.posts.push({ postId, recipe, createdAt: Date.now(), seeded: false, animation: { version: 1, preset } });
   write(state);
   return postId;
 }

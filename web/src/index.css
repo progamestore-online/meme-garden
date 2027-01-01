@@ -6,3 +6,19 @@
 .topic-picker{position:absolute;z-index:3;top:3.6rem;left:.5rem;right:.5rem}.topic-picker input{width:100%;border:0;border-radius:1rem;padding:.45rem .7rem;background:#15232ae8;color:white}.topic-picker input::placeholder{color:#eee}.topic-picker .topic-filters{position:static;margin-top:.25rem}.topic-picker input:focus-visible{outline:3px solid #ffe783}
 
 .art-kpop{position:relative;overflow:hidden;border-radius:1rem;background:linear-gradient(160deg,#2b2340,#59355c 55%,#2c4a5e)}.art-kpop-bg{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(22px) saturate(1.2);opacity:.55}.art-kpop-img{position:relative;width:100%;height:100%;object-fit:contain}
+
+.library{height:100%;overflow:auto;padding:max(1rem,env(safe-area-inset-top)) 1rem calc(5.6rem + env(safe-area-inset-bottom));background:#f6f8ed;color:#273c32}
+.library h1{margin:.2rem 0}.library header p{color:#637565;margin:.3rem 0}.library .chips{margin:.6rem 0}
+.library-card{background:white;border:1px solid #ccdccc;border-radius:1.2rem;padding:1rem;margin-top:.8rem;animation:library-in .35s ease}
+@keyframes library-in{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.library-art{height:11rem}.library-art .art{height:100%}
+.library-kind{color:#8a5a7d;font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.library-card h2{font-size:1.35rem;line-height:1.25}
+.library-choices{display:grid;gap:.5rem}.library-choices button{border:1px solid #ccdccc;background:#f6f8ed;color:#273c32;border-radius:.8rem;padding:.8rem;min-height:44px;text-align:left;font-weight:700}
+.library-choices button.correct{background:#dbeed3;border-color:#639466;animation:pop .5s ease}
+.library-choices button.wrong{background:#ffe3da;border-color:#c96f5a}
+.library-reveal{animation:library-in .35s ease;font-weight:700}
+.library-source,.library-note{color:#637565;font-size:.85rem}
+.library-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:1rem}
+.library-actions button{border:1px solid #ccdccc;background:white;color:#344b3b;border-radius:.8rem;padding:.7rem;min-height:44px}
+.library-actions .primary{margin-left:auto}

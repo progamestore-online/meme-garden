@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { content, getPatterns, resolvePattern } from '../../src/content.mjs';
-import { addPost, addReply, getPosts, removeOwnPost, toggleLike, presets } from './localStore';
+import { addLibraryPost, addPost, addReply, getPosts, removeOwnPost, toggleLike, presets } from './localStore';
+import { filterLibrary, getLibraryScore, isCorrect, libraryCardText, libraryCounts, libraryGroups, recordLibraryAnswer } from './kpopLibrary';
+import type { LibraryRecord, LibraryType } from './kpopLibrary';
 import type { Post, Preset } from './localStore';
 import { Art } from './Art';
 import registry from '../../content/kpop-registry.v1.json';
@@ -9,10 +11,61 @@ const label = (id: string) => id.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUp
 function Scene({ text, artId, preset, paused = false }: { text: string; artId: string; preset: Preset; paused?: boolean }) {
   return <div className={`scene preset-${preset}${paused ? ' paused' : ''}`}><div className="scene-bg"/><div className="scene-sparkles" aria-hidden="true">✦ ✧ ✺ ✦ ✧</div><div className="scene-art"><Art id={artId}/></div><p className="scene-caption">{text.split(' ').map((word, i) => <span key={i} style={{ animationDelay: `${i * 0.06}s` }}>{word} </span>)}</p></div>;
 }
+
+const TYPE_LABELS: Record<LibraryType, string> = { fact: 'Did you know', quiz: 'Quiz', trivia: 'Trivia', joke: 'Fan jokes' };
+function Library({ onPost }: { onPost: (record: LibraryRecord) => void }) {
+  const [type, setType] = useState<LibraryType | 'all'>('all');
+  const [groupId, setGroupId] = useState('all');
+  const [cardIndex, setCardIndex] = useState(0);
+  const [picked, setPicked] = useState<number | null>(null);
+  const [score, setScore] = useState(getLibraryScore);
+  const cards = filterLibrary(type, groupId);
+  const card = cards[Math.min(cardIndex, Math.max(0, cards.length - 1))];
+  const groupName = (id: string) => registry.groups.find(g => g.id === id)?.name ?? id.toUpperCase();
+  function choose(nextType: LibraryType | 'all', nextGroup: string) { setType(nextType); setGroupId(nextGroup); setCardIndex(0); setPicked(null); }
+  function answer(choiceIndex: number) {
+    if (!card || picked !== null) return;
+    setPicked(choiceIndex);
+    setScore(recordLibraryAnswer(card, choiceIndex));
+  }
+  return <section className="library" aria-label="K-pop knowledge library">
+    <header><small>SOURCED • LOCAL ONLY</small><h1>K-pop library</h1>
+      <p>{libraryCounts.fact} facts · {libraryCounts.quiz} quizzes · {libraryCounts.trivia} trivia · {libraryCounts.joke} fan jokes</p>
+      <p aria-label="Quiz score">Score: {score.correct} / {score.answered} answered</p></header>
+    <div className="chips" aria-label="Card type">
+      <button aria-pressed={type === 'all'} onClick={() => choose('all', groupId)}>All</button>
+      {(Object.keys(TYPE_LABELS) as LibraryType[]).map(item => <button key={item} aria-pressed={type === item} onClick={() => choose(item, groupId)}>{TYPE_LABELS[item]} ({libraryCounts[item]})</button>)}
+    </div>
+    <div className="chips" aria-label="Group">
+      <button aria-pressed={groupId === 'all'} onClick={() => choose(type, 'all')}>All groups</button>
+      {libraryGroups.map(id => <button key={id} aria-pressed={groupId === id} onClick={() => choose(type, id)}>{groupName(id)}</button>)}
+    </div>
+    {card ? <article className="library-card" key={card.id}>
+      <div className="library-art"><Art id={card.artId}/></div>
+      <p className="library-kind">{TYPE_LABELS[card.type]} · {groupName(card.groupId)}{card.type === 'joke' ? ' · fictional fan joke' : ''}</p>
+      <h2>{libraryCardText(card)}</h2>
+      {(card.type === 'quiz' || card.type === 'trivia') && <div className="library-choices">
+        {card.choices?.map((choice, i) => <button key={choice} disabled={picked !== null}
+          className={picked === null ? '' : i === card.answerIndex ? 'correct' : i === picked ? 'wrong' : ''}
+          aria-pressed={picked === i} onClick={() => answer(i)}>{choice}</button>)}
+      </div>}
+      {picked !== null && card.explanation && <p className="library-reveal" role="status">{isCorrect(card, picked) ? '✿ Correct! ' : 'Not quite. '}{card.explanation}</p>}
+      {card.type === 'joke' && <p className="library-note">{card.note}</p>}
+      {card.sourceUrl && <p className="library-source">Source: <a href={card.sourceUrl} target="_blank" rel="noreferrer">official page</a> · reviewed {card.reviewedAt}</p>}
+      <div className="library-actions">
+        <button onClick={() => { setCardIndex(i => Math.max(0, i - 1)); setPicked(null); }} disabled={cardIndex === 0}>Previous card</button>
+        <span>{Math.min(cardIndex + 1, cards.length)} / {cards.length}</span>
+        <button onClick={() => { setCardIndex(i => Math.min(cards.length - 1, i + 1)); setPicked(null); }} disabled={cardIndex >= cards.length - 1}>Next card</button>
+        <button className="primary" onClick={() => onPost(card)}>Post this card</button>
+      </div>
+    </article> : <p>No cards for this filter yet.</p>}
+  </section>;
+}
+
 export default function MemeComposer() {
   const topics = content.topics;
   const [posts, setPosts] = useState<Post[]>([]);
-  const [view, setView] = useState<'home' | 'create' | 'mine'>('home');
+  const [view, setView] = useState<'home' | 'create' | 'mine' | 'library'>('home');
   const [filter, setFilter] = useState('all');
   const [topicSearch, setTopicSearch] = useState('');
   const [artSearch, setArtSearch] = useState('');
@@ -54,10 +107,10 @@ export default function MemeComposer() {
   function move(delta: number) { setIndex(i => Math.max(0, Math.min(visible.length - 1, i + delta))); setReplyOpen(false); }
   useEffect(() => { function key(e: KeyboardEvent) { if (view === 'create' || replyOpen || e.target instanceof HTMLSelectElement || e.target instanceof HTMLInputElement) return; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); move(e.key === 'ArrowDown' ? 1 : -1); } } window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key); });
   function changeTopic(id: string) { const next = topics.find(t => t.id === id)!; setTopicId(id); setPatternId(next.patterns[0].id); setChoices({}); setArtId(next.art[0]); }
-  function navigate(next: 'home' | 'create' | 'mine') { setView(next); setFilter('all'); setIndex(0); setReplyOpen(false); if (next === 'create') setStep(0); }
+  function navigate(next: 'home' | 'create' | 'mine' | 'library') { setView(next); setFilter('all'); setIndex(0); setReplyOpen(false); if (next === 'create') setStep(0); }
   return <main className="app">
     {error && <div className="error" role="alert">{error}<button onClick={() => setError('')} aria-label="Dismiss error">×</button></div>}
-    {view === 'create' ? <section className="wizard"><header><button onClick={() => navigate('home')} aria-label="Close create">×</button><div><small>YOUR LITTLE IDEA</small><h1>Make a meme</h1></div><span>{step + 1} / 4</span></header>
+    {view === 'library' ? <><Library onPost={record => perform(() => { addLibraryPost(record.id); setView('home'); setFilter('kpop'); setIndex(0); })}/><nav className="bottom-nav" aria-label="Main navigation"><button onClick={() => navigate('home')}>⌂<small>Home</small></button><button aria-current="page" onClick={() => navigate('library')}>✿<small>Library</small></button><button className="create-nav" onClick={() => navigate('create')}>＋<small>Create</small></button><button onClick={() => navigate('mine')}>❀<small>My memes</small></button></nav></> : view === 'create' ? <section className="wizard"><header><button onClick={() => navigate('home')} aria-label="Close create">×</button><div><small>YOUR LITTLE IDEA</small><h1>Make a meme</h1></div><span>{step + 1} / 4</span></header>
       <div className="wizard-body">
       {step === 0 && <><h2>Pick a topic</h2><p>What’s growing today?</p><div className="chips">{topics.map(t => <button key={t.id} aria-pressed={topicId === t.id} onClick={() => changeTopic(t.id)}>{t.label}</button>)}</div></>}
       {step === 1 && <><h2>Build your sentence</h2><div className="chips">{patterns.map((p, i) => <button key={p.id} aria-pressed={patternId === p.id} onClick={() => { setPatternId(p.id); setChoices({}); }}>Idea {i+1}: {p.template.replace(/\{([^}]+)\}/g, '___')}</button>)}</div>{pattern?.slots.map(slot => <div className="slot" key={slot.id}><h3>Choose {label(slot.id).toLowerCase()}</h3><div className="chips">{slot.choices.filter(choice => slot.id !== 'member' || !group || choice.groupId === group).map(choice => <button key={choice.id} aria-pressed={selected[slot.id] === choice.id} onClick={() => setChoices(c => ({ ...c, [slot.id]: choice.id, ...(slot.id === 'group' ? { member: '' } : {}) }))}>{choice.text}</button>)}</div></div>)}</>}
@@ -72,7 +125,7 @@ export default function MemeComposer() {
         <div className="side-actions"><button aria-label="Previous meme" disabled={index === 0} onClick={() => move(-1)}>⌃<small>Previous</small></button><button aria-label={current.liked ? 'Unlike meme' : 'Like meme'} aria-pressed={current.liked} onTouchStart={e => { const t = e.touches[0]; likeTouch.current = { x: t.clientX, y: t.clientY }; }} onTouchCancel={() => { likeTouch.current = null; }} onTouchEnd={e => { e.stopPropagation(); const start = likeTouch.current; const end = e.changedTouches[0]; likeTouch.current = null; if (!start || !end || Math.hypot(end.clientX - start.x, end.clientY - start.y) > 10) return; lastLikeTouch.current = Date.now(); perform(() => toggleLike(current.postId)); }} onClick={e => { if (e.detail !== 0 && Date.now() - lastLikeTouch.current < 700) return; perform(() => toggleLike(current.postId)); }}>{current.liked ? '♥' : '♡'}<small>{current.likeCount}</small></button><button aria-label="Replies" onClick={() => setReplyOpen(true)}>☷<small>{current.replies.length}</small></button>{!current.seeded && <button aria-label="Remove your meme" onClick={() => perform(() => { removeOwnPost(current.postId); setIndex(i => Math.max(0, i - 1)); })}>×<small>Remove</small></button>}<button aria-label="Next meme" disabled={index >= visible.length - 1} onClick={() => move(1)}>⌄<small>Next</small></button></div>
       </section> : <section className="empty"><h1>{view === 'mine' ? 'Your garden is waiting' : 'No memes here yet'}</h1><p>Make a little something for this device.</p><button onClick={() => navigate('create')}>Create a meme</button></section>}
       {replyOpen && current && <div className="sheet-backdrop" onClick={() => setReplyOpen(false)}><section className="sheet" role="dialog" aria-modal="true" aria-label="Replies" onClick={e => e.stopPropagation()}><header><h2>Replies</h2><button onClick={() => setReplyOpen(false)} aria-label="Close replies">×</button></header>{current.replies.map((r,i) => <p key={i}>✿ {r.text}</p>)}<h3>Pick a reply</h3><div className="chips">{content.replies.filter(r => !current.replies.some(reply => reply.reactionId === r.id)).map(r => <button key={r.id} onClick={() => perform(() => { addReply(current.postId, r.id); setReplyOpen(false); })}>{r.text}</button>)}</div></section></div>}
-      <nav className="bottom-nav" aria-label="Main navigation"><button aria-current={view === 'home' ? 'page' : undefined} onClick={() => navigate('home')}>⌂<small>Home</small></button><button className="create-nav" onClick={() => navigate('create')}>＋<small>Create</small></button><button aria-current={view === 'mine' ? 'page' : undefined} onClick={() => navigate('mine')}>❀<small>My memes</small></button></nav>
+      <nav className="bottom-nav" aria-label="Main navigation"><button aria-current={view === 'home' ? 'page' : undefined} onClick={() => navigate('home')}>⌂<small>Home</small></button><button onClick={() => navigate('library')}>✿<small>Library</small></button><button className="create-nav" onClick={() => navigate('create')}>＋<small>Create</small></button><button aria-current={view === 'mine' ? 'page' : undefined} onClick={() => navigate('mine')}>❀<small>My memes</small></button></nav>
     </>}
   </main>;
 }
