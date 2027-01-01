@@ -3,7 +3,9 @@ import { content, resolvePattern, resolveRecipe } from '../../src/content.mjs';
 type PatternRecipe = { version: string; topicId: string; patternId: string; choices: Record<string, string>; artId: string };
 type BranchRecipe = { version: string; topicId: string; branchId: string; artId: string };
 type Recipe = PatternRecipe | BranchRecipe;
-type StoredPost = { postId: string; recipe: Recipe; createdAt: number; seeded: boolean };
+export const presets = ['zoom', 'slide', 'pop', 'type-on', 'party', 'spotlight'] as const;
+export type Preset = typeof presets[number];
+type StoredPost = { postId: string; recipe: Recipe; createdAt: number; seeded: boolean; animation?: { version: 1; preset: Preset } };
 type State = { posts: StoredPost[]; likes: string[]; replies: Record<string, string[]> };
 export type Post = StoredPost & { topicId: string; artId: string; patternId?: string; branchId?: string; text: string; liked: boolean; likeCount: number; replies: { reactionId: string; text: string }[] };
 const KEY = 'meme-garden-prototype-v1';
@@ -44,7 +46,9 @@ function read(): State {
       const resolved = resolve(p.recipe);
       if (typeof p.postId !== 'string' || !/^(seed-[a-z0-9-]+|[0-9a-f-]{36})$/.test(p.postId) || ids.has(p.postId) || typeof p.createdAt !== 'number' || !Number.isFinite(p.createdAt) || typeof p.seeded !== 'boolean' || !resolved) continue;
       if (p.seeded && !seeds().posts.some(seed => seed.postId === p.postId && JSON.stringify(seed.recipe) === JSON.stringify(resolved.recipe))) continue;
-      ids.add(p.postId); posts.push({ postId: p.postId, recipe: resolved.recipe, createdAt: p.createdAt, seeded: p.seeded });
+      const animation = p.animation && typeof p.animation === 'object' && !Array.isArray(p.animation) ? p.animation as Record<string, unknown> : null;
+      const validAnimation = animation?.version === 1 && typeof animation.preset === 'string' && presets.includes(animation.preset as Preset) ? { version: 1 as const, preset: animation.preset as Preset } : undefined;
+      ids.add(p.postId); posts.push({ postId: p.postId, recipe: resolved.recipe, createdAt: p.createdAt, seeded: p.seeded, ...(validAnimation ? { animation: validAnimation } : {}) });
     }
     const likes = [...new Set(state.likes.filter((id): id is string => typeof id === 'string' && ids.has(id)))];
     const replies: Record<string, string[]> = {};
@@ -59,12 +63,15 @@ export function getPosts(): Post[] {
   const state = read();
   return state.posts.map(p => ({ ...p, ...p.recipe, text: resolve(p.recipe)!.text, liked: state.likes.includes(p.postId), likeCount: Number(state.likes.includes(p.postId)), replies: (state.replies[p.postId] ?? []).map(id => ({ reactionId: id, text: replyText.get(id)! })) }));
 }
-export function addPost(recipe: PatternRecipe): void {
+export function addPost(recipe: PatternRecipe, preset: Preset = 'zoom'): string {
+  if (!presets.includes(preset)) throw new Error('Choose an approved animation.');
   const resolved = resolve(recipe);
   if (!resolved || !('patternId' in resolved.recipe)) throw new Error('Choose an approved sentence and illustration.');
   const state = read();
-  state.posts.push({ postId: crypto.randomUUID(), recipe: resolved.recipe, createdAt: Date.now(), seeded: false });
+  const postId = crypto.randomUUID();
+  state.posts.push({ postId, recipe: resolved.recipe, createdAt: Date.now(), seeded: false, animation: { version: 1, preset } });
   write(state);
+  return postId;
 }
 export function toggleLike(postId: string): void {
   const state = read();

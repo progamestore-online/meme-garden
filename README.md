@@ -1,14 +1,5 @@
-# template-turn-based
+# Meme Garden
 
-## Mobile viewport defaults
+A client-only garden of animated, choice-built memes. Posts, likes and preset replies stay in local storage. Run `pnpm dev`, `pnpm test`, `node src/content.test.mjs`, and `pnpm build`. For touch browser regressions, install Playwright Chromium (`pnpm --filter @meme-garden/web exec playwright install chromium`), start the dev server on port 5173, then run `pnpm --filter @meme-garden/web test:browser`.
 
-The app starts at device width with page zoom restricted by the viewport meta tag
-and `touch-action: pan-x pan-y` in `web/src/index.css`. The root clips horizontal
-page overflow; vertical scrolling and explicit inner scrollers remain available.
-Keep layouts responsive at 320px and put wide tables/carousels in their own scroll
-containers. Maps and game canvases can handle their own gestures.
-
-These defaults also apply when launched from the home screen. Browser or accessibility
-settings can override zoom restrictions. For an app that needs browser pinch zoom,
-remove `maximum-scale` and `user-scalable` from `web/index.html` and change the root
-`touch-action` rules to `manipulation`. Keep the app's text-size controls available.
+Issue #3 interaction references: [TikTok For You feed](https://support.tiktok.com/en/getting-started/for-you/test-for-you), [recommendations and interests](https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content), [editing tools and overlays](https://newsroom.tiktok.com/inspiring-creativity-with-our-new-editing-tools?lang=en-ZA), and [vertical format](https://newsroom.tiktok.com/5-tips-for-tiktok-creators/?lang=en). The garden uses original artwork, local ordering and topic filters; it has no recommendation service or audio. Normal direct pushes to main use the existing release process.

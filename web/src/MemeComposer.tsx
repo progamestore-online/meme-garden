@@ -1,81 +1,64 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { content, getPatterns, resolvePattern } from '../../src/content.mjs';
-import { addPost, addReply, getPosts, removeOwnPost, toggleLike } from './localStore';
-import type { Post } from './localStore';
-import { artAssets } from './artAssets';
+import { addPost, addReply, getPosts, removeOwnPost, toggleLike, presets } from './localStore';
+import type { Post, Preset } from './localStore';
+import { Art } from './Art';
 
-const replies = content.replies.map(reply => [reply.id, reply.text]);
 const label = (id: string) => id.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-
-function Art({ id }: { id: string }) {
-  return <div className={`art art-${id}`} aria-label={`${artAssets[id] ?? label(id)} illustration`} role="img">
-    <svg viewBox="0 0 200 130" aria-hidden="true">
-      {(id === 'cat' || id === 'dog') && <g><ellipse cx="100" cy="78" rx="48" ry="39" fill="#f4b67d"/><path d={id === 'cat' ? 'M62 62 L63 21 L89 44 M111 44 L137 21 L138 62' : 'M64 43 Q36 26 47 83 L64 73 M136 43 Q164 26 153 83 L136 73'} fill="#e59369" stroke="#754937" strokeWidth="4" strokeLinejoin="round"/><circle cx="84" cy="72" r="4" fill="#493a35"/><circle cx="116" cy="72" r="4" fill="#493a35"/><path d="M94 85 Q100 94 106 85" fill="none" stroke="#754937" strokeWidth="4" strokeLinecap="round"/></g>}
-      {id === 'pizza' && <g><path d="M42 35 Q100 12 158 35 L100 116 Z" fill="#ffd873" stroke="#cb814d" strokeWidth="6" strokeLinejoin="round"/><path d="M42 35 Q100 12 158 35" fill="none" stroke="#eaa36c" strokeWidth="13" strokeLinecap="round"/><circle cx="85" cy="53" r="8" fill="#e77a69"/><circle cx="116" cy="55" r="8" fill="#e77a69"/><circle cx="100" cy="81" r="8" fill="#e77a69"/></g>}
-      {id === 'pancake' && <g><ellipse cx="100" cy="101" rx="67" ry="12" fill="#fff"/><path d="M45 75 V91 Q100 115 155 91 V75" fill="#d99159"/><ellipse cx="100" cy="75" rx="55" ry="17" fill="#f4c77d"/><path d="M49 57 V72 Q100 95 151 72 V57" fill="#df9f5e"/><ellipse cx="100" cy="57" rx="51" ry="16" fill="#f8d391"/><rect x="91" y="45" width="20" height="12" rx="3" fill="#ffe88e"/></g>}
-      {id === 'pencil' && <g transform="rotate(38 100 65)"><rect x="82" y="20" width="36" height="80" rx="5" fill="#f8c75e"/><path d="M82 100 L100 122 L118 100" fill="#e6ad80"/><path d="M94 115 L100 122 L106 115" fill="#55483e"/><path d="M82 35 H118" stroke="#ed8f80" strokeWidth="12"/></g>}
-      {id === 'book' && <g><path d="M100 108 Q72 90 40 98 V30 Q72 22 100 39 Q128 22 160 30 V98 Q128 90 100 108Z" fill="#fff9ed" stroke="#65978a" strokeWidth="5" strokeLinejoin="round"/><path d="M100 39 V108 M53 48 Q70 45 87 53 M113 53 Q130 45 147 48 M53 64 Q70 61 87 69 M113 69 Q130 61 147 64" fill="none" stroke="#a6c8b4" strokeWidth="3"/></g>}
-    </svg>
-  </div>;
+function Scene({ text, artId, preset, paused = false }: { text: string; artId: string; preset: Preset; paused?: boolean }) {
+  return <div className={`scene preset-${preset}${paused ? ' paused' : ''}`}><div className="scene-bg"/><div className="scene-sparkles" aria-hidden="true">✦ ✧ ✺ ✦ ✧</div><div className="scene-art"><Art id={artId}/></div><p className="scene-caption">{text.split(' ').map((word, i) => <span key={i} style={{ animationDelay: `${i * 0.06}s` }}>{word} </span>)}</p></div>;
 }
 export default function MemeComposer() {
-  const version = content.version;
   const topics = content.topics;
-  const [topicId, setTopicId] = useState(topics[0]?.id ?? '');
-  const [patternId, setPatternId] = useState(topics[0]?.patterns[0]?.id ?? '');
-  const [choices, setChoices] = useState<Record<string, string>>({});
-  const [artId, setArtId] = useState(topics[0]?.art[0] ?? '');
   const [posts, setPosts] = useState<Post[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [replyPost, setReplyPost] = useState<string | null>(null);
-  const [replyId, setReplyId] = useState(replies[0][0]);
+  const [view, setView] = useState<'home' | 'create' | 'mine'>('home');
+  const [filter, setFilter] = useState('all');
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [replyOpen, setReplyOpen] = useState(false);
   const [error, setError] = useState('');
-  const [busy, setBusy] = useState(false);
-  const topic = topics.find(item => item.id === topicId);
-  const patterns = getPatterns(version, topicId) ?? [];
-  const pattern = patterns.find(item => item.id === patternId);
+  const [topicId, setTopicId] = useState(topics[0].id);
+  const [patternId, setPatternId] = useState(topics[0].patterns[0].id);
+  const [choices, setChoices] = useState<Record<string, string>>({});
+  const [artId, setArtId] = useState(topics[0].art[0]);
+  const [preset, setPreset] = useState<Preset>('zoom');
+  const [step, setStep] = useState(0);
+  const touch = useRef<number | null>(null);
+  const suppressTap = useRef(false);
+  const wheel = useRef(0);
+  const lastLikeTouch = useRef(0);
+  const likeTouch = useRef<{ x: number; y: number } | null>(null);
+  const topic = topics.find(t => t.id === topicId)!;
+  const patterns = getPatterns(content.version, topicId) ?? [];
+  const pattern = patterns.find(p => p.id === patternId);
   const selected = Object.fromEntries((pattern?.slots ?? []).map(slot => [slot.id, choices[slot.id] ?? slot.choices[0]?.id]));
-  const preview = pattern ? resolvePattern(version, topicId, pattern.id, selected) : null;
-  useEffect(() => {
-    try { setPosts(getPosts()); }
-    catch (reason) { setError(reason instanceof Error ? reason.message : 'Could not load the garden.'); }
-    finally { setLoading(false); }
-  }, []);
-  function perform(action: () => void) {
-    setBusy(true); setError('');
-    try { action(); setPosts(getPosts()); }
-    catch (reason) { setError(reason instanceof Error ? reason.message : 'Something went wrong.'); }
-    finally { setBusy(false); }
-  }
-  function changeTopic(id: string) {
-    const next = topics.find(item => item.id === id);
-    setTopicId(id); setPatternId(next?.patterns[0]?.id ?? ''); setChoices({}); setArtId(next?.art[0] ?? '');
-  }
-  return <>
-    {error && <p className="notice error" role="alert">{error}</p>}
-    <section className="composer" aria-labelledby="create-heading">
-      <div className="section-heading"><div><span className="eyebrow">A little creativity grows here</span><h2 id="create-heading">Make a meme</h2></div><span className="heading-icon" aria-hidden="true">✿</span></div>
-      {!topic ? <p className="notice">{loading ? 'Loading choices…' : 'Choices are unavailable right now.'}</p> : <>
-        <div className="step"><div className="step-title"><span>1</span><h3>Pick a topic</h3></div><div className="chips">{topics.map(item => <button className="chip" aria-pressed={topicId === item.id} key={item.id} onClick={() => changeTopic(item.id)}>{item.label}</button>)}</div></div>
-        <div className="step"><div className="step-title"><span>2</span><h3>Build your sentence</h3></div><p className="hint">Choose a starting idea, then make it yours.</p>
-          <div className="pattern-list" aria-label="Sentence patterns">{patterns.map((item, index) => <button className="pattern" aria-pressed={patternId === item.id} key={item.id} onClick={() => { setPatternId(item.id); setChoices({}); }}><span>Idea {index + 1}</span>{item.template.replace(/\{([^}]+)\}/g, '___')}</button>)}</div>
-          {pattern?.slots.map(slot => <div className="slot" key={slot.id}><h4>Choose {label(slot.id).toLowerCase()}</h4><div className="chips">{slot.choices.map(choice => <button className="chip" aria-pressed={selected[slot.id] === choice.id} key={choice.id} onClick={() => setChoices(current => ({ ...current, [slot.id]: choice.id }))}>{choice.text}</button>)}</div></div>)}
-        </div>
-        <div className="step"><div className="step-title"><span>3</span><h3>Choose your art</h3></div><div className="art-choices">{topic.art.map(art => <button className="art-choice" aria-pressed={artId === art} key={art} onClick={() => setArtId(art)}><Art id={art}/><span>{label(art)}</span></button>)}</div></div>
-        <div className="preview"><span className="eyebrow">Your preview</span><div className="preview-content"><Art id={artId}/><p>{preview}</p></div></div>
-        <button className="primary" disabled={busy || !preview || !artId} onClick={() => perform(() => addPost({ version, topicId, patternId, choices: selected, artId }))}>Post to the garden <span aria-hidden="true">↗</span></button>
-      </>}
-    </section>
-    <section className="feed" aria-labelledby="feed-heading"><div className="section-heading"><div><span className="eyebrow">Saved on this device</span><h2 id="feed-heading">The feed</h2></div><span className="heading-icon" aria-hidden="true">✦</span></div>
-      {loading ? <p className="notice" role="status">Loading the garden…</p> : posts.length === 0 && !error ? <p className="notice">The garden is quiet. Plant the first meme!</p> : null}
-      {[...posts].sort((a, b) => b.createdAt - a.createdAt).map(post => <article className="post" key={post.postId}>
-        <div className="post-author"><span className="avatar" aria-hidden="true">✿</span><div><strong>{post.seeded ? 'Garden inspiration' : 'Your meme'}</strong><small>{post.seeded ? 'Fictional example' : 'Saved on this device'}</small></div></div>
-        <div className="meme"><Art id={post.artId}/><p>{post.text}</p></div>
-        <div className="badges"><span>{label(post.topicId)}</span><span>{label(post.branchId ?? post.patternId ?? 'sentence')}</span><span>{label(post.artId)}</span></div>
-        <div className="post-actions"><button disabled={busy} aria-pressed={post.liked} onClick={() => perform(() => toggleLike(post.postId))}>👍 <span>{post.likeCount}</span><span className="sr-only"> likes</span></button><button disabled={busy} aria-expanded={replyPost === post.postId} onClick={() => { setReplyPost(replyPost === post.postId ? null : post.postId); setReplyId(replies[0][0]); }}>Reply</button>{!post.seeded && <button disabled={busy} aria-label="Remove your meme" onClick={() => perform(() => removeOwnPost(post.postId))}>? Remove</button>}</div>
-        {replyPost === post.postId && <div className="reply-picker"><h3>Pick a reply</h3><div className="chips">{replies.map(([id, text]) => <button className="chip" aria-pressed={replyId === id} key={id} onClick={() => setReplyId(id)}>{text}</button>)}</div><button className="primary" disabled={busy} onClick={() => perform(() => { addReply(post.postId, replyId); setReplyPost(null); })}>Send reply</button></div>}
-        {post.replies.length > 0 && <ul className="replies" aria-label="Replies">{post.replies.map((reply, index) => <li key={`${reply.reactionId}-${index}`}><span className="avatar small" aria-hidden="true">✿</span><div><strong>Your reply</strong><p>{reply.text}</p></div></li>)}</ul>}
-      </article>)}
-    </section>
-  </>;
+  const preview = pattern ? resolvePattern(content.version, topicId, patternId, selected) : null;
+  const visible = [...posts].sort((a,b) => b.createdAt - a.createdAt).filter(p => (view !== 'mine' || !p.seeded) && (filter === 'all' || p.topicId === filter));
+  const current = visible[Math.min(index, Math.max(0, visible.length - 1))];
+  function refresh() { setPosts(getPosts()); }
+  useEffect(() => { try { refresh(); } catch (e) { setError(e instanceof Error ? e.message : 'Could not load your garden.'); } }, []);
+  function perform(action: () => void) { try { action(); refresh(); setError(''); } catch (e) { setError(e instanceof Error ? e.message : 'Something went wrong.'); } }
+  function move(delta: number) { setIndex(i => Math.max(0, Math.min(visible.length - 1, i + delta))); setReplyOpen(false); }
+  useEffect(() => { function key(e: KeyboardEvent) { if (view === 'create' || replyOpen || e.target instanceof HTMLSelectElement) return; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); move(e.key === 'ArrowDown' ? 1 : -1); } } window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key); });
+  function changeTopic(id: string) { const next = topics.find(t => t.id === id)!; setTopicId(id); setPatternId(next.patterns[0].id); setChoices({}); setArtId(next.art[0]); }
+  function navigate(next: 'home' | 'create' | 'mine') { setView(next); setFilter('all'); setIndex(0); setReplyOpen(false); if (next === 'create') setStep(0); }
+  return <main className="app">
+    {error && <div className="error" role="alert">{error}<button onClick={() => setError('')} aria-label="Dismiss error">×</button></div>}
+    {view === 'create' ? <section className="wizard"><header><button onClick={() => navigate('home')} aria-label="Close create">×</button><div><small>YOUR LITTLE IDEA</small><h1>Make a meme</h1></div><span>{step + 1} / 4</span></header>
+      <div className="wizard-body">
+      {step === 0 && <><h2>Pick a topic</h2><p>What’s growing today?</p><div className="chips">{topics.map(t => <button key={t.id} aria-pressed={topicId === t.id} onClick={() => changeTopic(t.id)}>{t.label}</button>)}</div></>}
+      {step === 1 && <><h2>Build your sentence</h2><div className="chips">{patterns.map((p, i) => <button key={p.id} aria-pressed={patternId === p.id} onClick={() => { setPatternId(p.id); setChoices({}); }}>Idea {i+1}: {p.template.replace(/\{([^}]+)\}/g, '___')}</button>)}</div>{pattern?.slots.map(slot => <div className="slot" key={slot.id}><h3>Choose {label(slot.id).toLowerCase()}</h3><div className="chips">{slot.choices.map(choice => <button key={choice.id} aria-pressed={selected[slot.id] === choice.id} onClick={() => setChoices(c => ({ ...c, [slot.id]: choice.id }))}>{choice.text}</button>)}</div></div>)}</>}
+      {step === 2 && <><h2>Choose your art & motion</h2><div className="art-choices">{topic.art.map(id => <button key={id} aria-pressed={artId === id} onClick={() => setArtId(id)}><Art id={id}/>{label(id)}</button>)}</div><h3>Animation</h3><div className="chips">{presets.map(p => <button key={p} aria-pressed={preset === p} onClick={() => setPreset(p)}>{label(p)}</button>)}</div><div className="preview-stage" aria-label="Animation preview"><Scene key={`${preset}-${artId}`} text={preview ?? ''} artId={artId} preset={preset} paused={paused}/></div></>}
+      {step === 3 && <><h2>Your preview</h2><div className="preview-stage"><Scene key={`${preset}-${artId}`} text={preview ?? ''} artId={artId} preset={preset} paused={paused}/></div><button className="motion-toggle" onClick={() => setPaused(!paused)}>{paused ? 'Play motion' : 'Pause motion'}</button></>}
+      </div><footer>{step > 0 && <button onClick={() => setStep(step - 1)}>Back</button>}{step < 3 ? <button className="primary" onClick={() => setStep(step + 1)}>Next</button> : <button className="primary" disabled={!preview} onClick={() => perform(() => { addPost({ version: content.version, topicId, patternId, choices: selected, artId }, preset); setView('home'); setFilter('all'); setIndex(0); })}>Post to garden</button>}</footer></section> : <>
+      {current ? <section className="feed-stage" aria-label={`Meme ${Math.min(index + 1, visible.length)} of ${visible.length}`} onTouchStart={e => { suppressTap.current = false; touch.current = (e.target as HTMLElement).closest('.stage-tap') ? e.touches[0].clientY : null; }} onTouchEnd={e => { if (touch.current !== null) { const d = touch.current - e.changedTouches[0].clientY; if (Math.abs(d) > 50) { suppressTap.current = true; move(d > 0 ? 1 : -1); } touch.current = null; } }} onWheel={e => { if (Math.abs(e.deltaY) > 20 && Date.now() - wheel.current > 600) { wheel.current = Date.now(); move(e.deltaY > 0 ? 1 : -1); } }}>
+        <div className="stage-tap" onClick={() => { if (suppressTap.current) { suppressTap.current = false; return; } move(1); }} aria-hidden="true"><Scene key={current.postId} text={current.text} artId={current.artId} preset={current.animation?.preset ?? 'zoom'} paused={paused || replyOpen}/></div>
+        <header className="feed-top"><strong>✿ <span>Meme Garden</span></strong><label><span className="sr-only">Filter by topic</span><select value={filter} onChange={e => { setFilter(e.target.value); setIndex(0); }}><option value="all">All topics</option>{topics.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}</select></label><button onClick={() => setPaused(!paused)} aria-label={paused ? 'Play animation' : 'Pause animation'}>{paused ? '▶' : 'Ⅱ'}</button></header>
+        <div className="post-meta"><strong>{current.seeded ? '✿ Garden inspiration' : '✿ Your meme'}</strong><span>{label(current.topicId)} · {current.seeded ? 'Fictional example' : 'Only on this device'}</span></div>
+        <div className="side-actions"><button aria-label="Previous meme" disabled={index === 0} onClick={() => move(-1)}>⌃<small>Previous</small></button><button aria-label={current.liked ? 'Unlike meme' : 'Like meme'} aria-pressed={current.liked} onTouchStart={e => { const t = e.touches[0]; likeTouch.current = { x: t.clientX, y: t.clientY }; }} onTouchCancel={() => { likeTouch.current = null; }} onTouchEnd={e => { e.stopPropagation(); const start = likeTouch.current; const end = e.changedTouches[0]; likeTouch.current = null; if (!start || !end || Math.hypot(end.clientX - start.x, end.clientY - start.y) > 10) return; lastLikeTouch.current = Date.now(); perform(() => toggleLike(current.postId)); }} onClick={e => { if (e.detail !== 0 && Date.now() - lastLikeTouch.current < 700) return; perform(() => toggleLike(current.postId)); }}>{current.liked ? '♥' : '♡'}<small>{current.likeCount}</small></button><button aria-label="Replies" onClick={() => setReplyOpen(true)}>☷<small>{current.replies.length}</small></button>{!current.seeded && <button aria-label="Remove your meme" onClick={() => perform(() => { removeOwnPost(current.postId); setIndex(i => Math.max(0, i - 1)); })}>×<small>Remove</small></button>}<button aria-label="Next meme" disabled={index >= visible.length - 1} onClick={() => move(1)}>⌄<small>Next</small></button></div>
+      </section> : <section className="empty"><h1>{view === 'mine' ? 'Your garden is waiting' : 'No memes here yet'}</h1><p>Make a little something for this device.</p><button onClick={() => navigate('create')}>Create a meme</button></section>}
+      {replyOpen && current && <div className="sheet-backdrop" onClick={() => setReplyOpen(false)}><section className="sheet" role="dialog" aria-modal="true" aria-label="Replies" onClick={e => e.stopPropagation()}><header><h2>Replies</h2><button onClick={() => setReplyOpen(false)} aria-label="Close replies">×</button></header>{current.replies.map((r,i) => <p key={i}>✿ {r.text}</p>)}<h3>Pick a reply</h3><div className="chips">{content.replies.filter(r => !current.replies.some(reply => reply.reactionId === r.id)).map(r => <button key={r.id} onClick={() => perform(() => { addReply(current.postId, r.id); setReplyOpen(false); })}>{r.text}</button>)}</div></section></div>}
+      <nav className="bottom-nav" aria-label="Main navigation"><button aria-current={view === 'home' ? 'page' : undefined} onClick={() => navigate('home')}>⌂<small>Home</small></button><button className="create-nav" onClick={() => navigate('create')}>＋<small>Create</small></button><button aria-current={view === 'mine' ? 'page' : undefined} onClick={() => navigate('mine')}>❀<small>My memes</small></button></nav>
+    </>}
+  </main>;
 }

@@ -21,6 +21,18 @@ describe('local prototype', () => {
     removeOwnPost(post.postId);
     expect(getPosts()).toHaveLength(6);
   });
+  it('preserves legacy data and validates animation metadata', () => {
+    const seed = getPosts()[0];
+    toggleLike(seed.postId); addReply(seed.postId, 'haha');
+    const id = addPost(recipe, 'party');
+    expect(getPosts().find(p => p.postId === id)?.animation).toEqual({ version: 1, preset: 'party' });
+    expect(getPosts().find(p => p.postId === seed.postId)).toMatchObject({ liked: true, replies: [{ text: 'That made me smile!' }] });
+    expect(() => addPost(recipe, 'bad' as never)).toThrow();
+    const state = JSON.parse(data.get('meme-garden-prototype-v1')!);
+    state.posts.find((p: { postId: string }) => p.postId === id).animation = { version: 99, preset: 'party' };
+    data.set('meme-garden-prototype-v1', JSON.stringify(state));
+    expect(getPosts().find(p => p.postId === id)?.animation).toBeUndefined();
+  });
   it('rejects unapproved recipes and replies', () => {
     expect(() => addPost({ ...recipe, artId: 'pizza' })).toThrow();
     expect(() => addPost({ ...recipe, choices: { ...recipe.choices, extra: 'x' } })).toThrow();
