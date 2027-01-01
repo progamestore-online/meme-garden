@@ -111,3 +111,8 @@
 .template-fictional{position:absolute;z-index:2;left:7%;bottom:15.5%;margin:0;color:#ffffffcc;font-size:.68rem;font-weight:700;text-shadow:0 1px 4px #000}
 .template-scene.compact .template-fictional{display:none}
 @media(max-width:360px){.template-grid{grid-template-columns:repeat(auto-fill,minmax(8.4rem,1fr))}.template-bubble{right:22%}}
+
+.music-picker{padding:.8rem 1rem;background:#fff8;border-radius:1rem;margin:.6rem}
+.music-picker h3{margin:.2rem 0}.music-note,.music-credit{font-size:.8rem;opacity:.75}
+.music-choice{display:inline-flex;gap:.25rem;align-items:stretch}
+.music-choice button small{display:block;font-size:.65rem;opacity:.7}

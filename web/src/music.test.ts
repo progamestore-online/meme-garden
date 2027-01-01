@@ -1,0 +1,25 @@
+import { describe, it, expect } from 'vitest';
+import { musicCatalogue, getMusicClip, clipDurationSeconds } from './music';
+describe('PGS Music Library seed catalogue', () => {
+  it('has at least 8 clips across moods with unique ids', () => {
+    expect(musicCatalogue.length).toBeGreaterThanOrEqual(8);
+    expect(new Set(musicCatalogue.map(c => c.id)).size).toBe(musicCatalogue.length);
+    const moods = new Set(musicCatalogue.flatMap(c => c.moods));
+    for (const m of ['k-pop','cute','chill','dramatic','quiz','romantic','funny','epic']) expect(moods.has(m)).toBe(true);
+  });
+  it('every clip is a well-formed loop with licence and credit', () => {
+    for (const c of musicCatalogue) {
+      expect(c.melody).toHaveLength(c.bars * 8);
+      expect(c.bass).toHaveLength(c.bars * 8);
+      expect(c.drums).toHaveLength(c.bars * 8);
+      expect(c.licence).toBeTruthy(); expect(c.credit).toBeTruthy(); expect(c.source).toBeTruthy();
+      expect(clipDurationSeconds(c)).toBeGreaterThan(2);
+      expect(clipDurationSeconds(c)).toBeLessThan(20);
+    }
+  });
+  it('looks up clips by id only', () => {
+    expect(getMusicClip('kpop-sparkle-beat')?.title).toBe('Sparkle Beat');
+    expect(getMusicClip('nope')).toBeNull();
+    expect(getMusicClip(42)).toBeNull();
+  });
+});
