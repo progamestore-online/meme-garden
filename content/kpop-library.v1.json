@@ -1,0 +1,3767 @@
+{
+ "version": "1",
+ "reviewedAt": "2027-01-02",
+ "note": "Local-only K-pop knowledge library. Facts/quizzes/trivia are sourced from official pages listed per record; jokes are fictional fan point of view. Notable songs are labelled as such; no popularity ranking is claimed.",
+ "records": [
+  {
+   "id": "fact-bp-debut",
+   "type": "fact",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": "square-one",
+   "songId": null,
+   "artId": "bp-group",
+   "text": "Did you know? BLACKPINK debuted with the single album SQUARE ONE on 8 August 2016.",
+   "sourceUrl": "https://www.ygfamily.com/en/artists/blackpink/discography/228",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-bp-the-album",
+   "type": "fact",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": "the-album",
+   "songId": "lovesick-girls",
+   "artId": "bp-group",
+   "text": "Did you know? THE ALBUM (2 October 2020) was BLACKPINK's first full album, led by Lovesick Girls.",
+   "sourceUrl": "https://m.ygfamily.com/en/artists/blackpink/discography/249",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-bp-songwriting",
+   "type": "fact",
+   "groupId": "blackpink",
+   "memberIds": [
+    "Jisoo",
+    "Jennie"
+   ],
+   "releaseId": "the-album",
+   "songId": "lovesick-girls",
+   "artId": "bp-jisoo",
+   "text": "Did you know? Jisoo and Jennie have songwriting credits on BLACKPINK's THE ALBUM era, including Lovesick Girls.",
+   "sourceUrl": "https://m.ygfamily.com/en/artists/blackpink/discography/249",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-bp-born-pink",
+   "type": "fact",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": "born-pink",
+   "songId": null,
+   "artId": "bp-group",
+   "text": "Did you know? BORN PINK (16 September 2022) is BLACKPINK's second full album, with Shut Down and Pink Venom as its lead songs.",
+   "sourceUrl": "https://ygfamily.com/en/artists/blackpink/discography/255",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-bp-ice-cream",
+   "type": "fact",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "ice-cream",
+   "artId": "bp-group",
+   "text": "Did you know? BLACKPINK's Ice Cream is a collaboration with Selena Gomez.",
+   "sourceUrl": "https://ygfamily.com/en/artists/blackpink/discography/246",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-jisoo-me",
+   "type": "fact",
+   "groupId": "blackpink",
+   "memberIds": [
+    "Jisoo"
+   ],
+   "releaseId": "me",
+   "songId": "flower",
+   "artId": "bp-jisoo",
+   "text": "Did you know? Jisoo's solo single album ME is led by the song FLOWER.",
+   "sourceUrl": "https://www.ygfamily.com/en/artists/jisoo/discography/492",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-jennie-solo",
+   "type": "fact",
+   "groupId": "blackpink",
+   "memberIds": [
+    "Jennie"
+   ],
+   "releaseId": null,
+   "songId": "solo",
+   "artId": "bp-jennie",
+   "text": "Did you know? Jennie's solo debut song is literally called SOLO.",
+   "sourceUrl": "https://ygex.jp/blackpink/news/detail.php?id=1067226",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-rose-r",
+   "type": "fact",
+   "groupId": "blackpink",
+   "memberIds": [
+    "Rosé"
+   ],
+   "releaseId": "r",
+   "songId": null,
+   "artId": "bp-rose",
+   "text": "Did you know? Rosé's solo single album R contains On the Ground and Gone, and she co-wrote on it.",
+   "sourceUrl": "https://ygex.jp/blackpink/news/detail.php?id=1090181",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-lisa-lalisa",
+   "type": "fact",
+   "groupId": "blackpink",
+   "memberIds": [
+    "Lisa"
+   ],
+   "releaseId": "lalisa",
+   "songId": "lalisa",
+   "artId": "bp-lisa",
+   "text": "Did you know? Lisa's solo single album LALISA was released on 10 September 2021.",
+   "sourceUrl": "https://ygex.jp/blackpink/discography/detail.php?id=1018559",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-bp-members",
+   "type": "fact",
+   "groupId": "blackpink",
+   "memberIds": [
+    "Jisoo",
+    "Jennie",
+    "Rosé",
+    "Lisa"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bp-jisoo",
+   "text": "Did you know? BLACKPINK has four members: Jisoo, Jennie, Rosé and Lisa.",
+   "sourceUrl": "https://ygfamily.com/en/artists/blackpink/discography",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-illit-debut",
+   "type": "fact",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": "super-real-me",
+   "songId": "magnetic",
+   "artId": "illit-group",
+   "text": "Did you know? ILLIT debuted with the mini album SUPER REAL ME on 25 March 2024, led by Magnetic.",
+   "sourceUrl": "https://beliftlab.com/artist/discography/ILLIT/8",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-illit-tracks",
+   "type": "fact",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": "super-real-me",
+   "songId": null,
+   "artId": "illit-group",
+   "text": "Did you know? SUPER REAL ME also includes Lucky Girl Syndrome, My World and Midnight Fiction.",
+   "sourceUrl": "https://beliftlab.com/artist/discography/ILLIT/8",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-illit-like",
+   "type": "fact",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": "ill-like-you",
+   "songId": "cherish-my-love",
+   "artId": "illit-group",
+   "text": "Did you know? ILLIT's I'LL LIKE YOU is led by Cherish (My Love).",
+   "sourceUrl": "https://beliftlab.com/artist/discography/ILLIT/11",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-illit-bomb",
+   "type": "fact",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": "bomb",
+   "songId": "do-the-dance",
+   "artId": "illit-group",
+   "text": "Did you know? ILLIT's mini album bomb is led by Do the Dance.",
+   "sourceUrl": "https://beliftlab.com/artist/discography/ILLIT/15",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-illit-almond",
+   "type": "fact",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": "almond-chocolate",
+   "songId": null,
+   "artId": "illit-group",
+   "text": "Did you know? ILLIT has a release called Almond Chocolate.",
+   "sourceUrl": "https://beliftlab.com/artist/discography/ILLIT/13",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-illit-notcute",
+   "type": "fact",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": "not-cute-anymore",
+   "songId": null,
+   "artId": "illit-group",
+   "text": "Did you know? ILLIT has a release called NOT CUTE ANYMORE.",
+   "sourceUrl": "https://beliftlab.com/artist/discography/ILLIT/16",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-yunah-writing",
+   "type": "fact",
+   "groupId": "illit",
+   "memberIds": [
+    "Yunah"
+   ],
+   "releaseId": null,
+   "songId": "do-the-dance",
+   "artId": "illit-yunah",
+   "text": "Did you know? Yunah talked about her first songwriting credit in a Weverse Magazine interview about Do the Dance.",
+   "sourceUrl": "https://magazine.weverse.io/article/view/1498?lang=en",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-minju-host",
+   "type": "fact",
+   "groupId": "illit",
+   "memberIds": [
+    "Minju"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "illit-minju",
+   "text": "Did you know? Minju was announced as a Music Bank host in an official ILLIT notice.",
+   "sourceUrl": "https://weverse.io/illit/notice/33444",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-moka-rehearsal",
+   "type": "fact",
+   "groupId": "illit",
+   "memberIds": [
+    "Moka"
+   ],
+   "releaseId": null,
+   "songId": "magnetic",
+   "artId": "illit-moka",
+   "text": "Did you know? Moka's Magnetic choreography rehearsal was featured by Weverse Magazine.",
+   "sourceUrl": "https://magazine.weverse.io/article/view/1073?lang=en",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-wonhee-rehearsal",
+   "type": "fact",
+   "groupId": "illit",
+   "memberIds": [
+    "Wonhee"
+   ],
+   "releaseId": null,
+   "songId": "magnetic",
+   "artId": "illit-wonhee",
+   "text": "Did you know? Wonhee's detailed Magnetic rehearsal process was featured by Weverse Magazine.",
+   "sourceUrl": "https://magazine.weverse.io/article/view/1070?lang=en",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-iroha-hiphop",
+   "type": "fact",
+   "groupId": "illit",
+   "memberIds": [
+    "Iroha"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "illit-iroha",
+   "text": "Did you know? Iroha talked about her interest in hip-hop dance in a Weverse Magazine interview.",
+   "sourceUrl": "https://magazine.weverse.io/article/view/1496?lang=en",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-gllit",
+   "type": "fact",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "illit-group",
+   "text": "Did you know? ILLIT's fandom name is GLLIT.",
+   "sourceUrl": "https://weverse.io/illit/notice/40453",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-illit-members",
+   "type": "fact",
+   "groupId": "illit",
+   "memberIds": [
+    "Yunah",
+    "Minju",
+    "Moka",
+    "Wonhee",
+    "Iroha"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "illit-yunah",
+   "text": "Did you know? ILLIT has five members: Yunah, Minju, Moka, Wonhee and Iroha.",
+   "sourceUrl": "https://beliftlab.com/artist/profile/ILLIT?lang=en",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-bm-batter-up",
+   "type": "fact",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "batter-up",
+   "artId": "bm-group",
+   "text": "Did you know? BABYMONSTER's debut digital single BATTER UP was released on 27 November 2023.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1594",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-bm-babymons7er",
+   "type": "fact",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": "babymons7er",
+   "songId": "sheesh",
+   "artId": "bm-group",
+   "text": "Did you know? BABYMONS7ER (1 April 2024) presented BABYMONSTER as a seven-member group, led by SHEESH.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1594",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-bm-like-that",
+   "type": "fact",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": "babymons7er",
+   "songId": "like-that",
+   "artId": "bm-group",
+   "text": "Did you know? BABYMONSTER's LIKE THAT is connected with Charlie Puth in the official discography notes.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1594",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-bm-dream",
+   "type": "fact",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": "babymons7er",
+   "songId": "dream",
+   "artId": "bm-group",
+   "text": "Did you know? DREAM was BABYMONSTER's pre-debut song, later included on BABYMONS7ER.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1594",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-bm-drip",
+   "type": "fact",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": "drip",
+   "songId": null,
+   "artId": "bm-group",
+   "text": "Did you know? DRIP (1 November 2024) is BABYMONSTER's first full album and has nine tracks.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1615",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-bm-tokyo",
+   "type": "fact",
+   "groupId": "babymonster",
+   "memberIds": [
+    "Ruka",
+    "Asa"
+   ],
+   "releaseId": "drip",
+   "songId": "woke-up-in-tokyo",
+   "artId": "bm-ruka",
+   "text": "Did you know? Ruka and Asa perform Woke Up In Tokyo on BABYMONSTER's DRIP.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1615",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-bm-forever",
+   "type": "fact",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": "drip",
+   "songId": "forever",
+   "artId": "bm-group",
+   "text": "Did you know? FOREVER is a notable BABYMONSTER song from the DRIP era.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1615",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-bm-recording",
+   "type": "fact",
+   "groupId": "babymonster",
+   "memberIds": [
+    "Ahyeon",
+    "Asa"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-ahyeon",
+   "text": "Did you know? YG shared a recording story featuring Ahyeon and Asa.",
+   "sourceUrl": "https://www.ygfamily.com/en/news/report/6640",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-bm-mama",
+   "type": "fact",
+   "groupId": "babymonster",
+   "memberIds": [
+    "Pharita",
+    "Ahyeon",
+    "Rora"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-pharita",
+   "text": "Did you know? Pharita, Ahyeon and Rora were featured in YG's report on 2025 MAMA songs.",
+   "sourceUrl": "https://ygfamily.com/en/news/report/7315",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-rami-dinosaur",
+   "type": "fact",
+   "groupId": "babymonster",
+   "memberIds": [
+    "Rami"
+   ],
+   "releaseId": null,
+   "songId": "dinosaur",
+   "artId": "bm-rami",
+   "text": "Did you know? Rami performed AKMU's DINOSAUR in a YG-shared performance.",
+   "sourceUrl": "https://www.ygfamily.com/en/news/report/5951",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-rora-acting",
+   "type": "fact",
+   "groupId": "babymonster",
+   "memberIds": [
+    "Rora"
+   ],
+   "releaseId": null,
+   "songId": "love-in-my-heart",
+   "artId": "bm-rora",
+   "text": "Did you know? Rora acted in the Love In My Heart music video story shared by YG.",
+   "sourceUrl": "https://www.ygfamily.com/en/news/report/6612",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-bm-bangkok",
+   "type": "fact",
+   "groupId": "babymonster",
+   "memberIds": [
+    "Pharita",
+    "Chiquita"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-pharita",
+   "text": "Did you know? Pharita and Chiquita were featured in YG's Bangkok fan-meet report.",
+   "sourceUrl": "https://www.ygfamily.com/en/news/report/6352",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-monstiez",
+   "type": "fact",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-group",
+   "text": "Did you know? BABYMONSTER's fandom name is MONSTIEZ.",
+   "sourceUrl": "https://www.ygfamily.com/en/news/report/6352",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-bm-members",
+   "type": "fact",
+   "groupId": "babymonster",
+   "memberIds": [
+    "Ruka",
+    "Pharita",
+    "Asa",
+    "Ahyeon",
+    "Rami",
+    "Rora",
+    "Chiquita"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-ruka",
+   "text": "Did you know? BABYMONSTER has seven members: Ruka, Pharita, Asa, Ahyeon, Rami, Rora and Chiquita.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1594",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-bts-dynamite",
+   "type": "fact",
+   "groupId": "bts",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "dynamite",
+   "artId": "bts-group",
+   "text": "Did you know? BTS's Dynamite was their first fully English-language song.",
+   "sourceUrl": "https://ibighit.com/legacy/bts/dynamite-en.html",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-bts-butter",
+   "type": "fact",
+   "groupId": "bts",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "butter",
+   "artId": "bts-group",
+   "text": "Did you know? BTS's Butter was their second fully English-language song, after Dynamite.",
+   "sourceUrl": "https://ibighit.com/legacy/bts/butter-en.html",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-bts-ptd",
+   "type": "fact",
+   "groupId": "bts",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "permission-to-dance",
+   "artId": "bts-group",
+   "text": "Did you know? Ed Sheeran has a songwriting credit on BTS's Permission to Dance.",
+   "sourceUrl": "https://ibighit.com/legacy/bts/butter-2-en.html",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-skz-oddinary",
+   "type": "fact",
+   "groupId": "skz",
+   "memberIds": [],
+   "releaseId": "oddinary",
+   "songId": "maniac",
+   "artId": "skz-group",
+   "text": "Did you know? Stray Kids' ODDINARY is led by MANIAC.",
+   "sourceUrl": "https://straykids.jype.com/discography/i8f7p3s8",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-skz-5star",
+   "type": "fact",
+   "groupId": "skz",
+   "memberIds": [],
+   "releaseId": "5-star",
+   "songId": "s-class",
+   "artId": "skz-group",
+   "text": "Did you know? Stray Kids' 5-STAR is led by S-Class.",
+   "sourceUrl": "https://straykids.jype.com/discography/qzpj0tbd",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-ive-singles",
+   "type": "fact",
+   "groupId": "ive",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "ive-group",
+   "text": "Did you know? IVE's first three singles in order were ELEVEN, LOVE DIVE and After LIKE.",
+   "sourceUrl": "https://www.starship-ent.com/musician/ive?page=1&tab=2",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-ive-album",
+   "type": "fact",
+   "groupId": "ive",
+   "memberIds": [],
+   "releaseId": "ive-ive",
+   "songId": "i-am",
+   "artId": "ive-group",
+   "text": "Did you know? IVE's first full album I've IVE is led by I AM.",
+   "sourceUrl": "https://www.starship-ent.com/board/newrelease/475",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-lsf-name",
+   "type": "fact",
+   "groupId": "lsf",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "lsf-group",
+   "text": "Did you know? LE SSERAFIM's name is an anagram of I'M FEARLESS.",
+   "sourceUrl": "https://sourcemusic.com/en/lesserafim/profile",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-lsf-unforgiven",
+   "type": "fact",
+   "groupId": "lsf",
+   "memberIds": [],
+   "releaseId": "unforgiven",
+   "songId": null,
+   "artId": "lsf-group",
+   "text": "Did you know? LE SSERAFIM's UNFORGIVEN followed FEARLESS and ANTIFRAGILE in their early title-track run.",
+   "sourceUrl": "https://sourcemusic.com/en/lesserafim/discography/view/?album=unforgiven",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-lsf-yunjin",
+   "type": "fact",
+   "groupId": "lsf",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "perfect-night",
+   "artId": "lsf-group",
+   "text": "Did you know? Huh Yunjin co-wrote LE SSERAFIM's Perfect Night.",
+   "sourceUrl": "https://sourcemusic.com/en/lesserafim/discography/view/?album=perfect-night",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-aes-armageddon",
+   "type": "fact",
+   "groupId": "aes",
+   "memberIds": [],
+   "releaseId": "armageddon",
+   "songId": null,
+   "artId": "aes-group",
+   "text": "Did you know? aespa's first full album Armageddon has two title tracks: Supernova and Armageddon.",
+   "sourceUrl": "https://global.shop.smtown.com/products/the-1st-album-armageddon-lp-ver",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-aes-whiplash",
+   "type": "fact",
+   "groupId": "aes",
+   "memberIds": [],
+   "releaseId": "whiplash",
+   "songId": null,
+   "artId": "aes-group",
+   "text": "Did you know? Whiplash is aespa's fifth mini album.",
+   "sourceUrl": "https://global.shop.smtown.com/products/the-5th-mini-album-whiplash-lp-ver",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-kse-sis",
+   "type": "fact",
+   "groupId": "kse",
+   "memberIds": [],
+   "releaseId": "sis",
+   "songId": "touch",
+   "artId": "kse-group",
+   "text": "Did you know? KATSEYE's SIS (Soft Is Strong) includes the song Touch.",
+   "sourceUrl": "https://shop.katseye.world/collections/eras/products/katseye-sis-soft-is-strong-digital-album",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-kse-chaos",
+   "type": "fact",
+   "groupId": "kse",
+   "memberIds": [],
+   "releaseId": "beautiful-chaos",
+   "songId": null,
+   "artId": "kse-group",
+   "text": "Did you know? KATSEYE's BEAUTIFUL CHAOS EP includes Gnarly, Gabriela, Gameboy, Mean Girls and M.I.A.",
+   "sourceUrl": "https://shop.katseye.world/collections/music/products/beautiful-chaos-digital-ep",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-crt-ep",
+   "type": "fact",
+   "groupId": "crt",
+   "memberIds": [],
+   "releaseId": "color-outside-the-lines",
+   "songId": "what-you-want",
+   "artId": "crt-group",
+   "text": "Did you know? CORTIS debuted with the EP COLOR OUTSIDE THE LINES, led by What You Want.",
+   "sourceUrl": "https://ibighit.com/en/cortis/discography/detail/color-outside-the-lines",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-crt-credits",
+   "type": "fact",
+   "groupId": "crt",
+   "memberIds": [],
+   "releaseId": "color-outside-the-lines",
+   "songId": null,
+   "artId": "crt-group",
+   "text": "Did you know? All five CORTIS members contributed to GO! and JoyRide, and Martin, James and Seonghyeon contributed to Lullaby.",
+   "sourceUrl": "https://ibighit.com/en/cortis/discography/detail/color-outside-the-lines",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-group-square-one",
+   "type": "quiz",
+   "format": "release-matching",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": "square-one",
+   "songId": null,
+   "artId": "bp-group",
+   "question": "Which group released SQUARE ONE?",
+   "choices": [
+    "BLACKPINK",
+    "IVE",
+    "LE SSERAFIM",
+    "aespa"
+   ],
+   "answerIndex": 0,
+   "explanation": "SQUARE ONE is a BLACKPINK release.",
+   "sourceUrl": "https://www.ygfamily.com/en/artists/blackpink/discography/228",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-group-the-album",
+   "type": "quiz",
+   "format": "release-matching",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": "the-album",
+   "songId": null,
+   "artId": "bp-group",
+   "question": "Which group released THE ALBUM?",
+   "choices": [
+    "BABYMONSTER",
+    "BTS",
+    "Stray Kids",
+    "BLACKPINK"
+   ],
+   "answerIndex": 3,
+   "explanation": "THE ALBUM is a BLACKPINK release.",
+   "sourceUrl": "https://m.ygfamily.com/en/artists/blackpink/discography/249",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-group-born-pink",
+   "type": "quiz",
+   "format": "release-matching",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": "born-pink",
+   "songId": null,
+   "artId": "bp-group",
+   "question": "Which group released BORN PINK?",
+   "choices": [
+    "BLACKPINK",
+    "ILLIT",
+    "BABYMONSTER",
+    "BTS"
+   ],
+   "answerIndex": 0,
+   "explanation": "BORN PINK is a BLACKPINK release.",
+   "sourceUrl": "https://ygfamily.com/en/artists/blackpink/discography/255",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-group-super-real-me",
+   "type": "quiz",
+   "format": "release-matching",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": "super-real-me",
+   "songId": null,
+   "artId": "illit-group",
+   "question": "Which group released SUPER REAL ME?",
+   "choices": [
+    "KATSEYE",
+    "CORTIS",
+    "BLACKPINK",
+    "ILLIT"
+   ],
+   "answerIndex": 3,
+   "explanation": "SUPER REAL ME is a ILLIT release.",
+   "sourceUrl": "https://beliftlab.com/artist/discography/ILLIT/8",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-group-ill-like-you",
+   "type": "quiz",
+   "format": "release-matching",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": "ill-like-you",
+   "songId": null,
+   "artId": "illit-group",
+   "question": "Which group released I'LL LIKE YOU?",
+   "choices": [
+    "CORTIS",
+    "ILLIT",
+    "BLACKPINK",
+    "BABYMONSTER"
+   ],
+   "answerIndex": 1,
+   "explanation": "I'LL LIKE YOU is a ILLIT release.",
+   "sourceUrl": "https://beliftlab.com/artist/discography/ILLIT/11",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-group-bomb",
+   "type": "quiz",
+   "format": "release-matching",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": "bomb",
+   "songId": null,
+   "artId": "illit-group",
+   "question": "Which group released bomb?",
+   "choices": [
+    "ILLIT",
+    "CORTIS",
+    "BLACKPINK",
+    "BABYMONSTER"
+   ],
+   "answerIndex": 0,
+   "explanation": "bomb is a ILLIT release.",
+   "sourceUrl": "https://beliftlab.com/artist/discography/ILLIT/15",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-group-babymons7er",
+   "type": "quiz",
+   "format": "release-matching",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": "babymons7er",
+   "songId": null,
+   "artId": "bm-group",
+   "question": "Which group released BABYMONS7ER?",
+   "choices": [
+    "ILLIT",
+    "BABYMONSTER",
+    "BTS",
+    "Stray Kids"
+   ],
+   "answerIndex": 1,
+   "explanation": "BABYMONS7ER is a BABYMONSTER release.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1594",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-group-drip",
+   "type": "quiz",
+   "format": "release-matching",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": "drip",
+   "songId": null,
+   "artId": "bm-group",
+   "question": "Which group released DRIP?",
+   "choices": [
+    "LE SSERAFIM",
+    "aespa",
+    "KATSEYE",
+    "BABYMONSTER"
+   ],
+   "answerIndex": 3,
+   "explanation": "DRIP is a BABYMONSTER release.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1615",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-group-oddinary",
+   "type": "quiz",
+   "format": "release-matching",
+   "groupId": "skz",
+   "memberIds": [],
+   "releaseId": "oddinary",
+   "songId": null,
+   "artId": "skz-group",
+   "question": "Which group released ODDINARY?",
+   "choices": [
+    "BLACKPINK",
+    "ILLIT",
+    "Stray Kids",
+    "BABYMONSTER"
+   ],
+   "answerIndex": 2,
+   "explanation": "ODDINARY is a Stray Kids release.",
+   "sourceUrl": "https://straykids.jype.com/discography/i8f7p3s8",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-group-5-star",
+   "type": "quiz",
+   "format": "release-matching",
+   "groupId": "skz",
+   "memberIds": [],
+   "releaseId": "5-star",
+   "songId": null,
+   "artId": "skz-group",
+   "question": "Which group released 5-STAR?",
+   "choices": [
+    "Stray Kids",
+    "aespa",
+    "KATSEYE",
+    "CORTIS"
+   ],
+   "answerIndex": 0,
+   "explanation": "5-STAR is a Stray Kids release.",
+   "sourceUrl": "https://straykids.jype.com/discography/qzpj0tbd",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-group-ive-ive",
+   "type": "quiz",
+   "format": "release-matching",
+   "groupId": "ive",
+   "memberIds": [],
+   "releaseId": "ive-ive",
+   "songId": null,
+   "artId": "ive-group",
+   "question": "Which group released I've IVE?",
+   "choices": [
+    "aespa",
+    "IVE",
+    "KATSEYE",
+    "CORTIS"
+   ],
+   "answerIndex": 1,
+   "explanation": "I've IVE is a IVE release.",
+   "sourceUrl": "https://www.starship-ent.com/board/newrelease/475",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-group-unforgiven",
+   "type": "quiz",
+   "format": "release-matching",
+   "groupId": "lsf",
+   "memberIds": [],
+   "releaseId": "unforgiven",
+   "songId": null,
+   "artId": "lsf-group",
+   "question": "Which group released UNFORGIVEN?",
+   "choices": [
+    "CORTIS",
+    "BLACKPINK",
+    "ILLIT",
+    "LE SSERAFIM"
+   ],
+   "answerIndex": 3,
+   "explanation": "UNFORGIVEN is a LE SSERAFIM release.",
+   "sourceUrl": "https://sourcemusic.com/en/lesserafim/discography/view/?album=unforgiven",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-group-armageddon",
+   "type": "quiz",
+   "format": "release-matching",
+   "groupId": "aes",
+   "memberIds": [],
+   "releaseId": "armageddon",
+   "songId": null,
+   "artId": "aes-group",
+   "question": "Which group released Armageddon?",
+   "choices": [
+    "Stray Kids",
+    "IVE",
+    "aespa",
+    "LE SSERAFIM"
+   ],
+   "answerIndex": 2,
+   "explanation": "Armageddon is a aespa release.",
+   "sourceUrl": "https://global.shop.smtown.com/products/the-1st-album-armageddon-lp-ver",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-group-whiplash",
+   "type": "quiz",
+   "format": "release-matching",
+   "groupId": "aes",
+   "memberIds": [],
+   "releaseId": "whiplash",
+   "songId": null,
+   "artId": "aes-group",
+   "question": "Which group released Whiplash?",
+   "choices": [
+    "aespa",
+    "LE SSERAFIM",
+    "KATSEYE",
+    "CORTIS"
+   ],
+   "answerIndex": 0,
+   "explanation": "Whiplash is a aespa release.",
+   "sourceUrl": "https://global.shop.smtown.com/products/the-5th-mini-album-whiplash-lp-ver",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-group-sis",
+   "type": "quiz",
+   "format": "release-matching",
+   "groupId": "kse",
+   "memberIds": [],
+   "releaseId": "sis",
+   "songId": null,
+   "artId": "kse-group",
+   "question": "Which group released SIS (Soft Is Strong)?",
+   "choices": [
+    "CORTIS",
+    "BLACKPINK",
+    "ILLIT",
+    "KATSEYE"
+   ],
+   "answerIndex": 3,
+   "explanation": "SIS (Soft Is Strong) is a KATSEYE release.",
+   "sourceUrl": "https://shop.katseye.world/collections/eras/products/katseye-sis-soft-is-strong-digital-album",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-group-beautiful-chaos",
+   "type": "quiz",
+   "format": "release-matching",
+   "groupId": "kse",
+   "memberIds": [],
+   "releaseId": "beautiful-chaos",
+   "songId": null,
+   "artId": "kse-group",
+   "question": "Which group released BEAUTIFUL CHAOS?",
+   "choices": [
+    "KATSEYE",
+    "CORTIS",
+    "BLACKPINK",
+    "ILLIT"
+   ],
+   "answerIndex": 0,
+   "explanation": "BEAUTIFUL CHAOS is a KATSEYE release.",
+   "sourceUrl": "https://shop.katseye.world/collections/music/products/beautiful-chaos-digital-ep",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-group-color-outside-the-lines",
+   "type": "quiz",
+   "format": "release-matching",
+   "groupId": "crt",
+   "memberIds": [],
+   "releaseId": "color-outside-the-lines",
+   "songId": null,
+   "artId": "crt-group",
+   "question": "Which group released COLOR OUTSIDE THE LINES?",
+   "choices": [
+    "IVE",
+    "LE SSERAFIM",
+    "aespa",
+    "CORTIS"
+   ],
+   "answerIndex": 3,
+   "explanation": "COLOR OUTSIDE THE LINES is a CORTIS release.",
+   "sourceUrl": "https://ibighit.com/en/cortis/discography/detail/color-outside-the-lines",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-lead-the-album",
+   "type": "quiz",
+   "format": "lead-track",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": "the-album",
+   "songId": null,
+   "artId": "bp-group",
+   "question": "What is the lead song of BLACKPINK's THE ALBUM?",
+   "choices": [
+    "Lovesick Girls",
+    "Magnetic",
+    "Cherish (My Love)",
+    "Do the Dance"
+   ],
+   "answerIndex": 0,
+   "explanation": "Lovesick Girls leads THE ALBUM.",
+   "sourceUrl": "https://m.ygfamily.com/en/artists/blackpink/discography/249",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-song-album-the-album",
+   "type": "trivia",
+   "format": "song-album-matching",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": "the-album",
+   "songId": null,
+   "artId": "bp-group",
+   "question": "Lovesick Girls is the lead song of which BLACKPINK release?",
+   "choices": [
+    "SIS (Soft Is Strong)",
+    "THE ALBUM",
+    "BEAUTIFUL CHAOS",
+    "COLOR OUTSIDE THE LINES"
+   ],
+   "answerIndex": 1,
+   "explanation": "Lovesick Girls leads THE ALBUM.",
+   "sourceUrl": "https://m.ygfamily.com/en/artists/blackpink/discography/249",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-lead-super-real-me",
+   "type": "quiz",
+   "format": "lead-track",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": "super-real-me",
+   "songId": null,
+   "artId": "illit-group",
+   "question": "What is the lead song of ILLIT's SUPER REAL ME?",
+   "choices": [
+    "Magnetic",
+    "I AM",
+    "What You Want",
+    "Ice Cream"
+   ],
+   "answerIndex": 0,
+   "explanation": "Magnetic leads SUPER REAL ME.",
+   "sourceUrl": "https://beliftlab.com/artist/discography/ILLIT/8",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-song-album-super-real-me",
+   "type": "trivia",
+   "format": "song-album-matching",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": "super-real-me",
+   "songId": null,
+   "artId": "illit-group",
+   "question": "Magnetic is the lead song of which ILLIT release?",
+   "choices": [
+    "SIS (Soft Is Strong)",
+    "SUPER REAL ME",
+    "BEAUTIFUL CHAOS",
+    "COLOR OUTSIDE THE LINES"
+   ],
+   "answerIndex": 1,
+   "explanation": "Magnetic leads SUPER REAL ME.",
+   "sourceUrl": "https://beliftlab.com/artist/discography/ILLIT/8",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-lead-ill-like-you",
+   "type": "quiz",
+   "format": "lead-track",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": "ill-like-you",
+   "songId": null,
+   "artId": "illit-group",
+   "question": "What is the lead song of ILLIT's I'LL LIKE YOU?",
+   "choices": [
+    "I AM",
+    "What You Want",
+    "Cherish (My Love)",
+    "Ice Cream"
+   ],
+   "answerIndex": 2,
+   "explanation": "Cherish (My Love) leads I'LL LIKE YOU.",
+   "sourceUrl": "https://beliftlab.com/artist/discography/ILLIT/11",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-song-album-ill-like-you",
+   "type": "trivia",
+   "format": "song-album-matching",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": "ill-like-you",
+   "songId": null,
+   "artId": "illit-group",
+   "question": "Cherish (My Love) is the lead song of which ILLIT release?",
+   "choices": [
+    "Armageddon",
+    "Whiplash",
+    "SIS (Soft Is Strong)",
+    "I'LL LIKE YOU"
+   ],
+   "answerIndex": 3,
+   "explanation": "Cherish (My Love) leads I'LL LIKE YOU.",
+   "sourceUrl": "https://beliftlab.com/artist/discography/ILLIT/11",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-lead-bomb",
+   "type": "quiz",
+   "format": "lead-track",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": "bomb",
+   "songId": null,
+   "artId": "illit-group",
+   "question": "What is the lead song of ILLIT's bomb?",
+   "choices": [
+    "BATTER UP",
+    "Do the Dance",
+    "Dynamite",
+    "Butter"
+   ],
+   "answerIndex": 1,
+   "explanation": "Do the Dance leads bomb.",
+   "sourceUrl": "https://beliftlab.com/artist/discography/ILLIT/15",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-song-album-bomb",
+   "type": "trivia",
+   "format": "song-album-matching",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": "bomb",
+   "songId": null,
+   "artId": "illit-group",
+   "question": "Do the Dance is the lead song of which ILLIT release?",
+   "choices": [
+    "BEAUTIFUL CHAOS",
+    "COLOR OUTSIDE THE LINES",
+    "bomb",
+    "SQUARE ONE"
+   ],
+   "answerIndex": 2,
+   "explanation": "Do the Dance leads bomb.",
+   "sourceUrl": "https://beliftlab.com/artist/discography/ILLIT/15",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-lead-babymons7er",
+   "type": "quiz",
+   "format": "lead-track",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": "babymons7er",
+   "songId": null,
+   "artId": "bm-group",
+   "question": "What is the lead song of BABYMONSTER's BABYMONS7ER?",
+   "choices": [
+    "SOLO",
+    "BATTER UP",
+    "SHEESH",
+    "Dynamite"
+   ],
+   "answerIndex": 2,
+   "explanation": "SHEESH leads BABYMONS7ER.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1594",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-song-album-babymons7er",
+   "type": "trivia",
+   "format": "song-album-matching",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": "babymons7er",
+   "songId": null,
+   "artId": "bm-group",
+   "question": "SHEESH is the lead song of which BABYMONSTER release?",
+   "choices": [
+    "ODDINARY",
+    "5-STAR",
+    "I've IVE",
+    "BABYMONS7ER"
+   ],
+   "answerIndex": 3,
+   "explanation": "SHEESH leads BABYMONS7ER.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1594",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-lead-oddinary",
+   "type": "quiz",
+   "format": "lead-track",
+   "groupId": "skz",
+   "memberIds": [],
+   "releaseId": "oddinary",
+   "songId": null,
+   "artId": "skz-group",
+   "question": "What is the lead song of Stray Kids's ODDINARY?",
+   "choices": [
+    "S-Class",
+    "I AM",
+    "What You Want",
+    "MANIAC"
+   ],
+   "answerIndex": 3,
+   "explanation": "MANIAC leads ODDINARY.",
+   "sourceUrl": "https://straykids.jype.com/discography/i8f7p3s8",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-song-album-oddinary",
+   "type": "trivia",
+   "format": "song-album-matching",
+   "groupId": "skz",
+   "memberIds": [],
+   "releaseId": "oddinary",
+   "songId": null,
+   "artId": "skz-group",
+   "question": "MANIAC is the lead song of which Stray Kids release?",
+   "choices": [
+    "ODDINARY",
+    "5-STAR",
+    "I've IVE",
+    "UNFORGIVEN"
+   ],
+   "answerIndex": 0,
+   "explanation": "MANIAC leads ODDINARY.",
+   "sourceUrl": "https://straykids.jype.com/discography/i8f7p3s8",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-lead-5-star",
+   "type": "quiz",
+   "format": "lead-track",
+   "groupId": "skz",
+   "memberIds": [],
+   "releaseId": "5-star",
+   "songId": null,
+   "artId": "skz-group",
+   "question": "What is the lead song of Stray Kids's 5-STAR?",
+   "choices": [
+    "FLOWER",
+    "S-Class",
+    "SOLO",
+    "BATTER UP"
+   ],
+   "answerIndex": 1,
+   "explanation": "S-Class leads 5-STAR.",
+   "sourceUrl": "https://straykids.jype.com/discography/qzpj0tbd",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-song-album-5-star",
+   "type": "trivia",
+   "format": "song-album-matching",
+   "groupId": "skz",
+   "memberIds": [],
+   "releaseId": "5-star",
+   "songId": null,
+   "artId": "skz-group",
+   "question": "S-Class is the lead song of which Stray Kids release?",
+   "choices": [
+    "UNFORGIVEN",
+    "Armageddon",
+    "5-STAR",
+    "Whiplash"
+   ],
+   "answerIndex": 2,
+   "explanation": "S-Class leads 5-STAR.",
+   "sourceUrl": "https://straykids.jype.com/discography/qzpj0tbd",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-lead-ive-ive",
+   "type": "quiz",
+   "format": "lead-track",
+   "groupId": "ive",
+   "memberIds": [],
+   "releaseId": "ive-ive",
+   "songId": null,
+   "artId": "ive-group",
+   "question": "What is the lead song of IVE's I've IVE?",
+   "choices": [
+    "Ice Cream",
+    "FLOWER",
+    "I AM",
+    "SOLO"
+   ],
+   "answerIndex": 2,
+   "explanation": "I AM leads I've IVE.",
+   "sourceUrl": "https://www.starship-ent.com/board/newrelease/475",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-song-album-ive-ive",
+   "type": "trivia",
+   "format": "song-album-matching",
+   "groupId": "ive",
+   "memberIds": [],
+   "releaseId": "ive-ive",
+   "songId": null,
+   "artId": "ive-group",
+   "question": "I AM is the lead song of which IVE release?",
+   "choices": [
+    "SUPER REAL ME",
+    "I'LL LIKE YOU",
+    "bomb",
+    "I've IVE"
+   ],
+   "answerIndex": 3,
+   "explanation": "I AM leads I've IVE.",
+   "sourceUrl": "https://www.starship-ent.com/board/newrelease/475",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-lead-color-outside-the-lines",
+   "type": "quiz",
+   "format": "lead-track",
+   "groupId": "crt",
+   "memberIds": [],
+   "releaseId": "color-outside-the-lines",
+   "songId": null,
+   "artId": "crt-group",
+   "question": "What is the lead song of CORTIS's COLOR OUTSIDE THE LINES?",
+   "choices": [
+    "What You Want",
+    "Ice Cream",
+    "FLOWER",
+    "SOLO"
+   ],
+   "answerIndex": 0,
+   "explanation": "What You Want leads COLOR OUTSIDE THE LINES.",
+   "sourceUrl": "https://ibighit.com/en/cortis/discography/detail/color-outside-the-lines",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-song-album-color-outside-the-lines",
+   "type": "trivia",
+   "format": "song-album-matching",
+   "groupId": "crt",
+   "memberIds": [],
+   "releaseId": "color-outside-the-lines",
+   "songId": null,
+   "artId": "crt-group",
+   "question": "What You Want is the lead song of which CORTIS release?",
+   "choices": [
+    "Whiplash",
+    "COLOR OUTSIDE THE LINES",
+    "SIS (Soft Is Strong)",
+    "BEAUTIFUL CHAOS"
+   ],
+   "answerIndex": 1,
+   "explanation": "What You Want leads COLOR OUTSIDE THE LINES.",
+   "sourceUrl": "https://ibighit.com/en/cortis/discography/detail/color-outside-the-lines",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-track-lucky-girl-syndrome",
+   "type": "trivia",
+   "format": "track-matching",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "lucky-girl-syndrome",
+   "artId": "illit-group",
+   "question": "Which release includes ILLIT's Lucky Girl Syndrome?",
+   "choices": [
+    "COLOR OUTSIDE THE LINES",
+    "SQUARE ONE",
+    "THE ALBUM",
+    "SUPER REAL ME"
+   ],
+   "answerIndex": 3,
+   "explanation": "Lucky Girl Syndrome is on SUPER REAL ME.",
+   "sourceUrl": "https://beliftlab.com/artist/discography/ILLIT/8",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-track-my-world",
+   "type": "trivia",
+   "format": "track-matching",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "my-world",
+   "artId": "illit-group",
+   "question": "Which release includes ILLIT's My World?",
+   "choices": [
+    "I've IVE",
+    "SUPER REAL ME",
+    "UNFORGIVEN",
+    "Armageddon"
+   ],
+   "answerIndex": 1,
+   "explanation": "My World is on SUPER REAL ME.",
+   "sourceUrl": "https://beliftlab.com/artist/discography/ILLIT/8",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-track-midnight-fiction",
+   "type": "trivia",
+   "format": "track-matching",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "midnight-fiction",
+   "artId": "illit-group",
+   "question": "Which release includes ILLIT's Midnight Fiction?",
+   "choices": [
+    "Armageddon",
+    "Whiplash",
+    "SIS (Soft Is Strong)",
+    "SUPER REAL ME"
+   ],
+   "answerIndex": 3,
+   "explanation": "Midnight Fiction is on SUPER REAL ME.",
+   "sourceUrl": "https://beliftlab.com/artist/discography/ILLIT/8",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-track-like-that",
+   "type": "trivia",
+   "format": "track-matching",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "like-that",
+   "artId": "bm-group",
+   "question": "Which release includes BABYMONSTER's LIKE THAT?",
+   "choices": [
+    "THE ALBUM",
+    "BABYMONS7ER",
+    "BORN PINK",
+    "SUPER REAL ME"
+   ],
+   "answerIndex": 1,
+   "explanation": "LIKE THAT is on BABYMONS7ER.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1594",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-track-dream",
+   "type": "trivia",
+   "format": "track-matching",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "dream",
+   "artId": "bm-group",
+   "question": "Which release includes BABYMONSTER's DREAM?",
+   "choices": [
+    "ODDINARY",
+    "5-STAR",
+    "I've IVE",
+    "BABYMONS7ER"
+   ],
+   "answerIndex": 3,
+   "explanation": "DREAM is on BABYMONS7ER.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1594",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-track-woke-up-in-tokyo",
+   "type": "trivia",
+   "format": "track-matching",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "woke-up-in-tokyo",
+   "artId": "bm-group",
+   "question": "Which release includes BABYMONSTER's Woke Up In Tokyo?",
+   "choices": [
+    "SIS (Soft Is Strong)",
+    "DRIP",
+    "BEAUTIFUL CHAOS",
+    "COLOR OUTSIDE THE LINES"
+   ],
+   "answerIndex": 1,
+   "explanation": "Woke Up In Tokyo is on DRIP.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1615",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-track-touch",
+   "type": "trivia",
+   "format": "track-matching",
+   "groupId": "kse",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "touch",
+   "artId": "kse-group",
+   "question": "Which release includes KATSEYE's Touch?",
+   "choices": [
+    "THE ALBUM",
+    "SIS (Soft Is Strong)",
+    "BORN PINK",
+    "SUPER REAL ME"
+   ],
+   "answerIndex": 1,
+   "explanation": "Touch is on SIS (Soft Is Strong).",
+   "sourceUrl": "https://shop.katseye.world/collections/eras/products/katseye-sis-soft-is-strong-digital-album",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-track-gnarly",
+   "type": "trivia",
+   "format": "track-matching",
+   "groupId": "kse",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "gnarly",
+   "artId": "kse-group",
+   "question": "Which release includes KATSEYE's Gnarly?",
+   "choices": [
+    "UNFORGIVEN",
+    "Armageddon",
+    "Whiplash",
+    "BEAUTIFUL CHAOS"
+   ],
+   "answerIndex": 3,
+   "explanation": "Gnarly is on BEAUTIFUL CHAOS.",
+   "sourceUrl": "https://shop.katseye.world/collections/music/products/beautiful-chaos-digital-ep",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-track-gabriela",
+   "type": "trivia",
+   "format": "track-matching",
+   "groupId": "kse",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "gabriela",
+   "artId": "kse-group",
+   "question": "Which release includes KATSEYE's Gabriela?",
+   "choices": [
+    "bomb",
+    "BEAUTIFUL CHAOS",
+    "BABYMONS7ER",
+    "DRIP"
+   ],
+   "answerIndex": 1,
+   "explanation": "Gabriela is on BEAUTIFUL CHAOS.",
+   "sourceUrl": "https://shop.katseye.world/collections/music/products/beautiful-chaos-digital-ep",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-track-supernova",
+   "type": "trivia",
+   "format": "track-matching",
+   "groupId": "aes",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "supernova",
+   "artId": "aes-group",
+   "question": "Which release includes aespa's Supernova?",
+   "choices": [
+    "THE ALBUM",
+    "Armageddon",
+    "BORN PINK",
+    "SUPER REAL ME"
+   ],
+   "answerIndex": 1,
+   "explanation": "Supernova is on Armageddon.",
+   "sourceUrl": "https://global.shop.smtown.com/products/the-1st-album-armageddon-lp-ver",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-date-square-one",
+   "type": "quiz",
+   "format": "release-date",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": "square-one",
+   "songId": null,
+   "artId": "bp-group",
+   "question": "When was BLACKPINK's SQUARE ONE released?",
+   "choices": [
+    "27 November 2023",
+    "8 August 2016",
+    "1 April 2024",
+    "1 November 2024"
+   ],
+   "answerIndex": 1,
+   "explanation": "SQUARE ONE was released on 8 August 2016.",
+   "sourceUrl": "https://www.ygfamily.com/en/artists/blackpink/discography/228",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-date-the-album",
+   "type": "quiz",
+   "format": "release-date",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": "the-album",
+   "songId": null,
+   "artId": "bp-group",
+   "question": "When was BLACKPINK's THE ALBUM released?",
+   "choices": [
+    "2 October 2020",
+    "16 September 2022",
+    "10 September 2021",
+    "25 March 2024"
+   ],
+   "answerIndex": 0,
+   "explanation": "THE ALBUM was released on 2 October 2020.",
+   "sourceUrl": "https://m.ygfamily.com/en/artists/blackpink/discography/249",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-date-born-pink",
+   "type": "quiz",
+   "format": "release-date",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": "born-pink",
+   "songId": null,
+   "artId": "bp-group",
+   "question": "When was BLACKPINK's BORN PINK released?",
+   "choices": [
+    "27 November 2023",
+    "16 September 2022",
+    "1 April 2024",
+    "1 November 2024"
+   ],
+   "answerIndex": 1,
+   "explanation": "BORN PINK was released on 16 September 2022.",
+   "sourceUrl": "https://ygfamily.com/en/artists/blackpink/discography/255",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-date-lalisa",
+   "type": "quiz",
+   "format": "release-date",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": "lalisa",
+   "songId": null,
+   "artId": "bp-group",
+   "question": "When was BLACKPINK's LALISA released?",
+   "choices": [
+    "16 September 2022",
+    "25 March 2024",
+    "27 November 2023",
+    "10 September 2021"
+   ],
+   "answerIndex": 3,
+   "explanation": "LALISA was released on 10 September 2021.",
+   "sourceUrl": "https://ygex.jp/blackpink/discography/detail.php?id=1018559",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-date-super-real-me",
+   "type": "quiz",
+   "format": "release-date",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": "super-real-me",
+   "songId": null,
+   "artId": "illit-group",
+   "question": "When was ILLIT's SUPER REAL ME released?",
+   "choices": [
+    "25 March 2024",
+    "8 August 2016",
+    "2 October 2020",
+    "16 September 2022"
+   ],
+   "answerIndex": 0,
+   "explanation": "SUPER REAL ME was released on 25 March 2024.",
+   "sourceUrl": "https://beliftlab.com/artist/discography/ILLIT/8",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-date-batter-up",
+   "type": "quiz",
+   "format": "release-date",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": "batter-up",
+   "songId": null,
+   "artId": "bm-group",
+   "question": "When was BABYMONSTER's BATTER UP released?",
+   "choices": [
+    "2 October 2020",
+    "27 November 2023",
+    "16 September 2022",
+    "10 September 2021"
+   ],
+   "answerIndex": 1,
+   "explanation": "BATTER UP was released on 27 November 2023.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1594",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-date-babymons7er",
+   "type": "quiz",
+   "format": "release-date",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": "babymons7er",
+   "songId": null,
+   "artId": "bm-group",
+   "question": "When was BABYMONSTER's BABYMONS7ER released?",
+   "choices": [
+    "25 March 2024",
+    "27 November 2023",
+    "1 April 2024",
+    "1 November 2024"
+   ],
+   "answerIndex": 2,
+   "explanation": "BABYMONS7ER was released on 1 April 2024.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1594",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-date-drip",
+   "type": "quiz",
+   "format": "release-date",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": "drip",
+   "songId": null,
+   "artId": "bm-group",
+   "question": "When was BABYMONSTER's DRIP released?",
+   "choices": [
+    "1 November 2024",
+    "1 April 2024",
+    "8 August 2016",
+    "2 October 2020"
+   ],
+   "answerIndex": 0,
+   "explanation": "DRIP was released on 1 November 2024.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1615",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-order-square-one-the-album",
+   "type": "trivia",
+   "format": "release-order",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bp-group",
+   "question": "Which came first: SQUARE ONE or THE ALBUM?",
+   "choices": [
+    "THE ALBUM",
+    "SQUARE ONE",
+    "They came out on the same day",
+    "Neither has been released"
+   ],
+   "answerIndex": 1,
+   "explanation": "SQUARE ONE (8 August 2016) came before THE ALBUM (2 October 2020).",
+   "sourceUrl": "https://www.ygfamily.com/en/artists/blackpink/discography/228",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-order-the-album-born-pink",
+   "type": "trivia",
+   "format": "release-order",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bp-group",
+   "question": "Which came first: THE ALBUM or BORN PINK?",
+   "choices": [
+    "Neither has been released",
+    "THE ALBUM",
+    "BORN PINK",
+    "They came out on the same day"
+   ],
+   "answerIndex": 1,
+   "explanation": "THE ALBUM (2 October 2020) came before BORN PINK (16 September 2022).",
+   "sourceUrl": "https://m.ygfamily.com/en/artists/blackpink/discography/249",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-order-square-one-born-pink",
+   "type": "trivia",
+   "format": "release-order",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bp-group",
+   "question": "Which came first: SQUARE ONE or BORN PINK?",
+   "choices": [
+    "Neither has been released",
+    "BORN PINK",
+    "SQUARE ONE",
+    "They came out on the same day"
+   ],
+   "answerIndex": 2,
+   "explanation": "SQUARE ONE (8 August 2016) came before BORN PINK (16 September 2022).",
+   "sourceUrl": "https://www.ygfamily.com/en/artists/blackpink/discography/228",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-order-batter-up-babymons7er",
+   "type": "trivia",
+   "format": "release-order",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-group",
+   "question": "Which came first: BATTER UP or BABYMONS7ER?",
+   "choices": [
+    "BABYMONS7ER",
+    "They came out on the same day",
+    "Neither has been released",
+    "BATTER UP"
+   ],
+   "answerIndex": 3,
+   "explanation": "BATTER UP (27 November 2023) came before BABYMONS7ER (1 April 2024).",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1594",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-order-babymons7er-drip",
+   "type": "trivia",
+   "format": "release-order",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-group",
+   "question": "Which came first: BABYMONS7ER or DRIP?",
+   "choices": [
+    "They came out on the same day",
+    "Neither has been released",
+    "BABYMONS7ER",
+    "DRIP"
+   ],
+   "answerIndex": 2,
+   "explanation": "BABYMONS7ER (1 April 2024) came before DRIP (1 November 2024).",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1594",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-order-batter-up-drip",
+   "type": "trivia",
+   "format": "release-order",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-group",
+   "question": "Which came first: BATTER UP or DRIP?",
+   "choices": [
+    "They came out on the same day",
+    "BATTER UP",
+    "Neither has been released",
+    "DRIP"
+   ],
+   "answerIndex": 1,
+   "explanation": "BATTER UP (27 November 2023) came before DRIP (1 November 2024).",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1594",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-order-square-one-super-real-me",
+   "type": "trivia",
+   "format": "release-order",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bp-group",
+   "question": "Which came first: SQUARE ONE or SUPER REAL ME?",
+   "choices": [
+    "SUPER REAL ME",
+    "SQUARE ONE",
+    "They came out on the same day",
+    "Neither has been released"
+   ],
+   "answerIndex": 1,
+   "explanation": "SQUARE ONE (8 August 2016) came before SUPER REAL ME (25 March 2024).",
+   "sourceUrl": "https://www.ygfamily.com/en/artists/blackpink/discography/228",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-order-batter-up-super-real-me",
+   "type": "trivia",
+   "format": "release-order",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-group",
+   "question": "Which came first: BATTER UP or SUPER REAL ME?",
+   "choices": [
+    "SUPER REAL ME",
+    "BATTER UP",
+    "They came out on the same day",
+    "Neither has been released"
+   ],
+   "answerIndex": 1,
+   "explanation": "BATTER UP (27 November 2023) came before SUPER REAL ME (25 March 2024).",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1594",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-solo-jisoo",
+   "type": "quiz",
+   "format": "solo-matching",
+   "groupId": "blackpink",
+   "memberIds": [
+    "Jisoo"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bp-jisoo",
+   "question": "Which BLACKPINK member released the solo song FLOWER?",
+   "choices": [
+    "Jisoo",
+    "Rosé",
+    "Lisa",
+    "Jennie"
+   ],
+   "answerIndex": 0,
+   "explanation": "FLOWER is Jisoo's solo song.",
+   "sourceUrl": "https://www.ygfamily.com/en/artists/jisoo/discography/492",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-member-solo-jisoo",
+   "type": "trivia",
+   "format": "solo-matching",
+   "groupId": "blackpink",
+   "memberIds": [
+    "Jisoo"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bp-jisoo",
+   "question": "What is Jisoo's notable solo song?",
+   "choices": [
+    "SOLO",
+    "On the Ground",
+    "LALISA",
+    "FLOWER"
+   ],
+   "answerIndex": 3,
+   "explanation": "Jisoo's solo song is FLOWER.",
+   "sourceUrl": "https://www.ygfamily.com/en/artists/jisoo/discography/492",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-solo-jennie",
+   "type": "quiz",
+   "format": "solo-matching",
+   "groupId": "blackpink",
+   "memberIds": [
+    "Jennie"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bp-jennie",
+   "question": "Which BLACKPINK member released the solo song SOLO?",
+   "choices": [
+    "Lisa",
+    "Jennie",
+    "Jisoo",
+    "Rosé"
+   ],
+   "answerIndex": 1,
+   "explanation": "SOLO is Jennie's solo song.",
+   "sourceUrl": "https://ygex.jp/blackpink/news/detail.php?id=1067226",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-member-solo-jennie",
+   "type": "trivia",
+   "format": "solo-matching",
+   "groupId": "blackpink",
+   "memberIds": [
+    "Jennie"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bp-jennie",
+   "question": "What is Jennie's notable solo song?",
+   "choices": [
+    "SOLO",
+    "On the Ground",
+    "LALISA",
+    "FLOWER"
+   ],
+   "answerIndex": 0,
+   "explanation": "Jennie's solo song is SOLO.",
+   "sourceUrl": "https://ygex.jp/blackpink/news/detail.php?id=1067226",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-solo-rosé",
+   "type": "quiz",
+   "format": "solo-matching",
+   "groupId": "blackpink",
+   "memberIds": [
+    "Rosé"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bp-rose",
+   "question": "Which BLACKPINK member released the solo song On the Ground?",
+   "choices": [
+    "Lisa",
+    "Rosé",
+    "Jisoo",
+    "Jennie"
+   ],
+   "answerIndex": 1,
+   "explanation": "On the Ground is Rosé's solo song.",
+   "sourceUrl": "https://ygex.jp/blackpink/news/detail.php?id=1090181",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-member-solo-rosé",
+   "type": "trivia",
+   "format": "solo-matching",
+   "groupId": "blackpink",
+   "memberIds": [
+    "Rosé"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bp-rose",
+   "question": "What is Rosé's notable solo song?",
+   "choices": [
+    "On the Ground",
+    "SOLO",
+    "LALISA",
+    "FLOWER"
+   ],
+   "answerIndex": 0,
+   "explanation": "Rosé's solo song is On the Ground.",
+   "sourceUrl": "https://ygex.jp/blackpink/news/detail.php?id=1090181",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-solo-lisa",
+   "type": "quiz",
+   "format": "solo-matching",
+   "groupId": "blackpink",
+   "memberIds": [
+    "Lisa"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bp-lisa",
+   "question": "Which BLACKPINK member released the solo song LALISA?",
+   "choices": [
+    "Jennie",
+    "Lisa",
+    "Rosé",
+    "Jisoo"
+   ],
+   "answerIndex": 1,
+   "explanation": "LALISA is Lisa's solo song.",
+   "sourceUrl": "https://ygex.jp/blackpink/discography/detail.php?id=1018559",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-member-solo-lisa",
+   "type": "trivia",
+   "format": "solo-matching",
+   "groupId": "blackpink",
+   "memberIds": [
+    "Lisa"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bp-lisa",
+   "question": "What is Lisa's notable solo song?",
+   "choices": [
+    "LALISA",
+    "FLOWER",
+    "SOLO",
+    "On the Ground"
+   ],
+   "answerIndex": 0,
+   "explanation": "Lisa's solo song is LALISA.",
+   "sourceUrl": "https://ygex.jp/blackpink/discography/detail.php?id=1018559",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-collab-ice-cream",
+   "type": "quiz",
+   "format": "collaboration",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "ice-cream",
+   "artId": "bp-group",
+   "question": "BLACKPINK's Ice Cream is a collaboration with which artist?",
+   "choices": [
+    "Ed Sheeran",
+    "AKMU",
+    "Selena Gomez",
+    "Charlie Puth"
+   ],
+   "answerIndex": 2,
+   "explanation": "Ice Cream features Selena Gomez.",
+   "sourceUrl": "https://ygfamily.com/en/artists/blackpink/discography/246",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-collab-like-that",
+   "type": "quiz",
+   "format": "collaboration",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "like-that",
+   "artId": "bm-group",
+   "question": "Which artist is connected with BABYMONSTER's LIKE THAT in the official discography notes?",
+   "choices": [
+    "Selena Gomez",
+    "Ed Sheeran",
+    "AKMU",
+    "Charlie Puth"
+   ],
+   "answerIndex": 3,
+   "explanation": "LIKE THAT is connected with Charlie Puth.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1594",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-collab-ptd",
+   "type": "quiz",
+   "format": "collaboration",
+   "groupId": "bts",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "permission-to-dance",
+   "artId": "bts-group",
+   "question": "Who has a songwriting credit on BTS's Permission to Dance?",
+   "choices": [
+    "Ed Sheeran",
+    "AKMU",
+    "Selena Gomez",
+    "Charlie Puth"
+   ],
+   "answerIndex": 0,
+   "explanation": "Ed Sheeran co-wrote Permission to Dance.",
+   "sourceUrl": "https://ibighit.com/legacy/bts/butter-2-en.html",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-fandom-gllit",
+   "type": "quiz",
+   "format": "fandom",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "illit-group",
+   "question": "What is ILLIT's fandom name?",
+   "choices": [
+    "GLLIT",
+    "MONSTIEZ",
+    "BLINK",
+    "MY"
+   ],
+   "answerIndex": 0,
+   "explanation": "ILLIT fans are GLLIT.",
+   "sourceUrl": "https://weverse.io/illit/notice/40453",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-fandom-monstiez",
+   "type": "quiz",
+   "format": "fandom",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-group",
+   "question": "What is BABYMONSTER's fandom name?",
+   "choices": [
+    "BLINK",
+    "MONSTIEZ",
+    "MY",
+    "GLLIT"
+   ],
+   "answerIndex": 1,
+   "explanation": "BABYMONSTER fans are MONSTIEZ.",
+   "sourceUrl": "https://www.ygfamily.com/en/news/report/6352",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-count-blackpink",
+   "type": "quiz",
+   "format": "member-count",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bp-group",
+   "question": "How many members does BLACKPINK have?",
+   "choices": [
+    "8",
+    "5",
+    "6",
+    "4"
+   ],
+   "answerIndex": 3,
+   "explanation": "BLACKPINK has 4 members.",
+   "sourceUrl": "https://ygfamily.com/en/artists/blackpink/discography",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-count-illit",
+   "type": "quiz",
+   "format": "member-count",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "illit-group",
+   "question": "How many members does ILLIT have?",
+   "choices": [
+    "7",
+    "8",
+    "5",
+    "4"
+   ],
+   "answerIndex": 2,
+   "explanation": "ILLIT has 5 members.",
+   "sourceUrl": "https://beliftlab.com/artist/profile/ILLIT?lang=en",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-count-babymonster",
+   "type": "quiz",
+   "format": "member-count",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-group",
+   "question": "How many members does BABYMONSTER have?",
+   "choices": [
+    "6",
+    "8",
+    "7",
+    "4"
+   ],
+   "answerIndex": 2,
+   "explanation": "BABYMONSTER has 7 members.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1594",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-first-full-bp",
+   "type": "quiz",
+   "format": "album-matching",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": "the-album",
+   "songId": null,
+   "artId": "bp-group",
+   "question": "What was BLACKPINK's first full album?",
+   "choices": [
+    "SQUARE ONE",
+    "THE ALBUM",
+    "BABYMONS7ER",
+    "BORN PINK"
+   ],
+   "answerIndex": 1,
+   "explanation": "THE ALBUM (2020) was their first full album.",
+   "sourceUrl": "https://m.ygfamily.com/en/artists/blackpink/discography/249",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-second-full-bp",
+   "type": "quiz",
+   "format": "album-matching",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": "born-pink",
+   "songId": null,
+   "artId": "bp-group",
+   "question": "What was BLACKPINK's second full album?",
+   "choices": [
+    "SQUARE ONE",
+    "BORN PINK",
+    "DRIP",
+    "THE ALBUM"
+   ],
+   "answerIndex": 1,
+   "explanation": "BORN PINK (2022) was their second full album.",
+   "sourceUrl": "https://ygfamily.com/en/artists/blackpink/discography/255",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-first-full-bm",
+   "type": "quiz",
+   "format": "album-matching",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": "drip",
+   "songId": null,
+   "artId": "bm-group",
+   "question": "What was BABYMONSTER's first full album?",
+   "choices": [
+    "BORN PINK",
+    "SUPER REAL ME",
+    "DRIP",
+    "BABYMONS7ER"
+   ],
+   "answerIndex": 2,
+   "explanation": "DRIP (2024) was their first full album.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1615",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-drip-tracks",
+   "type": "quiz",
+   "format": "track-count",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": "drip",
+   "songId": null,
+   "artId": "bm-group",
+   "question": "How many tracks are on BABYMONSTER's DRIP?",
+   "choices": [
+    "5",
+    "7",
+    "9",
+    "12"
+   ],
+   "answerIndex": 2,
+   "explanation": "DRIP has nine tracks.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1615",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-debut-bp",
+   "type": "quiz",
+   "format": "debut",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": "square-one",
+   "songId": null,
+   "artId": "bp-group",
+   "question": "With which single album did BLACKPINK debut?",
+   "choices": [
+    "SUPER REAL ME",
+    "SQUARE ONE",
+    "THE ALBUM",
+    "BORN PINK"
+   ],
+   "answerIndex": 1,
+   "explanation": "BLACKPINK debuted with SQUARE ONE in 2016.",
+   "sourceUrl": "https://www.ygfamily.com/en/artists/blackpink/discography/228",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-debut-illit",
+   "type": "quiz",
+   "format": "debut",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": "super-real-me",
+   "songId": null,
+   "artId": "illit-group",
+   "question": "With which mini album did ILLIT debut?",
+   "choices": [
+    "bomb",
+    "SUPER REAL ME",
+    "BABYMONS7ER",
+    "I'LL LIKE YOU"
+   ],
+   "answerIndex": 1,
+   "explanation": "ILLIT debuted with SUPER REAL ME in 2024.",
+   "sourceUrl": "https://beliftlab.com/artist/discography/ILLIT/8",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-debut-bm",
+   "type": "quiz",
+   "format": "debut",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "batter-up",
+   "artId": "bm-group",
+   "question": "What was BABYMONSTER's debut digital single?",
+   "choices": [
+    "Magnetic",
+    "SHEESH",
+    "BATTER UP",
+    "DRIP"
+   ],
+   "answerIndex": 2,
+   "explanation": "BATTER UP was released in November 2023.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1594",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-seven-bm",
+   "type": "quiz",
+   "format": "debut",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": "babymons7er",
+   "songId": null,
+   "artId": "bm-group",
+   "question": "Which release presented BABYMONSTER as a seven-member group?",
+   "choices": [
+    "DRIP",
+    "BATTER UP",
+    "BORN PINK",
+    "BABYMONS7ER"
+   ],
+   "answerIndex": 3,
+   "explanation": "BABYMONS7ER arrived 1 April 2024.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1594",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-feature-yunah-writing",
+   "type": "quiz",
+   "format": "member-feature",
+   "groupId": "illit",
+   "memberIds": [
+    "Yunah"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "illit-yunah",
+   "question": "Which ILLIT member discussed her first songwriting credit in a Do the Dance interview?",
+   "choices": [
+    "Moka",
+    "Yunah",
+    "Wonhee",
+    "Iroha"
+   ],
+   "answerIndex": 1,
+   "explanation": "That was Yunah.",
+   "sourceUrl": "https://magazine.weverse.io/article/view/1498?lang=en",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-feature-minju-host",
+   "type": "quiz",
+   "format": "member-feature",
+   "groupId": "illit",
+   "memberIds": [
+    "Minju"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "illit-minju",
+   "question": "Which ILLIT member was announced as a Music Bank host?",
+   "choices": [
+    "Moka",
+    "Minju",
+    "Wonhee",
+    "Iroha"
+   ],
+   "answerIndex": 1,
+   "explanation": "That was Minju.",
+   "sourceUrl": "https://weverse.io/illit/notice/33444",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-feature-moka-rehearsal",
+   "type": "quiz",
+   "format": "member-feature",
+   "groupId": "illit",
+   "memberIds": [
+    "Moka"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "illit-moka",
+   "question": "Whose Magnetic choreography rehearsal did Weverse Magazine feature?",
+   "choices": [
+    "Iroha",
+    "Yunah",
+    "Minju",
+    "Moka"
+   ],
+   "answerIndex": 3,
+   "explanation": "That was Moka.",
+   "sourceUrl": "https://magazine.weverse.io/article/view/1073?lang=en",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-feature-wonhee-rehearsal",
+   "type": "quiz",
+   "format": "member-feature",
+   "groupId": "illit",
+   "memberIds": [
+    "Wonhee"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "illit-wonhee",
+   "question": "Whose detailed Magnetic rehearsal process did Weverse Magazine feature?",
+   "choices": [
+    "Minju",
+    "Wonhee",
+    "Moka",
+    "Iroha"
+   ],
+   "answerIndex": 1,
+   "explanation": "That was Wonhee.",
+   "sourceUrl": "https://magazine.weverse.io/article/view/1070?lang=en",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-feature-iroha-hiphop",
+   "type": "quiz",
+   "format": "member-feature",
+   "groupId": "illit",
+   "memberIds": [
+    "Iroha"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "illit-iroha",
+   "question": "Which ILLIT member talked about her interest in hip-hop dance?",
+   "choices": [
+    "Wonhee",
+    "Yunah",
+    "Minju",
+    "Iroha"
+   ],
+   "answerIndex": 3,
+   "explanation": "That was Iroha.",
+   "sourceUrl": "https://magazine.weverse.io/article/view/1496?lang=en",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-feature-rami-dinosaur",
+   "type": "quiz",
+   "format": "member-feature",
+   "groupId": "babymonster",
+   "memberIds": [
+    "Rami"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-rami",
+   "question": "Which BABYMONSTER member performed AKMU's DINOSAUR?",
+   "choices": [
+    "Ruka",
+    "Pharita",
+    "Rami",
+    "Asa"
+   ],
+   "answerIndex": 2,
+   "explanation": "That was Rami.",
+   "sourceUrl": "https://www.ygfamily.com/en/news/report/5951",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-feature-rora-acting",
+   "type": "quiz",
+   "format": "member-feature",
+   "groupId": "babymonster",
+   "memberIds": [
+    "Rora"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-rora",
+   "question": "Which BABYMONSTER member acted in the Love In My Heart story?",
+   "choices": [
+    "Ruka",
+    "Pharita",
+    "Rora",
+    "Asa"
+   ],
+   "answerIndex": 2,
+   "explanation": "That was Rora.",
+   "sourceUrl": "https://www.ygfamily.com/en/news/report/6612",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-tokyo-duo",
+   "type": "quiz",
+   "format": "member-feature",
+   "groupId": "babymonster",
+   "memberIds": [
+    "Ruka",
+    "Asa"
+   ],
+   "releaseId": null,
+   "songId": "woke-up-in-tokyo",
+   "artId": "bm-ruka",
+   "question": "Which two BABYMONSTER members perform Woke Up In Tokyo?",
+   "choices": [
+    "Ahyeon and Rora",
+    "Ruka and Asa",
+    "Rami and Asa",
+    "Pharita and Chiquita"
+   ],
+   "answerIndex": 1,
+   "explanation": "Ruka and Asa perform Woke Up In Tokyo.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1615",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-bangkok-duo",
+   "type": "quiz",
+   "format": "member-feature",
+   "groupId": "babymonster",
+   "memberIds": [
+    "Pharita",
+    "Chiquita"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-pharita",
+   "question": "Which two BABYMONSTER members were featured in the Bangkok fan-meet report?",
+   "choices": [
+    "Pharita and Chiquita",
+    "Ruka and Asa",
+    "Ahyeon and Rora",
+    "Rami and Rora"
+   ],
+   "answerIndex": 0,
+   "explanation": "Pharita and Chiquita were featured.",
+   "sourceUrl": "https://www.ygfamily.com/en/news/report/6352",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-bts-english-1",
+   "type": "quiz",
+   "format": "song-matching",
+   "groupId": "bts",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "dynamite",
+   "artId": "bts-group",
+   "question": "What was BTS's first fully English-language song?",
+   "choices": [
+    "Dynamite",
+    "Butter",
+    "Permission to Dance",
+    "Magnetic"
+   ],
+   "answerIndex": 0,
+   "explanation": "Dynamite came first, then Butter.",
+   "sourceUrl": "https://ibighit.com/legacy/bts/dynamite-en.html",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-bts-english-2",
+   "type": "quiz",
+   "format": "song-matching",
+   "groupId": "bts",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "butter",
+   "artId": "bts-group",
+   "question": "What was BTS's second fully English-language song?",
+   "choices": [
+    "Permission to Dance",
+    "Butter",
+    "SHEESH",
+    "Dynamite"
+   ],
+   "answerIndex": 1,
+   "explanation": "Butter followed Dynamite.",
+   "sourceUrl": "https://ibighit.com/legacy/bts/butter-en.html",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-lsf-anagram",
+   "type": "quiz",
+   "format": "name-trivia",
+   "groupId": "lsf",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "lsf-group",
+   "question": "LE SSERAFIM is an anagram of what phrase?",
+   "choices": [
+    "I'M FEARFUL",
+    "FEARLESS ME",
+    "SERAFIM LE",
+    "I'M FEARLESS"
+   ],
+   "answerIndex": 3,
+   "explanation": "LE SSERAFIM rearranges to I'M FEARLESS.",
+   "sourceUrl": "https://sourcemusic.com/en/lesserafim/profile",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-ive-order",
+   "type": "trivia",
+   "format": "release-order",
+   "groupId": "ive",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "ive-group",
+   "question": "What was IVE's first single?",
+   "choices": [
+    "After LIKE",
+    "I AM",
+    "LOVE DIVE",
+    "ELEVEN"
+   ],
+   "answerIndex": 3,
+   "explanation": "ELEVEN came first, then LOVE DIVE and After LIKE.",
+   "sourceUrl": "https://www.starship-ent.com/musician/ive?page=1&tab=2",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-ive-order-2",
+   "type": "trivia",
+   "format": "release-order",
+   "groupId": "ive",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "ive-group",
+   "question": "Which IVE single came second: ELEVEN, LOVE DIVE or After LIKE?",
+   "choices": [
+    "ELEVEN",
+    "After LIKE",
+    "LOVE DIVE",
+    "I AM"
+   ],
+   "answerIndex": 2,
+   "explanation": "The order was ELEVEN, LOVE DIVE, After LIKE.",
+   "sourceUrl": "https://www.starship-ent.com/musician/ive?page=1&tab=2",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-aes-titles",
+   "type": "quiz",
+   "format": "album-matching",
+   "groupId": "aes",
+   "memberIds": [],
+   "releaseId": "armageddon",
+   "songId": null,
+   "artId": "aes-group",
+   "question": "Which pair are the two title tracks of aespa's Armageddon?",
+   "choices": [
+    "Whiplash and Armageddon",
+    "Supernova and Armageddon",
+    "Supernova and Whiplash",
+    "Gnarly and Gabriela"
+   ],
+   "answerIndex": 1,
+   "explanation": "Armageddon has two title tracks.",
+   "sourceUrl": "https://global.shop.smtown.com/products/the-1st-album-armageddon-lp-ver",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-emoji-ice-cream",
+   "type": "trivia",
+   "format": "emoji-clue",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "ice-cream",
+   "artId": "bp-group",
+   "question": "Emoji clue 🍦 — which BLACKPINK title is this?",
+   "choices": [
+    "What You Want",
+    "FLOWER",
+    "SOLO",
+    "Ice Cream"
+   ],
+   "answerIndex": 3,
+   "explanation": "🍦 points to Ice Cream.",
+   "sourceUrl": "https://ygfamily.com/en/artists/blackpink/discography/246",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-emoji-magnetic",
+   "type": "trivia",
+   "format": "emoji-clue",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "magnetic",
+   "artId": "illit-group",
+   "question": "Emoji clue 🧲 — which ILLIT title is this?",
+   "choices": [
+    "FLOWER",
+    "Magnetic",
+    "SOLO",
+    "BATTER UP"
+   ],
+   "answerIndex": 1,
+   "explanation": "🧲 points to Magnetic.",
+   "sourceUrl": "https://beliftlab.com/artist/discography/ILLIT/8",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-emoji-flower",
+   "type": "trivia",
+   "format": "emoji-clue",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "flower",
+   "artId": "bp-group",
+   "question": "Emoji clue 🌸 — which BLACKPINK title is this?",
+   "choices": [
+    "FLOWER",
+    "SOLO",
+    "BATTER UP",
+    "Dynamite"
+   ],
+   "answerIndex": 0,
+   "explanation": "🌸 points to FLOWER.",
+   "sourceUrl": "https://www.ygfamily.com/en/artists/jisoo/discography/492",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-emoji-solo",
+   "type": "trivia",
+   "format": "emoji-clue",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "solo",
+   "artId": "bp-group",
+   "question": "Emoji clue 1️⃣ — which BLACKPINK title is this?",
+   "choices": [
+    "SUPER REAL ME",
+    "I'LL LIKE YOU",
+    "SOLO",
+    "bomb"
+   ],
+   "answerIndex": 2,
+   "explanation": "1️⃣ points to SOLO.",
+   "sourceUrl": "https://ygex.jp/blackpink/news/detail.php?id=1067226",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-emoji-batter-up",
+   "type": "trivia",
+   "format": "emoji-clue",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "batter-up",
+   "artId": "bm-group",
+   "question": "Emoji clue ⚾ — which BABYMONSTER title is this?",
+   "choices": [
+    "5-STAR",
+    "BATTER UP",
+    "I've IVE",
+    "UNFORGIVEN"
+   ],
+   "answerIndex": 1,
+   "explanation": "⚾ points to BATTER UP.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1594",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-emoji-sheesh",
+   "type": "trivia",
+   "format": "emoji-clue",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "sheesh",
+   "artId": "bm-group",
+   "question": "Emoji clue 🤫 — which BABYMONSTER title is this?",
+   "choices": [
+    "Armageddon",
+    "SHEESH",
+    "Whiplash",
+    "SIS (Soft Is Strong)"
+   ],
+   "answerIndex": 1,
+   "explanation": "🤫 points to SHEESH.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1594",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-emoji-drip",
+   "type": "trivia",
+   "format": "emoji-clue",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "drip",
+   "artId": "bm-group",
+   "question": "Emoji clue 💧 — which BABYMONSTER title is this?",
+   "choices": [
+    "DRIP",
+    "Do the Dance",
+    "SHEESH",
+    "MANIAC"
+   ],
+   "answerIndex": 0,
+   "explanation": "💧 points to DRIP.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1615",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-emoji-forever",
+   "type": "trivia",
+   "format": "emoji-clue",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "forever",
+   "artId": "bm-group",
+   "question": "Emoji clue ♾️ — which BABYMONSTER title is this?",
+   "choices": [
+    "DRIP",
+    "ODDINARY",
+    "FOREVER",
+    "5-STAR"
+   ],
+   "answerIndex": 2,
+   "explanation": "♾️ points to FOREVER.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1615",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-emoji-cherish",
+   "type": "trivia",
+   "format": "emoji-clue",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "cherish",
+   "artId": "illit-group",
+   "question": "Emoji clue 💖 — which ILLIT title is this?",
+   "choices": [
+    "MANIAC",
+    "S-Class",
+    "I AM",
+    "Cherish (My Love)"
+   ],
+   "answerIndex": 3,
+   "explanation": "💖 points to Cherish (My Love).",
+   "sourceUrl": "https://beliftlab.com/artist/discography/ILLIT/11",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-emoji-almond-chocolate",
+   "type": "trivia",
+   "format": "emoji-clue",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "almond-chocolate",
+   "artId": "illit-group",
+   "question": "Emoji clue 🌰🍫 — which ILLIT title is this?",
+   "choices": [
+    "ODDINARY",
+    "5-STAR",
+    "I've IVE",
+    "Almond Chocolate"
+   ],
+   "answerIndex": 3,
+   "explanation": "🌰🍫 points to Almond Chocolate.",
+   "sourceUrl": "https://beliftlab.com/artist/discography/ILLIT/13",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-emoji-lovesick-girls",
+   "type": "trivia",
+   "format": "emoji-clue",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "lovesick-girls",
+   "artId": "bp-group",
+   "question": "Emoji clue 💔 — which BLACKPINK title is this?",
+   "choices": [
+    "SHEESH",
+    "MANIAC",
+    "S-Class",
+    "Lovesick Girls"
+   ],
+   "answerIndex": 3,
+   "explanation": "💔 points to Lovesick Girls.",
+   "sourceUrl": "https://m.ygfamily.com/en/artists/blackpink/discography/249",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-emoji-pink-venom",
+   "type": "trivia",
+   "format": "emoji-clue",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "pink-venom",
+   "artId": "bp-group",
+   "question": "Emoji clue 🩷 — which BLACKPINK title is this?",
+   "choices": [
+    "Magnetic",
+    "Pink Venom",
+    "Cherish (My Love)",
+    "Do the Dance"
+   ],
+   "answerIndex": 1,
+   "explanation": "🩷 points to Pink Venom.",
+   "sourceUrl": "https://ygfamily.com/en/artists/blackpink/discography/255",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-emoji-shut-down",
+   "type": "trivia",
+   "format": "emoji-clue",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "shut-down",
+   "artId": "bp-group",
+   "question": "Emoji clue ⏻ — which BLACKPINK title is this?",
+   "choices": [
+    "S-Class",
+    "I AM",
+    "Shut Down",
+    "What You Want"
+   ],
+   "answerIndex": 2,
+   "explanation": "⏻ points to Shut Down.",
+   "sourceUrl": "https://ygfamily.com/en/artists/blackpink/discography/255",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-emoji-dream",
+   "type": "trivia",
+   "format": "emoji-clue",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "dream",
+   "artId": "bm-group",
+   "question": "Emoji clue 💭 — which BABYMONSTER title is this?",
+   "choices": [
+    "S-Class",
+    "I AM",
+    "DREAM",
+    "What You Want"
+   ],
+   "answerIndex": 2,
+   "explanation": "💭 points to DREAM.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1594",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-emoji-do-the-dance",
+   "type": "trivia",
+   "format": "emoji-clue",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "do-the-dance",
+   "artId": "illit-group",
+   "question": "Emoji clue 💃 — which ILLIT title is this?",
+   "choices": [
+    "bomb",
+    "BABYMONS7ER",
+    "Do the Dance",
+    "DRIP"
+   ],
+   "answerIndex": 2,
+   "explanation": "💃 points to Do the Dance.",
+   "sourceUrl": "https://beliftlab.com/artist/discography/ILLIT/15",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-emoji-dynamite",
+   "type": "trivia",
+   "format": "emoji-clue",
+   "groupId": "bts",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "dynamite",
+   "artId": "bts-group",
+   "question": "Emoji clue 🧨 — which BTS title is this?",
+   "choices": [
+    "Dynamite",
+    "SIS (Soft Is Strong)",
+    "BEAUTIFUL CHAOS",
+    "COLOR OUTSIDE THE LINES"
+   ],
+   "answerIndex": 0,
+   "explanation": "🧨 points to Dynamite.",
+   "sourceUrl": "https://ibighit.com/legacy/bts/dynamite-en.html",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-emoji-butter",
+   "type": "trivia",
+   "format": "emoji-clue",
+   "groupId": "bts",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "butter",
+   "artId": "bts-group",
+   "question": "Emoji clue 🧈 — which BTS title is this?",
+   "choices": [
+    "SUPER REAL ME",
+    "I'LL LIKE YOU",
+    "bomb",
+    "Butter"
+   ],
+   "answerIndex": 3,
+   "explanation": "🧈 points to Butter.",
+   "sourceUrl": "https://ibighit.com/legacy/bts/butter-en.html",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-emoji-touch",
+   "type": "trivia",
+   "format": "emoji-clue",
+   "groupId": "kse",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "touch",
+   "artId": "kse-group",
+   "question": "Emoji clue 👆 — which KATSEYE title is this?",
+   "choices": [
+    "Touch",
+    "Lovesick Girls",
+    "Magnetic",
+    "Cherish (My Love)"
+   ],
+   "answerIndex": 0,
+   "explanation": "👆 points to Touch.",
+   "sourceUrl": "https://shop.katseye.world/collections/eras/products/katseye-sis-soft-is-strong-digital-album",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-scenario-gllit",
+   "type": "trivia",
+   "format": "fandom-scenario",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "illit-group",
+   "question": "You join the ILLIT fandom today. What are you called?",
+   "choices": [
+    "A BLINK",
+    "A GLLIT",
+    "A MY",
+    "A MONSTIEZ"
+   ],
+   "answerIndex": 1,
+   "explanation": "Answer: A GLLIT.",
+   "sourceUrl": "https://weverse.io/illit/notice/40453",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-scenario-monstiez",
+   "type": "trivia",
+   "format": "fandom-scenario",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-group",
+   "question": "You join the BABYMONSTER fandom today. What are you called?",
+   "choices": [
+    "A MY",
+    "A GLLIT",
+    "A MONSTIEZ",
+    "A BLINK"
+   ],
+   "answerIndex": 2,
+   "explanation": "Answer: A MONSTIEZ.",
+   "sourceUrl": "https://www.ygfamily.com/en/news/report/6352",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-scenario-comeback-bp",
+   "type": "trivia",
+   "format": "fandom-scenario",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bp-group",
+   "question": "BLACKPINK announce a comeback and you want their second full album. Which do you queue?",
+   "choices": [
+    "THE ALBUM",
+    "BORN PINK",
+    "SQUARE ONE",
+    "DRIP"
+   ],
+   "answerIndex": 1,
+   "explanation": "Answer: BORN PINK.",
+   "sourceUrl": "https://ygfamily.com/en/artists/blackpink/discography/255",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-scenario-debut-illit",
+   "type": "trivia",
+   "format": "fandom-scenario",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "illit-group",
+   "question": "A friend asks where ILLIT started. Which mini album do you play first?",
+   "choices": [
+    "SUPER REAL ME",
+    "I'LL LIKE YOU",
+    "BABYMONS7ER",
+    "bomb"
+   ],
+   "answerIndex": 0,
+   "explanation": "Answer: SUPER REAL ME.",
+   "sourceUrl": "https://beliftlab.com/artist/discography/ILLIT/8",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-scenario-seven-bm",
+   "type": "trivia",
+   "format": "fandom-scenario",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-group",
+   "question": "You want the release that presented all seven BABYMONSTER members. Which one?",
+   "choices": [
+    "DRIP",
+    "BATTER UP",
+    "BABYMONS7ER",
+    "BORN PINK"
+   ],
+   "answerIndex": 2,
+   "explanation": "Answer: BABYMONS7ER.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1594",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "joke-01",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "blackpink",
+   "memberIds": [
+    "Jisoo"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bp-jisoo",
+   "text": "POV: BLACKPINK announces a comeback and my calendar suddenly has one job.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-02",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "illit",
+   "memberIds": [
+    "Yunah"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "illit-yunah",
+   "text": "My wallet when ILLIT drops new merch: we need to talk.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-03",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "babymonster",
+   "memberIds": [
+    "Ruka"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-ruka",
+   "text": "Me explaining to my houseplant why Ruka deserves a standing ovation.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-04",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "blackpink",
+   "memberIds": [
+    "Jennie"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bp-jennie",
+   "text": "POV: the lightstick batteries die right before my favourite BLACKPINK song.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-05",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "illit",
+   "memberIds": [
+    "Minju"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "illit-minju",
+   "text": "My playlist said shuffle. My heart said ILLIT on repeat.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-06",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "babymonster",
+   "memberIds": [
+    "Pharita"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-pharita",
+   "text": "Me practising the fan chant in the shower like it's a stadium.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-07",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "blackpink",
+   "memberIds": [
+    "Rosé"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bp-rose",
+   "text": "POV: I said one more BLACKPINK video. It is now tomorrow.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-08",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "illit",
+   "memberIds": [
+    "Moka"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "illit-moka",
+   "text": "My photocard binder has a better social life than me.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-09",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "babymonster",
+   "memberIds": [
+    "Asa"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-asa",
+   "text": "Me when Asa appears on screen for two seconds: cinema.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-10",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "blackpink",
+   "memberIds": [
+    "Lisa"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bp-lisa",
+   "text": "POV: concert tickets go on sale and my clicking finger trains like an athlete.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-11",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "illit",
+   "memberIds": [
+    "Wonhee"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "illit-wonhee",
+   "text": "My group chat when ILLIT posts anything: 400 messages, zero chill.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-12",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "babymonster",
+   "memberIds": [
+    "Ahyeon"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-ahyeon",
+   "text": "Me telling my alarm clock that BABYMONSTER comebacks are my real schedule.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-13",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "illit",
+   "memberIds": [
+    "Iroha"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "illit-iroha",
+   "text": "POV: I learn one dance move and immediately consider myself backup dancer material.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-14",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "babymonster",
+   "memberIds": [
+    "Rami"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-rami",
+   "text": "My bank account watching me buy a second lightstick 'for emergencies'.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-15",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "babymonster",
+   "memberIds": [
+    "Rora"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-rora",
+   "text": "Me when the BABYMONSTER intro starts: instant main-character energy.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-16",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "babymonster",
+   "memberIds": [
+    "Chiquita"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-chiquita",
+   "text": "POV: my bias wrecker list changes every single BABYMONSTER era.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-17",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "blackpink",
+   "memberIds": [
+    "Jisoo"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bp-jisoo",
+   "text": "Me packing for a concert like I'm moving house for one evening.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-18",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "illit",
+   "memberIds": [
+    "Yunah"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "illit-yunah",
+   "text": "My voice after fan-chanting for Yunah: worth it, no notes.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-19",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "babymonster",
+   "memberIds": [
+    "Ruka"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-ruka",
+   "text": "POV: the streaming party starts and my snacks become a support team.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-20",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "blackpink",
+   "memberIds": [
+    "Jennie"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bp-jennie",
+   "text": "Me explaining BLACKPINK lore to a friend who only asked the time.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-21",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "illit",
+   "memberIds": [
+    "Minju"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "illit-minju",
+   "text": "My phone storage: 90% ILLIT screenshots, 10% everything else.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-22",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "babymonster",
+   "memberIds": [
+    "Pharita"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-pharita",
+   "text": "POV: I hear a BABYMONSTER song in a cafe and try to act normal. I fail.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-23",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "blackpink",
+   "memberIds": [
+    "Rosé"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bp-rose",
+   "text": "Me when Rosé smiles at the camera: replay button, my beloved.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-24",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "illit",
+   "memberIds": [
+    "Moka"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "illit-moka",
+   "text": "My concert outfit planning starts three months early. Obviously.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-25",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "babymonster",
+   "memberIds": [
+    "Asa"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-asa",
+   "text": "POV: encore stage begins and my feet forget they were tired.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-26",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "blackpink",
+   "memberIds": [
+    "Lisa"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bp-lisa",
+   "text": "Me treating every BLACKPINK teaser like a mystery novel chapter.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-27",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "illit",
+   "memberIds": [
+    "Wonhee"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "illit-wonhee",
+   "text": "My lightstick gets its own seat. It has seniority now.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-28",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "babymonster",
+   "memberIds": [
+    "Ahyeon"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-ahyeon",
+   "text": "POV: I said I'd save money this month. Then BABYMONSTER happened.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-29",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "illit",
+   "memberIds": [
+    "Iroha"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "illit-iroha",
+   "text": "Me ranking ILLIT eras and changing my mind mid-sentence.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-30",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "babymonster",
+   "memberIds": [
+    "Rami"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-rami",
+   "text": "My fan chant volume is directly proportional to my love for Rami.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-31",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "babymonster",
+   "memberIds": [
+    "Rora"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-rora",
+   "text": "POV: the comeback countdown hits zero and my whole street hears me cheer.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "joke-32",
+   "type": "joke",
+   "format": "fan-joke",
+   "groupId": "babymonster",
+   "memberIds": [
+    "Chiquita"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-chiquita",
+   "text": "Me and my BABYMONSTER playlist against the Monday blues.",
+   "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  }
+ ]
+}
