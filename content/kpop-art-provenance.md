@@ -16,6 +16,8 @@ Reference credits by group:
 - IU: photo by MCJOUN, CC BY 4.0 — https://commons.wikimedia.org/wiki/File:240315_%EC%95%84%EC%9D%B4%EC%9C%A0_%ED%8C%AC%EC%8B%B8%EC%9D%B8%ED%9A%8C_13.jpg
 - CHUNG HA: photo by K-POPIT TV10, CC BY 3.0 — https://commons.wikimedia.org/wiki/File:CHUNG_HA_Shark_Ninja_PhotoCall_1.jpg
 
+21 of the largest WebPs were re-encoded (quality 82, max 720px) after staging so the release bundle stays under the platform 4 MiB cap; the other 48 are byte-identical to the staged blobs.
+
 The previous geometric SVG placeholders remain in the repo for now but are no longer referenced by the app; art IDs and saved recipes are unchanged.
 
 | Art ID | Depicts | Description | Attribution | Style notes |
