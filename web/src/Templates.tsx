@@ -132,8 +132,8 @@ export function Templates({ myCharacters, initial, onPost, onDesignNew, onClose,
           return <button key={id} aria-pressed={equipped} onClick={() => {
             if (owned) { setWallet(equipUnlock('template-badge', equipped ? null : id)); setBadgeMessage(equipped ? `${item.title} unequipped.` : `${item.title} equipped.`); return; }
             const result = buyUnlock(id); setWallet(result.wallet);
-            setBadgeMessage(result.ok ? `Unlocked ${item.title}!` : `🔒 ${item.title} costs ${item.cost} 🪙 — need ${result.needed} more. Answer quiz posts!`);
-          }}>{id === 'template-badge-crown' ? '👑' : '⭐'} {item.title}{owned ? (equipped ? ' · equipped ✓' : ' · equip') : ` · 🔒 ${item.cost}🪙`}</button>;
+            setBadgeMessage(result.ok ? `Unlocked ${item.title}!` : `${item.title} costs ${item.cost} coins — need ${result.needed} more. Answer quiz posts!`);
+          }}><Icon name={id === 'template-badge-crown' ? 'crown' : 'star'} size={16} /> {id === 'template-badge-crown' ? 'Crown badge' : 'Star badge'}{owned ? (equipped ? ' · equipped' : ' · equip') : ` · ${item.cost}`}</button>;
         })}
       </div>
       {badgeMessage && <p className="wallet-message" role="status">{badgeMessage}</p>}
@@ -172,7 +172,7 @@ export function Templates({ myCharacters, initial, onPost, onDesignNew, onClose,
           const preview = makeTemplateRecipe(t, defaultCast(t), defaultLines(t));
           return <article key={t.id} className="template-card">
             <div className="template-card-preview"><TemplateScene recipe={preview} compact />
-              {wallet.equipped['template-badge'] && <span className="template-badge owned-badge">{wallet.equipped['template-badge'] === 'template-badge-crown' ? '👑' : '⭐'}</span>}
+              {wallet.equipped['template-badge'] && <span className="template-badge owned-badge"><Icon name={wallet.equipped['template-badge'] === 'template-badge-crown' ? 'crown' : 'star'} size={14} /></span>}
               {t.isNew && <span className="template-badge new">NEW</span>}
               {t.featured && <span className="template-badge hot"><Icon name="flame" size={14} /> Hot</span>}
             </div>

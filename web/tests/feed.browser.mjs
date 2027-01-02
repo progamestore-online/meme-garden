@@ -72,6 +72,25 @@ try {
     assert.ok(Math.abs(snap.slideH - snap.stageH) <= 2, 'one post fills viewport');
     assert.match(snap.pill, /PGS Music Library|unmute/, 'sound pill shows track');
     assert.ok(snap.pillBottom <= snap.navTop, 'sound pill clear of nav');
+    // Overlap regression (Serge screenshot): caption/pill/meta/rail/nav/top
+    // bounding boxes must never intersect.
+    const boxes = await page.evaluate(() => {
+      const r = sel => { const el = document.querySelector(sel); if (!el) return null;
+        const b = el.getBoundingClientRect(); return { t: b.top, b: b.bottom, l: b.left, r: b.right }; };
+      const hit = (a, b) => !!(a && b && a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b);
+      const cap = r('.feed-slide.active .scene-caption'), pill = r('.sound-pill'),
+        meta = r('.post-meta'), rail = r('.side-actions'), nav = r('.bottom-nav'),
+        top = r('.feed-top'), quiz = r('.feed-slide.active .quiz-panel'),
+        bubble = r('.feed-slide.active .story-bubbles, .feed-slide.active .template-bubble');
+      return { capPill: hit(cap, pill), capMeta: hit(cap, meta), capRail: hit(cap, rail),
+        pillMeta: hit(pill, meta), pillRail: hit(pill, rail), metaNav: hit(meta, nav),
+        metaRail: hit(meta, rail), quizPill: hit(quiz, pill), quizRail: hit(quiz, rail),
+        bubblePill: hit(bubble, pill), bubbleRail: hit(bubble, rail),
+        topRight: top ? top.r : 0, trashInRail: !!document.querySelector('.side-actions [aria-label*="Remove"]') };
+    });
+    for (const [k, v] of Object.entries(boxes))
+      if (k !== 'topRight') assert.equal(v, false, `no overlap: ${k} at ${width}px`);
+    assert.ok(boxes.topRight <= width, `top bar fits width (${boxes.topRight} <= ${width})`);
     await page.locator('.feed-slide.active .quiz-choices button').filter({ hasText: 'BLACKPINK' }).tap();
     assert.match(await caption(), /SQUARE ONE/, 'choice tap does not advance feed');
     assert.match(await page.locator('.feed-slide.active .quiz-reveal').innerText(), /Correct!.*\+55/, 'correct reveal pays 55 coins');
@@ -191,7 +210,14 @@ try {
     await page.getByRole('button', { name: 'Post to garden' }).tap();
     assert.equal(await page.locator('.creator-link').innerText(), '@you');
     assert.equal(await page.locator('.feed-slide.active .preset-spotlight').count(), 1);
-    await page.getByLabel('Remove your meme').tap(); await page.getByLabel('Confirm remove your meme').tap();
+    { // Remove moved to long-press options (rail declutter)
+      const cdpR = await context.newCDPSession(page);
+      await cdpR.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: width / 2, y: 220 }] });
+      await page.waitForTimeout(750);
+      await cdpR.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await page.getByRole('button', { name: 'Remove my meme' }).tap();
+      await page.getByRole('button', { name: /Tap again to confirm remove/ }).tap();
+    }
     assert.equal(await page.locator('.feed-slide.active .preset-spotlight').count(), 0);
     await page.getByText('Create', { exact: true }).tap();
     await page.getByRole('button', { name: /Meme/ }).first().tap();
@@ -211,7 +237,14 @@ try {
       await page.keyboard.press('ArrowDown'); await page.waitForTimeout(450);
     }
     assert.match(await caption(), /FELIX.*Stray\s*Kids/);
-    await page.getByLabel('Remove your meme').tap(); await page.getByLabel('Confirm remove your meme').tap();
+    { // Remove moved to long-press options (rail declutter)
+      const cdpR = await context.newCDPSession(page);
+      await cdpR.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: width / 2, y: 220 }] });
+      await page.waitForTimeout(750);
+      await cdpR.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await page.getByRole('button', { name: 'Remove my meme' }).tap();
+      await page.getByRole('button', { name: /Tap again to confirm remove/ }).tap();
+    }
     // Character library (#5): create two, use one in a post, delete the
     // artifact and confirm the post snapshot still renders.
     await page.getByText('Characters', { exact: true }).tap();
@@ -266,7 +299,14 @@ try {
     assert.equal(await page.locator('.character-card .character-open').count(), 1, 'artifact deleted');
     await page.getByText('Home', { exact: true }).tap();
     assert.equal(await page.locator('.feed-slide.active .character-art').count(), 1, 'post snapshot survives delete');
-    await page.getByLabel('Remove your meme').tap(); await page.getByLabel('Confirm remove your meme').tap();
+    { // Remove moved to long-press options (rail declutter)
+      const cdpR = await context.newCDPSession(page);
+      await cdpR.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: width / 2, y: 220 }] });
+      await page.waitForTimeout(750);
+      await cdpR.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await page.getByRole('button', { name: 'Remove my meme' }).tap();
+      await page.getByRole('button', { name: /Tap again to confirm remove/ }).tap();
+    }
     // Templates: gallery, casting from celebrity + own character, lines,
     // preview pause, post, feed playback and remix.
     await page.getByText('Create', { exact: true }).tap();
@@ -326,7 +366,14 @@ try {
     assert.equal(await page.getByText('Group Chat Chaos').count() >= 1, true, 'remix reopens scene');
     await page.getByLabel('Back to templates').tap();
     await page.getByLabel('Close templates').tap();
-    await page.getByLabel('Remove your meme').tap(); await page.getByLabel('Confirm remove your meme').tap();
+    { // Remove moved to long-press options (rail declutter)
+      const cdpR = await context.newCDPSession(page);
+      await cdpR.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: width / 2, y: 220 }] });
+      await page.waitForTimeout(750);
+      await cdpR.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await page.getByRole('button', { name: 'Remove my meme' }).tap();
+      await page.getByRole('button', { name: /Tap again to confirm remove/ }).tap();
+    }
 
     // New topics: composer topic-first selection, sentence, art, post, filter.
     await page.getByText('Create', { exact: true }).tap();
@@ -340,7 +387,14 @@ try {
     await page.getByRole('button', { name: 'Next', exact: true }).tap();
     await page.getByRole('button', { name: 'Post to garden' }).tap();
     assert.match(await caption(), /secretlevel/);
-    await page.getByLabel('Remove your meme').tap(); await page.getByLabel('Confirm remove your meme').tap();
+    { // Remove moved to long-press options (rail declutter)
+      const cdpR = await context.newCDPSession(page);
+      await cdpR.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: width / 2, y: 220 }] });
+      await page.waitForTimeout(750);
+      await cdpR.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await page.getByRole('button', { name: 'Remove my meme' }).tap();
+      await page.getByRole('button', { name: /Tap again to confirm remove/ }).tap();
+    }
 
     // Mascots: designer type + template casting from Mascots & pals.
     await page.getByText('Characters', { exact: true }).tap();
@@ -388,7 +442,14 @@ try {
     assert.equal(await nibbles.getAttribute('aria-pressed'), 'true', 'mascot cast selects');
     await page.getByRole('button', { name: 'Post template meme' }).tap();
     assert.equal(await page.locator('.feed-slide.active .template-scene').count(), 1, 'mascot template plays in feed');
-    await page.getByLabel('Remove your meme').tap(); await page.getByLabel('Confirm remove your meme').tap();
+    { // Remove moved to long-press options (rail declutter)
+      const cdpR = await context.newCDPSession(page);
+      await cdpR.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: width / 2, y: 220 }] });
+      await page.waitForTimeout(750);
+      await cdpR.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await page.getByRole('button', { name: 'Remove my meme' }).tap();
+      await page.getByRole('button', { name: /Tap again to confirm remove/ }).tap();
+    }
 
     // Excitement: shuffle jumps, daily challenge plays.
     await page.getByRole('button', { name: 'Discover and search' }).tap(); await page.getByRole('button', { name: /Topics & feed options/ }).tap();
@@ -461,7 +522,14 @@ try {
     await page.getByLabel('Play music').tap();
     assert.equal(await page.getByLabel('Mute music').count(), 1, 'feed music toggle plays');
     await page.getByLabel('Mute music').tap();
-    await page.getByLabel('Remove your meme').tap(); await page.getByLabel('Confirm remove your meme').tap();
+    { // Remove moved to long-press options (rail declutter)
+      const cdpR = await context.newCDPSession(page);
+      await cdpR.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: width / 2, y: 220 }] });
+      await page.waitForTimeout(750);
+      await cdpR.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await page.getByRole('button', { name: 'Remove my meme' }).tap();
+      await page.getByRole('button', { name: /Tap again to confirm remove/ }).tap();
+    }
 
     // Long-press options: save + not interested removes post from session feed.
     const beforeOptions = await caption();
@@ -558,7 +626,14 @@ try {
     await postQuiz.tap();
     assert.equal(await page.locator('.feed-slide.active .quiz-scene').count(), 1, 'composed quiz post in feed');
     assert.match(await page.locator('.post-meta').innerText(), /Quiz post/);
-    await page.getByLabel('Remove your meme').tap(); await page.getByLabel('Confirm remove your meme').tap();
+    { // Remove moved to long-press options (rail declutter)
+      const cdpR = await context.newCDPSession(page);
+      await cdpR.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: width / 2, y: 220 }] });
+      await page.waitForTimeout(750);
+      await cdpR.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await page.getByRole('button', { name: 'Remove my meme' }).tap();
+      await page.getByRole('button', { name: /Tap again to confirm remove/ }).tap();
+    }
     // Shop: spend coins on a cosmetic, persists across reload.
     await page.getByLabel(/Open quiz wallet/).tap();
     const starClip = page.getByRole('button', { name: /Unlock · 60/ });
