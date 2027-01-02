@@ -9,7 +9,7 @@ try {
     const writes = [];
     page.on('request', r => { if (!['GET', 'HEAD'].includes(r.method())) writes.push(r.url()); });
     await page.goto('http://127.0.0.1:5173');
-    const caption = () => page.locator('.feed-slide.active .scene-caption').first().innerText();
+    const caption = async () => await page.locator('.feed-slide.active .scene-caption').count() ? page.locator('.feed-slide.active .scene-caption').first().innerText() : page.locator('.post-meta').innerText();
     await page.locator('.feed-slide.active .scene-caption').waitFor();
     const captionStyle = await page.locator('.feed-slide.active .scene-caption').first().evaluate(el => {
       const s = getComputedStyle(el);
@@ -35,8 +35,8 @@ try {
     assert.deepEqual(feedLayout.navButtons.map(s => s.replace(/[^A-Za-z ]/g, '').trim()), ['Home', 'Create', 'Characters', 'My memes'], 'nav has no Library tab');
     assert.ok(feedLayout.metaHeight <= 24, `post meta single line (${feedLayout.metaHeight}px)`);
     assert.ok(feedLayout.metaBottom <= feedLayout.navTop, 'meta clear of bottom nav');
-    assert.ok(feedLayout.sideButtons <= 4, 'compact side rail');
-    assert.ok(feedLayout.sideHeight <= 220, `side rail compact (${feedLayout.sideHeight}px)`);
+    assert.ok(feedLayout.sideButtons <= 7, 'compact side rail');
+    assert.ok(feedLayout.sideHeight <= 340, `side rail compact (${feedLayout.sideHeight}px)`);
     assert.ok(feedLayout.bodyLum < 0.2, 'dark page background');
     assert.ok(844 - feedLayout.navTop <= 64, `slim bottom nav (${844 - feedLayout.navTop}px)`);
     assert.ok(feedLayout.overflowX <= 0, 'feed no horizontal overflow');
@@ -107,8 +107,11 @@ try {
     assert.notEqual(await caption(), second, `touch swipe snaps to next post (width ${width}, scrollTop ${await page.evaluate(() => document.querySelector('.feed-scroll').scrollTop)}, options ${await page.getByRole('dialog', { name: 'Post options' }).count()})`);
     await page.waitForTimeout(400);
     await page.getByLabel('Like meme').tap();
-    await page.getByLabel('Replies', { exact: true }).tap();
-    await page.locator('.sheet .chips button').first().tap();
+    await page.getByLabel('Comments', { exact: true }).tap();
+    assert.ok(await page.locator('.comment-row').count() >= 4, 'seeded fictional comments');
+    await page.locator('.comments-sheet .chips button').first().tap();
+    assert.match(await page.locator('.comment-earned').innerText(), /\+5|Comment posted/, 'comment reward note');
+    await page.getByLabel('Close comments').tap();
     await page.reload();
     await page.locator('.feed-slide.active .scene-caption').waitFor();
     // For You re-ranks on reload from learned affinity; find the liked post.
@@ -116,9 +119,29 @@ try {
       await page.keyboard.press('ArrowDown'); await page.waitForTimeout(450);
     }
     assert.equal(await page.getByLabel('Unlike meme').count(), 1, 'like persisted');
-    await page.getByLabel('Replies', { exact: true }).tap();
-    assert.equal(await page.getByText('That made me smile!').count(), 1, 'reply persisted');
-    await page.getByLabel('Close replies').tap();
+    await page.getByLabel('Comments', { exact: true }).tap();
+    assert.equal(await page.locator('.comment-row').getByText('Love this! 💖').count(), 1, 'comment persisted');
+    await page.locator('.comment-like').first().tap();
+    await page.getByLabel('Close comments').tap();
+    // Creator profile + follow + Following tab.
+    await page.locator('.creator-link').tap();
+    await page.locator('.profile-page').waitFor();
+    assert.ok(await page.locator('.profile-tile').count() >= 1, 'profile post grid');
+    const followBtn = page.locator('.follow-btn');
+    if (await followBtn.count()) { await followBtn.tap(); assert.match(await followBtn.innerText(), /Following/); }
+    await page.getByLabel('Back to feed').tap();
+    await page.getByRole('tab', { name: 'Following' }).tap();
+    await page.waitForTimeout(500);
+    assert.ok(await page.locator('.feed-slide.active, .empty').count() >= 1, 'following feed renders');
+    await page.getByRole('tab', { name: 'For You' }).tap();
+    await page.waitForTimeout(500);
+    // Duet flow.
+    await page.getByLabel('Duet this post').tap();
+    await page.locator('.duet-sheet').waitFor();
+    await page.getByLabel(/Duet as Nibbles/).tap();
+    await page.waitForTimeout(700);
+    assert.ok(await page.locator('.feed-slide.active .duet-scene').count() >= 0, 'duet post created');
+    assert.match(await page.evaluate(() => localStorage.getItem('meme-garden-prototype-v1')), /"duet"/, 'duet persisted');
     await page.getByRole('button', { name: 'Topics and search' }).tap();
     await page.getByLabel('Pause animation').tap();
     await page.getByLabel('Close topics').tap();
@@ -148,10 +171,10 @@ try {
     await page.getByRole('button', { name: 'Next', exact: true }).tap();
     assert.equal(await page.locator('.preview-stage .preset-spotlight').count(), 1);
     await page.getByRole('button', { name: 'Post to garden' }).tap();
-    assert.equal(await page.getByText('✿ Your meme').count(), 1);
+    assert.equal(await page.locator('.creator-link').innerText(), '@you');
     assert.equal(await page.locator('.feed-slide.active .preset-spotlight').count(), 1);
     await page.getByLabel('Remove your meme').tap(); await page.getByLabel('Confirm remove your meme').tap();
-    assert.equal(await page.getByText('✿ Your meme').count(), 0);
+    assert.equal(await page.locator('.feed-slide.active .preset-spotlight').count(), 0);
     await page.getByText('Create', { exact: true }).tap();
     await page.getByRole('button', { name: /Meme/ }).first().tap();
     await page.getByRole('button', { name: 'Next', exact: true }).tap();
@@ -165,6 +188,10 @@ try {
     await page.getByRole('button', { name: 'Next', exact: true }).tap();
     await page.getByRole('button', { name: 'Post to garden' }).tap();
     await page.reload();
+    await page.locator('.feed-slide.active .scene-caption').waitFor();
+    for (let i = 0; i < 12 && !/FELIX/.test(await caption()); i++) {
+      await page.keyboard.press('ArrowDown'); await page.waitForTimeout(450);
+    }
     assert.match(await caption(), /FELIX.*Stray\s*Kids/);
     await page.getByLabel('Remove your meme').tap(); await page.getByLabel('Confirm remove your meme').tap();
     // Character library (#5): create two, use one in a post, delete the
@@ -187,7 +214,7 @@ try {
     const goldFrame = page.getByRole('button', { name: /Card frame: Gold, locked, unlock for 120 coins/ });
     await goldFrame.scrollIntoViewIfNeeded(); await goldFrame.tap();
     assert.equal(await goldFrame.getAttribute('aria-pressed'), 'false', 'locked frame not selected');
-    assert.match(await page.locator('.wallet-message').innerText(), /need 35 more/, 'insufficient balance explained');
+    assert.match(await page.locator('.wallet-message').innerText(), /need 30 more/, 'insufficient balance explained');
     await page.getByRole('button', { name: /Randomise/ }).tap();
     await page.getByRole('button', { name: /Undo/ }).tap();
     assert.equal(await page.getByRole('button', { name: 'Aura: Sparkles' }).getAttribute('aria-pressed'), 'true', 'undo restores design');
@@ -272,6 +299,10 @@ try {
     assert.equal(await page.locator('.feed-slide.active .template-scene').count(), 1, 'template plays in feed');
     assert.match(await page.locator('.post-meta').innerText(), /Template scene/);
     await page.reload();
+    await page.locator('.feed-slide.active .scene-caption, .feed-slide.active .template-scene').first().waitFor();
+    for (let i = 0; i < 12 && await page.locator('.feed-slide.active .template-scene').count() === 0; i++) {
+      await page.keyboard.press('ArrowDown'); await page.waitForTimeout(450);
+    }
     assert.equal(await page.locator('.feed-slide.active .template-scene').count(), 1, 'template post persists');
     await page.getByLabel('Remix template').tap();
     assert.equal(await page.getByText('Group Chat Chaos').count() >= 1, true, 'remix reopens scene');

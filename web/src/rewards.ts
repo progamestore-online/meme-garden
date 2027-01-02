@@ -22,6 +22,8 @@ export const WELCOME_COINS = 30;
 export const BASE_REWARD = 20;
 export const FIRST_TRY_BONUS = 10;
 export const DAILY_BONUS = 25;
+export const COMMENT_REWARD = 5;
+export const COMMENT_REWARDS_PER_DAY = 3;
 export const comboBonus = (combo: number) => Math.min(10, Math.max(0, (combo - 1) * 2));
 
 export const dayKeyOf = (date = new Date()) =>
@@ -79,6 +81,7 @@ export type Wallet = {
   badgeDays: Record<string, string>;
   unlocks: string[]; equipped: Partial<Record<UnlockKind, string>>;
   migratedLegacyCorrect: number;
+  commentRewardPosts: string[]; commentRewardDays: string[];
 };
 
 export function levelInfo(lifetimeEarned: number) {
@@ -157,7 +160,7 @@ function migrate(now: Date): Wallet {
     combo: 0, bestCombo: 0,
     dayStreak: daily.streak, bestDayStreak: daily.streak, lastPlayDay: daily.lastDate,
     dailyBonusDays: [], badgeDays: {}, unlocks: [], equipped: {},
-    migratedLegacyCorrect: correctCount,
+    migratedLegacyCorrect: correctCount, commentRewardPosts: [], commentRewardDays: [],
   };
   awardBadges(wallet, dayKeyOf(now));
   return wallet;
@@ -199,6 +202,8 @@ function sanitise(raw: unknown): Wallet | null {
       ? Object.fromEntries(Object.entries(w.badgeDays).filter(([, v]) => typeof v === 'string')) : {},
     unlocks, equipped,
     migratedLegacyCorrect: num(w.migratedLegacyCorrect),
+    commentRewardPosts: Array.isArray(w.commentRewardPosts) ? w.commentRewardPosts.filter(x => typeof x === 'string').slice(-500) : [],
+    commentRewardDays: Array.isArray(w.commentRewardDays) ? w.commentRewardDays.filter(x => typeof x === 'string').slice(-90) : [],
   };
 }
 
@@ -312,3 +317,19 @@ export function equipUnlock(kind: UnlockKind, id: string | null): Wallet {
 }
 
 export const isUnlocked = (wallet: Wallet, id: string) => wallet.unlocks.includes(id);
+
+/** +5 coins for your first comment on a post, max 3 rewarded posts per
+ * calendar day. Once per post ever, so it cannot be farmed. */
+export function grantCommentReward(postId: string, now = new Date()): { earned: number; wallet: Wallet } {
+  const wallet = getWallet(now);
+  const today = dayKeyOf(now);
+  const todayCount = wallet.commentRewardDays.filter(d => d === today).length;
+  if (wallet.commentRewardPosts.includes(postId) || todayCount >= COMMENT_REWARDS_PER_DAY)
+    return { earned: 0, wallet };
+  wallet.commentRewardPosts = [...wallet.commentRewardPosts, postId].slice(-500);
+  wallet.commentRewardDays = [...wallet.commentRewardDays, today].slice(-90);
+  wallet.balance += COMMENT_REWARD;
+  wallet.lifetimeEarned += COMMENT_REWARD;
+  persist(wallet);
+  return { earned: COMMENT_REWARD, wallet };
+}

@@ -15,9 +15,11 @@ type CharacterPostRecipe = PatternRecipe & { character: CharacterSnapshot };
 type Recipe = PatternRecipe | BranchRecipe | LibraryRecipe | QuizRecipe | CharacterPostRecipe | TemplateRecipe;
 export const presets = ['zoom', 'slide', 'pop', 'type-on', 'party', 'spotlight', 'bounce', 'spin', 'wave', 'dance', 'float', 'wiggle', 'jump', 'sway', 'heartbeat', 'sparkle'] as const;
 export type Preset = typeof presets[number];
-type StoredPost = { postId: string; recipe: Recipe; createdAt: number; seeded: boolean; animation?: { version: 1; preset: Preset; textStyle?: string }; music?: { version: 1; clipId: string } };
+export type Attribution = { version: 1; sourcePostId: string; creatorId: string; creatorHandle: string };
+export type Duet = Attribution & { reaction: string; character: CharacterSnapshot };
+type StoredPost = { postId: string; recipe: Recipe; createdAt: number; seeded: boolean; animation?: { version: 1; preset: Preset; textStyle?: string }; music?: { version: 1; clipId: string }; duet?: Duet; remixOf?: Attribution };
 type State = { posts: StoredPost[]; likes: string[]; replies: Record<string, string[]> };
-export type Post = StoredPost & { topicId: string; artId: string; patternId?: string; branchId?: string; libraryId?: string; quizId?: string; quiz?: LibraryRecord; character?: CharacterSnapshot; template?: TemplateRecipe; musicTitle?: string; text: string; liked: boolean; likeCount: number; replies: { reactionId: string; text: string }[] };
+export type Post = StoredPost & { duet?: Duet; remixOf?: Attribution; topicId: string; artId: string; patternId?: string; branchId?: string; libraryId?: string; quizId?: string; quiz?: LibraryRecord; character?: CharacterSnapshot; template?: TemplateRecipe; musicTitle?: string; text: string; liked: boolean; likeCount: number; replies: { reactionId: string; text: string }[] };
 const KEY = 'meme-garden-prototype-v1';
 const replyText = new Map(content.replies.map(reply => [reply.id, reply.text]));
 
@@ -93,7 +95,20 @@ function read(): State {
       const validAnimation = animation?.version === 1 && typeof animation.preset === 'string' && presets.includes(animation.preset as Preset) ? { version: 1 as const, preset: animation.preset as Preset, ...(typeof animation.textStyle === 'string' && (characterTextStyles as readonly string[]).includes(animation.textStyle) ? { textStyle: animation.textStyle } : {}) } : undefined;
       const music = p.music && typeof p.music === 'object' && !Array.isArray(p.music) ? p.music as Record<string, unknown> : null;
       const validMusic = music?.version === 1 && getMusicClip(music.clipId) ? { version: 1 as const, clipId: music.clipId as string } : undefined;
-      ids.add(p.postId); posts.push({ postId: p.postId, recipe: resolved.recipe, createdAt: p.createdAt, seeded: p.seeded, ...(validAnimation ? { animation: validAnimation } : {}), ...(validMusic ? { music: validMusic } : {}) });
+      const attr = (v: unknown): Attribution | undefined => {
+        if (!v || typeof v !== 'object' || Array.isArray(v)) return undefined;
+        const a = v as Record<string, unknown>;
+        return a.version === 1 && typeof a.sourcePostId === 'string' && typeof a.creatorId === 'string'
+          && typeof a.creatorHandle === 'string' && /^@[a-z0-9]+$/.test(a.creatorHandle)
+          ? { version: 1, sourcePostId: a.sourcePostId, creatorId: a.creatorId, creatorHandle: a.creatorHandle } : undefined;
+      };
+      const duetAttr = attr(p.duet);
+      const duetChar = p.duet && typeof p.duet === 'object' ? validateCharacterSnapshot((p.duet as Record<string, unknown>).character) : undefined;
+      const duetReaction = p.duet && typeof p.duet === 'object' ? (p.duet as Record<string, unknown>).reaction : undefined;
+      const validDuet = duetAttr && duetChar && typeof duetReaction === 'string' && duetReaction.length <= 80
+        ? { ...duetAttr, reaction: duetReaction, character: duetChar } : undefined;
+      const validRemix = attr(p.remixOf);
+      ids.add(p.postId); posts.push({ postId: p.postId, recipe: resolved.recipe, createdAt: p.createdAt, seeded: p.seeded, ...(validAnimation ? { animation: validAnimation } : {}), ...(validMusic ? { music: validMusic } : {}), ...(validDuet && !p.seeded ? { duet: validDuet } : {}), ...(validRemix && !p.seeded ? { remixOf: validRemix } : {}) });
     }
     const likes = [...new Set(state.likes.filter((id): id is string => typeof id === 'string' && ids.has(id)))];
     const replies: Record<string, string[]> = {};
@@ -145,7 +160,7 @@ export function addQuizPost(libraryId: string, preset: Preset = 'pop', musicClip
   write(state);
   return postId;
 }
-export function addTemplatePost(recipe: TemplateRecipe, preset: Preset = 'pop', musicClipId?: string | null, textStyle?: string | null): string {
+export function addTemplatePost(recipe: TemplateRecipe, preset: Preset = 'pop', musicClipId?: string | null, textStyle?: string | null, remixOf?: Attribution | null): string {
   if (!presets.includes(preset)) throw new Error('Choose an approved animation.');
   const resolved = validateTemplateRecipe(recipe);
   if (!resolved) throw new Error('Choose an approved template, cast and lines.');
@@ -153,7 +168,7 @@ export function addTemplatePost(recipe: TemplateRecipe, preset: Preset = 'pop', 
   const postId = crypto.randomUUID();
   // Immutable snapshot: cast (incl. own-character recipes) and lines are
   // deep-copied by validation, so later edits/deletes never change the post.
-  state.posts.push({ postId, recipe: resolved.recipe, createdAt: Date.now(), seeded: false, animation: { version: 1, preset, ...(textStyle && (characterTextStyles as readonly string[]).includes(textStyle) ? { textStyle } : {}) }, ...musicField(musicClipId) });
+  state.posts.push({ postId, recipe: resolved.recipe, createdAt: Date.now(), seeded: false, animation: { version: 1, preset, ...(textStyle && (characterTextStyles as readonly string[]).includes(textStyle) ? { textStyle } : {}) }, ...musicField(musicClipId), ...(remixOf ? { remixOf } : {}) });
   write(state);
   return postId;
 }
@@ -174,4 +189,22 @@ export function removeOwnPost(postId: string): void {
   const state = read();
   if (!state.posts.some(p => p.postId === postId && !p.seeded)) throw new Error('This meme cannot be removed.');
   state.posts = state.posts.filter(p => p.postId !== postId); state.likes = state.likes.filter(id => id !== postId); delete state.replies[postId]; write(state);
+}
+
+/** Duet: your character reacts side-by-side to a source post. The source
+ * recipe/music are snapshotted, attribution is immutable. */
+export function addDuetPost(sourcePostId: string, character: CharacterSnapshot, reaction: string, attribution: Attribution): string {
+  const state = read();
+  const source = state.posts.find(p => p.postId === sourcePostId);
+  const validChar = validateCharacterSnapshot(character);
+  if (!source || !validChar || !reaction || reaction.length > 80) throw new Error('Choose a post, character and reaction to duet.');
+  const postId = crypto.randomUUID();
+  state.posts.push({
+    postId, recipe: source.recipe, createdAt: Date.now(), seeded: false,
+    ...(source.animation ? { animation: source.animation } : {}),
+    ...(source.music ? { music: source.music } : {}),
+    duet: { ...attribution, sourcePostId, reaction, character: validChar },
+  });
+  write(state);
+  return postId;
 }
