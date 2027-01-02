@@ -106,7 +106,7 @@ export function Characters({ posts, onUse, onShowPosts }: {
   const rarity = draft ? characterRarity(draft) : null;
   return <section className={`characters${draft ? ' designer-open' : ''}`} aria-label="My characters">
     <header><small>PRIVATE • SAVED LOCALLY ON THIS DEVICE</small><h1>My characters</h1>
-      <p>Your collectible characters for recurring memes. They live only in this browser or installed app on this device.</p></header>
+      <p>Your collectible characters for recurring memes.</p></header>
     {error && <div className="error inline" role="alert">{error}<button onClick={() => setError('')} aria-label="Dismiss error">×</button></div>}
     {draft ? <div className="character-editor">
       <div className="character-preview">
@@ -124,6 +124,13 @@ export function Characters({ posts, onUse, onShowPosts }: {
       <div className="designer-tools">
         <button onClick={() => change({ ...defaultCharacterRecipe, name: draft.name })}>Reset</button>
         <button onClick={() => change({ ...draft, name: randomCharacterName() })}>🎲 New name</button>
+        <button onClick={() => setExportPayload({
+          title: draft.name, subtitle: 'My character card',
+          caption: `${draft.name} · ${'★'.repeat(rarity!.stars)} ${rarity!.tier}`,
+          actors: [{ name: draft.name, character: draft }],
+          details: [characterStyleTags(draft).join(' · ')],
+          filename: `meme-garden-${draft.name}`,
+        })}>Export / share card</button>
       </div>
       {characters && characters.length > 0 && <div className="designer-copy">
         <h3>Copy a look</h3>
@@ -146,17 +153,10 @@ export function Characters({ posts, onUse, onShowPosts }: {
       </div>
       <div className="character-actions">
         <button onClick={() => { setDraft(null); setEditingId(null); }}>Cancel</button>
-        <button onClick={() => change(randomCharacterRecipe(Math.random, draft.name))}>🎲 Randomise</button>
+        <button onClick={() => change(randomCharacterRecipe(Math.random, draft.name))}>Randomise</button>
         <button disabled={history.length === 0} onClick={() => {
           setDraft(history[history.length - 1]); setHistory(history.slice(0, -1));
         }}>↩ Undo</button>
-        <button onClick={() => setExportPayload({
-          title: draft.name, subtitle: 'My character card',
-          caption: `${draft.name} · ${'★'.repeat(rarity!.stars)} ${rarity!.tier}`,
-          actors: [{ name: draft.name, character: draft }],
-          details: [characterStyleTags(draft).join(' · ')],
-          filename: `meme-garden-${draft.name}`,
-        })}>Export / share card</button>
         <button className="primary" onClick={save}>{editingId ? 'Save changes' : 'Save character'}</button>
       </div>
     </div> : characters === null ? <p role="status">Loading your characters…</p>
@@ -165,7 +165,7 @@ export function Characters({ posts, onUse, onShowPosts }: {
           <button className="primary" onClick={startCreate}>＋ Create your first character</button>
         </div>
       : <>
-        <div className="chips sort-chips" aria-label="Sort characters">
+        <div className="chips sort-chips chip-rail" aria-label="Sort characters">
           {([['all', 'All'], ['favourites', '★ Favourites'], ['recent', 'Recent']] as const).map(([id, text]) =>
             <button key={id} aria-pressed={sort === id} onClick={() => setSort(id)}>{text}</button>)}
         </div>

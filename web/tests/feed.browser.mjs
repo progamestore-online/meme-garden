@@ -17,10 +17,29 @@ try {
     });
     assert.notEqual(captionStyle.bg, 'rgba(0, 0, 0, 0)', 'caption has contrast scrim');
     assert.ok(captionStyle.color.length > 0, 'caption text colour set');
+    // Categories must not obstruct the scene: one compact rail, clear of art.
+    const feedLayout = await page.evaluate(() => {
+      const r = sel => document.querySelector(sel).getBoundingClientRect();
+      const rail = document.querySelector('.topic-filters');
+      return {
+        pickerHeight: r('.topic-picker').height,
+        pickerBottom: r('.topic-picker').bottom,
+        artTop: r('.scene-art').top,
+        railRows: new Set([...rail.querySelectorAll('button')].map(b => Math.round(b.getBoundingClientRect().top))).size,
+        minTarget: Math.min(...[...rail.querySelectorAll('button')].map(b => b.getBoundingClientRect().height)),
+        overflowX: document.documentElement.scrollWidth - innerWidth,
+      };
+    });
+    assert.ok(feedLayout.pickerHeight <= 60, `topic selector compact (${feedLayout.pickerHeight}px)`);
+    assert.ok(feedLayout.pickerBottom <= feedLayout.artTop, 'topic selector does not overlap scene art');
+    assert.equal(feedLayout.railRows, 1, 'topic rail is a single row');
+    assert.ok(feedLayout.minTarget >= 44, 'topic touch targets >= 44px');
+    assert.ok(feedLayout.overflowX <= 0, 'feed no horizontal overflow');
+    await page.getByRole('button', { name: 'Search topics and artists' }).tap();
     await page.getByLabel('Search topics and artists').fill('Yunah');
     assert.equal(await page.getByRole('button', { name: 'Yunah', exact: true }).count(), 1);
     await page.getByRole('button', { name: 'Yunah', exact: true }).tap();
-    assert.equal(await page.getByLabel('Search topics and artists').inputValue(), '');
+    assert.equal(await page.locator('.topic-picker input').count(), 0, 'topic search collapses after pick');
     await page.getByRole('button', { name: 'All', exact: true }).tap();
     const first = await caption();
     await page.locator('.stage-tap').tap();
@@ -140,6 +159,26 @@ try {
     await page.getByText('Create', { exact: true }).tap();
     await page.getByRole('button', { name: 'Browse templates' }).tap();
     assert.ok(await page.locator('.template-card').count() >= 20, 'template gallery 20+');
+    const tplLayout = await page.evaluate(() => {
+      const r = sel => document.querySelector(sel).getBoundingClientRect();
+      const rail = document.querySelector('[aria-label="Template category"]');
+      return {
+        cardTop: r('.template-card').top,
+        cardVisible: Math.min(r('.template-card').bottom, r('.bottom-nav').top) - r('.template-card').top,
+        musicHeight: r('.templates .music-picker').height,
+        filterHeight: r('.filter-bar').height,
+        railRows: new Set([...rail.querySelectorAll('button')].map(b => Math.round(b.getBoundingClientRect().top))).size,
+        subVisible: !!document.querySelector('[aria-label="Template subcategory"]'),
+        overflowX: document.documentElement.scrollWidth - innerWidth,
+      };
+    });
+    assert.ok(tplLayout.cardTop <= 400, `first template card in first screen (top ${tplLayout.cardTop}px)`);
+    assert.ok(tplLayout.cardVisible >= 250, `first template card mostly visible (${tplLayout.cardVisible}px)`);
+    assert.ok(tplLayout.musicHeight <= 64, 'music picker collapsed to one bar in gallery');
+    assert.ok(tplLayout.filterHeight <= 112, `filter bar compact (${tplLayout.filterHeight}px)`);
+    assert.equal(tplLayout.railRows, 1, 'category rail is a single row');
+    assert.equal(tplLayout.subVisible, false, 'subcategory filter collapsed by default');
+    assert.ok(tplLayout.overflowX <= 0, 'templates no horizontal overflow');
     await page.getByLabel('Search templates').fill('birthday');
     assert.equal(await page.locator('.template-card').count(), 1, 'template search');
     await page.getByLabel('Search templates').fill('');
@@ -148,6 +187,7 @@ try {
     await page.getByLabel('Sort templates').selectOption('featured');
     await page.getByRole('button', { name: /^Conversations \(4\)$/ }).tap();
     assert.equal(await page.locator('.template-card').count(), 4, 'category filter');
+    await page.getByRole('button', { name: /Template type filter/ }).tap();
     await page.getByRole('button', { name: 'Group chat', exact: true }).tap();
     assert.equal(await page.locator('.template-card').count(), 1, 'subcategory filter');
     await page.locator('.template-card').filter({ hasText: 'Group Chat Chaos' }).getByRole('button', { name: 'Use template' }).tap();
@@ -203,6 +243,9 @@ try {
         panelOverflowX: getComputedStyle(panel).overflowX,
         tabsOverflow: tabs.scrollWidth > tabs.clientWidth + 1,
         actionsVisible: actions.getBoundingClientRect().bottom <= innerHeight + 1,
+        panelHeight: panel.getBoundingClientRect().height,
+        tabsHeight: tabs.getBoundingClientRect().height,
+        actionsHeight: actions.getBoundingClientRect().height,
         bodyScrolls: document.body.scrollHeight > innerHeight + 1,
       };
     });
@@ -213,6 +256,9 @@ try {
     assert.equal(layout.tabsOverflow, false, 'segmented tabs fit width');
     assert.equal(layout.actionsVisible, true, 'action bar fixed visible');
     assert.equal(layout.bodyScrolls, false, 'body does not scroll');
+    assert.ok(layout.panelHeight >= 844 * 0.45, 'designer panel gets maximum height');
+    assert.ok(layout.tabsHeight <= 64, 'designer tabs compact');
+    assert.ok(layout.actionsHeight <= 76, 'designer action bar one row');
     await page.getByRole('button', { name: 'Cancel', exact: true }).tap();
     await page.getByText('Create', { exact: true }).tap();
     await page.getByRole('button', { name: 'Browse templates' }).tap();
@@ -231,6 +277,25 @@ try {
     assert.equal(await page.locator('.feed-stage').count(), 1, 'shuffle keeps feed');
     await page.getByText('Library', { exact: true }).tap();
     assert.equal(await page.getByText("Today's challenge").count(), 1, 'daily challenge card');
+    const libLayout = await page.evaluate(() => {
+      const r = sel => document.querySelector(sel).getBoundingClientRect();
+      const rows = sel => new Set([...document.querySelector(sel).querySelectorAll('button')]
+        .map(b => Math.round(b.getBoundingClientRect().top))).size;
+      return {
+        cardTop: r('.library-card').top,
+        cardVisible: Math.min(r('.library-card').bottom, r('.bottom-nav').top) - r('.library-card').top,
+        musicHeight: r('.library .music-picker').height,
+        typeRows: rows('[aria-label="Card type"]'),
+        groupRows: rows('[aria-label="Group"]'),
+        overflowX: document.documentElement.scrollWidth - innerWidth,
+      };
+    });
+    assert.ok(libLayout.cardTop <= 500, `library card in first screen (top ${libLayout.cardTop}px)`);
+    assert.ok(libLayout.cardVisible >= 280, `library card mostly visible (${libLayout.cardVisible}px)`);
+    assert.ok(libLayout.musicHeight <= 64, 'library music picker collapsed');
+    assert.equal(libLayout.typeRows, 1, 'card-type rail single row');
+    assert.equal(libLayout.groupRows, 1, 'group rail single row');
+    assert.ok(libLayout.overflowX <= 0, 'library no horizontal overflow');
     const dailyButton = page.getByRole('button', { name: "Play today's quiz" });
     if (await dailyButton.count()) {
       await dailyButton.tap();
@@ -241,6 +306,10 @@ try {
 
     // Music selection regression: every entry point must be tappable and show selection.
     await page.getByText('Library', { exact: true }).tap();
+    await page.getByRole('button', { name: /Background music:/ }).tap();
+    const moodRows = await page.evaluate(() => new Set([...document.querySelectorAll('.music-moods button')]
+      .map(b => Math.round(b.getBoundingClientRect().top))).size);
+    assert.equal(moodRows, 1, 'music mood rail single row');
     const bubble = page.getByRole('button', { name: 'Select Bubble Pop as background music' });
     await bubble.scrollIntoViewIfNeeded(); await bubble.tap();
     assert.equal(await bubble.getAttribute('aria-pressed'), 'true', 'library music selects');
@@ -248,10 +317,12 @@ try {
     await page.getByText('Create', { exact: true }).tap();
     await page.getByRole('button', { name: 'Browse templates' }).tap();
     assert.equal(await page.locator('.templates .music-picker').count(), 1, 'picker inside templates scroll area');
+    await page.getByRole('button', { name: /Background music:/ }).tap();
     const rain = page.getByRole('button', { name: 'Select Garden Rain as background music' });
     await rain.scrollIntoViewIfNeeded(); await rain.tap();
     assert.equal(await rain.getAttribute('aria-pressed'), 'true', 'templates music selects');
     await page.getByRole('button', { name: 'Use template' }).first().tap();
+    await page.getByRole('button', { name: /Background music:/ }).tap();
     const rainCast = page.getByRole('button', { name: 'Select Garden Rain as background music' });
     await rainCast.scrollIntoViewIfNeeded();
     assert.equal(await rainCast.getAttribute('aria-pressed'), 'true', 'selection persists into casting');
@@ -259,6 +330,7 @@ try {
     await page.getByLabel('Close templates').tap();
     await page.getByText('Create', { exact: true }).tap();
     for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Next', exact: true }).tap();
+    await page.getByRole('button', { name: /Background music:/ }).tap();
     const sparkle = page.getByRole('button', { name: 'Select Sparkle Beat as background music' });
     await sparkle.scrollIntoViewIfNeeded(); await sparkle.tap();
     assert.equal(await sparkle.getAttribute('aria-pressed'), 'true', 'create music selects');
@@ -294,6 +366,7 @@ try {
         await videoButton.tap();
         await page.getByRole('progressbar', { name: 'Video rendering progress' }).waitFor();
         await page.getByRole('button', { name: 'Cancel export' }).tap();
+        await page.getByText('Export cancelled.').waitFor();
         assert.equal(await page.getByText('Export cancelled.').count(), 1, 'video export cancels');
       }
     }
@@ -310,6 +383,13 @@ try {
   await page.locator('.scene-caption').waitFor();
   assert.equal(await page.locator('.scene-bg').evaluate(el => getComputedStyle(el).animationName), 'none', 'reduced motion is static');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'landscape has no overflow');
+  const landPicker = await page.evaluate(() => {
+    const p = document.querySelector('.topic-picker').getBoundingClientRect();
+    const c = document.querySelector('.scene-caption').getBoundingClientRect();
+    return { height: p.height, bottom: p.bottom, captionTop: c.top };
+  });
+  assert.ok(landPicker.height <= 60 && landPicker.bottom <= landPicker.captionTop,
+    'landscape topic selector compact and clear of caption');
   const first = await page.locator('.scene-caption').innerText();
   await page.keyboard.press('ArrowDown');
   assert.notEqual(await page.locator('.scene-caption').innerText(), first, 'keyboard advances');

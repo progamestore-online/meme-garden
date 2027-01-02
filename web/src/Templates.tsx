@@ -88,6 +88,7 @@ export function Templates({ myCharacters, initial, onPost, onDesignNew, onClose,
   const [subcategory, setSubcategory] = useState('all');
   const [templateSearch, setTemplateSearch] = useState('');
   const [sort, setSort] = useState<TemplateSort>('featured');
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const draft = (() => { if (initial) return null;
     try { const raw = sessionStorage.getItem('meme-garden-template-draft');
       const parsed = raw ? JSON.parse(raw) as TemplateRecipe : null;
@@ -117,27 +118,31 @@ export function Templates({ myCharacters, initial, onPost, onDesignNew, onClose,
     return <section className="templates" aria-label="Post templates">
       <header><button onClick={onClose} aria-label="Close templates">×</button>
         <div><small>ANIMATED SCENES • CAST YOUR FAVOURITES</small><h1>Templates</h1></div></header>
-      <p>Pick a scene, substitute the cast from celebrities, mascots & pals or your own characters, choose the lines, post.</p>
+      <p className="templates-intro">Pick a scene, cast your favourites, post.</p>
       {musicPicker}
-      <div className="template-selectors">
-        <label className="template-search">Search templates
-          <input type="search" value={templateSearch} onChange={e => setTemplateSearch(e.target.value)} placeholder="Title, category…" />
-        </label>
-        <label className="template-sort">Sort
+      <div className="filter-bar">
+        <div className="template-selectors">
+          <input type="search" aria-label="Search templates" value={templateSearch}
+            onChange={e => setTemplateSearch(e.target.value)} placeholder="Search templates…" />
           <select value={sort} onChange={e => setSort(e.target.value as TemplateSort)} aria-label="Sort templates">
             <option value="featured">Featured</option><option value="newest">Newest</option><option value="az">A–Z</option>
           </select>
-        </label>
-      </div>
-      <div className="chips selector-chips" aria-label="Template category">
-        <button aria-pressed={category === 'all'} onClick={() => { setCategory('all'); setSubcategory('all'); }}>All ({templates.length})</button>
-        {templateCategories.map(c => <button key={c} aria-pressed={category === c}
-          onClick={() => { setCategory(c); setSubcategory('all'); }}>{c} ({templates.filter(t => t.category === c).length})</button>)}
-      </div>
-      <div className="chips selector-chips" aria-label="Template subcategory">
-        <button aria-pressed={subcategory === 'all'} onClick={() => setSubcategory('all')}>All types</button>
-        {subcategoriesFor(category).map(s => <button key={s} aria-pressed={subcategory === s}
-          onClick={() => setSubcategory(s)}>{s}</button>)}
+          <button type="button" className="filter-toggle" aria-expanded={filtersOpen}
+            aria-label={`Template type filter${subcategory !== 'all' ? `: ${subcategory}` : ''}`}
+            onClick={() => setFiltersOpen(o => !o)}>
+            {subcategory === 'all' ? 'Type' : subcategory} {filtersOpen ? '▴' : '▾'}
+          </button>
+        </div>
+        <div className="chips selector-chips chip-rail" aria-label="Template category">
+          <button aria-pressed={category === 'all'} onClick={() => { setCategory('all'); setSubcategory('all'); }}>All ({templates.length})</button>
+          {templateCategories.map(c => <button key={c} aria-pressed={category === c}
+            onClick={() => { setCategory(c); setSubcategory('all'); }}>{c} ({templates.filter(t => t.category === c).length})</button>)}
+        </div>
+        {filtersOpen && <div className="chips selector-chips chip-rail" aria-label="Template subcategory">
+          <button aria-pressed={subcategory === 'all'} onClick={() => setSubcategory('all')}>All types</button>
+          {subcategoriesFor(category).map(s => <button key={s} aria-pressed={subcategory === s}
+            onClick={() => setSubcategory(s)}>{s}</button>)}
+        </div>}
       </div>
       {(() => { const shown = filterTemplates(category, subcategory, templateSearch, sort); return <>
       <p className="template-count" role="status">{shown.length} {shown.length === 1 ? 'template' : 'templates'}</p>
@@ -188,7 +193,7 @@ export function Templates({ myCharacters, initial, onPost, onDesignNew, onClose,
     {slot.kind !== 'any' && <p className="music-note">This role takes {slot.kind === 'pet' ? 'a mascot, pet or your own character' : 'a celebrity or your own character'}.</p>}
     {source === 'celebrity' && <>
       <label>Search celebrities <input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Member or group" /></label>
-      <div className="chips" aria-label="Group filter">
+      <div className="chips chip-rail" aria-label="Group filter">
         <button aria-pressed={group === 'all'} onClick={() => setGroup('all')}>All groups</button>
         {groups.map(g => <button key={g} aria-pressed={group === g} onClick={() => setGroup(g)}>{g}</button>)}
       </div>

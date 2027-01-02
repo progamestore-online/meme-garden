@@ -267,3 +267,84 @@ input,select{font-size:16px}
 .text-style-rounded{font-family:'Trebuchet MS','Comic Sans MS',system-ui,sans-serif;letter-spacing:.02em}
 .post-meta{background:rgba(10,16,26,.55);border-radius:.9rem;padding:.45rem .7rem;color:#fff}
 .template-actor figcaption{background:rgba(10,16,26,.82)}
+
+/* Compact native selector bars: categories must not obstruct main content.
+   Selectors are single-row rails (scroll-x inside the rail only, never the
+   page); secondary filters and the music catalogue are collapsed behind
+   one-line toggles; main content starts within the first screen. */
+button{transition:transform .08s ease,background-color .15s ease}
+.chip-rail{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:.4rem;max-width:100%;padding:.25rem .1rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+.chip-rail::-webkit-scrollbar{display:none}
+.chip-rail>button{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start;min-height:44px;padding:.55rem .85rem}
+/* Feed: one topic rail + search toggle overlay, clear of the scene art */
+.feed-top select,.feed-top button{min-height:44px}
+.topic-picker{top:calc(max(.75rem,env(safe-area-inset-top)) + 3.15rem)}
+.topic-row{display:flex;gap:.4rem;align-items:center}
+.topic-search-toggle{flex:0 0 44px;width:44px;height:44px;border:0;border-radius:2rem;background:#15232ab8;color:#fff;font-size:1.3rem;line-height:1}
+.topic-picker .topic-filters{position:static;margin:0;flex:1 1 auto;min-width:0}
+.topic-filters button{min-height:44px;padding:.5rem .85rem}
+.topic-picker input{min-height:44px;margin-bottom:.4rem}
+.character-filter-banner{top:calc(max(.75rem,env(safe-area-inset-top)) + 6.7rem)}
+/* Music: collapsed one-line bar; expanded body scrolls internally */
+.music-picker{padding:0;overflow:hidden;margin:.6rem 0}
+.music-toggle{width:100%;min-height:52px;display:flex;align-items:center;gap:.6rem;border:0;background:#fff;color:#273c32;padding:.6rem .9rem;font-weight:800;text-align:left}
+.music-toggle strong{margin-left:auto;color:#3f7a3a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.music-body{padding:0 .8rem .8rem}
+.music-body .music-note{margin:.2rem 0 .3rem}
+.music-moods{padding:.2rem .1rem .5rem}
+.music-mood{min-height:44px;padding:.5rem .85rem}
+.music-grid{max-height:min(46dvh,420px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:.1rem}
+/* Templates gallery: sticky compact filter bar, cards in first screen */
+.templates{padding-top:0}
+.templates header{padding-top:max(.6rem,env(safe-area-inset-top))}
+.templates h1{font-size:1.3rem}
+.templates-intro{margin:.25rem 0 .45rem;color:#637565;font-size:.92rem}
+.filter-bar{position:sticky;top:env(safe-area-inset-top);z-index:4;background:#f6f8ed;padding:.35rem 0 .1rem;box-shadow:0 .35rem .6rem -.6rem #273c3255}
+.template-selectors{display:flex;gap:.45rem;align-items:center;margin:0}
+.template-selectors input[type=search]{flex:1 1 auto;min-width:0;min-height:44px}
+.template-selectors select{flex:0 1 7rem;min-width:0;min-height:44px;border:1px solid #ccdccc;border-radius:.8rem;padding:.55rem .4rem;background:#fff;color:#273c32}
+.filter-toggle{flex:0 0 auto;max-width:8.5rem;min-height:44px;border:1px solid #ccdccc;border-radius:.8rem;padding:.55rem .7rem;background:#fff;color:#344b3b;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.template-count{margin:.3rem 0 .1rem}
+.template-grid{margin-top:.45rem}
+/* Library: compact header/daily, sticky type+group rails, card up top */
+.library{padding-top:max(.6rem,env(safe-area-inset-top))}
+.library h1{font-size:1.35rem}
+.library header p{margin:.15rem 0;font-size:.92rem}
+.library-progress{margin:.25rem 0}
+.progress-ring{width:2rem;height:2rem}
+.daily-card{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:.6rem;padding:.6rem .8rem;margin:.45rem 0;gap:.15rem .6rem}
+.daily-card small{display:none}
+.daily-card button{grid-column:2;grid-row:1/3;justify-self:end;min-height:44px;padding:.5rem .8rem}
+.library .music-picker{margin:.45rem 0}
+.library .chips{margin:.2rem 0}
+.library [aria-label="Card type"]{position:sticky;top:env(safe-area-inset-top);z-index:4;background:#f6f8ed}
+.library [aria-label="Group"]{position:sticky;top:calc(env(safe-area-inset-top) + 3.35rem);z-index:4;background:#f6f8ed}
+.library-card{margin-top:.5rem}
+/* Create wizard: slimmer chrome, topic rail */
+.wizard header{padding:.6rem 1rem;padding-top:max(.6rem,env(safe-area-inset-top))}
+.wizard-body{padding:.8rem 1rem}
+.wizard h2{font-size:1.35rem;margin:.55rem 0 .3rem}
+/* Characters list + designer: compact preview row, one-row action bar */
+.characters{padding-top:max(.6rem,env(safe-area-inset-top))}
+.characters h1{font-size:1.35rem}
+.characters header p{margin:.2rem 0}
+.sort-chips{margin-top:.6rem}
+.designer-open .character-preview{display:grid;grid-template-columns:auto 1fr;column-gap:.9rem;align-items:center;justify-items:start;text-align:left;padding:.3rem .6rem}
+.designer-open .character-preview .art{grid-row:1/4;width:min(26vw,6.2rem);height:min(26vw,6.2rem)}
+.designer-open .character-editor>h2{display:none}
+.designer-tabs{padding:.4rem 0}
+.designer-tabs button{min-height:44px;padding:.45rem .1rem}
+.designer-open .character-actions{display:grid;grid-template-columns:.85fr 1.15fr .85fr 1.35fr;gap:.4rem;flex-wrap:nowrap}
+.designer-open .character-actions button{min-width:0;min-height:48px;padding:.6rem .15rem;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-height:500px){
+  .topic-picker{top:calc(max(.5rem,env(safe-area-inset-top)) + 2.9rem)}
+  .designer-open .character-preview .art{width:4.6rem;height:4.6rem}
+  .music-grid{max-height:52dvh}
+}
+.music-toggle>span:first-child{white-space:nowrap}
+.library header p{font-size:.86rem}
+.daily-card{font-size:.92rem}
+.templates header small{white-space:nowrap;font-size:.55rem}
+.designer-tabs button{font-size:.8rem;padding:.45rem 0}
+.template-selectors select{flex:0 0 6.6rem;font-size:.92rem;padding-left:.5rem}
+.topic-search-toggle{font-size:1rem}
