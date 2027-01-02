@@ -4,7 +4,10 @@
 // local storage. Recipe v1 (8 dimensions) migrates to v2 with defaults that
 // render identically; v2 adds skin/hair colour, eyes, mouth, blush, ears,
 // tail, shoes, prop, scene, frame and aura.
-export const characterTypes = ['sprout', 'cat', 'bunny', 'fox', 'bear', 'robot', 'panda', 'penguin', 'frog', 'ghost'] as const;
+export const characterTypes = ['sprout', 'cat', 'bunny', 'fox', 'bear', 'robot', 'panda', 'penguin', 'frog', 'ghost',
+  // Original Meme Garden mascots (beloved archetypes, distinct designs/names —
+  // not copies of any trademarked character).
+  'plush-bunny', 'bow-kitty', 'sea-sponge', 'honey-bear', 'star-sprite', 'dumpling', 'lily-frog', 'penguin-idol'] as const;
 export const characterExpressions = ['happy', 'wink', 'starry', 'surprised', 'sleepy', 'determined', 'laughing', 'love', 'shy'] as const;
 export const characterHair = ['tuft', 'bob', 'spiky', 'long', 'bun', 'none', 'twin-tails', 'ponytail', 'curly', 'side-sweep'] as const;
 export const characterAccessories = ['none', 'bow', 'glasses', 'headphones', 'scarf', 'flower', 'crown', 'star-clip', 'earmuffs', 'beret'] as const;
@@ -97,6 +100,54 @@ export const defaultCharacterRecipe: CharacterRecipe = {
   ears: 'auto', tail: 'none', shoes: 'none', prop: 'none', scene: 'palette',
   frame: 'none', aura: 'none',
 };
+
+// --- Original Meme Garden mascots -------------------------------------------
+// Preset cast/designer characters in classic mascot archetypes. Every design
+// is original: distinct proportions, colours, features and names, with no
+// trademarked character's trade dress. artifactId values are fixed so posts
+// snapshot them immutably like user characters.
+export type MascotPreset = { id: string; name: string; title: string; artifactId: string; recipe: CharacterRecipe };
+const mascot = (id: string, name: string, title: string, n: number, recipe: Partial<CharacterRecipe>): MascotPreset => ({
+  id, name, title,
+  artifactId: `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`,
+  recipe: { ...defaultCharacterRecipe, hair: 'none', accessory: 'none', ...recipe },
+});
+export const mascotPresets: MascotPreset[] = [
+  mascot('mascot-nibbles', 'Nibbles', 'Nibbles the plush bunny', 1, {
+    name: 'Mochi Puff', type: 'plush-bunny', expression: 'wink', palette: 'mint', outfit: 'overalls',
+    pose: 'jump', animation: 'pop', tail: 'puff', shoes: 'sneakers', prop: 'bubble-tea', aura: 'sparkles',
+  }),
+  mascot('mascot-clover', 'Clover', 'Clover the bow kitty', 2, {
+    name: 'Clover Bloom', type: 'bow-kitty', expression: 'happy', palette: 'berry', outfit: 'dress',
+    pose: 'heart', animation: 'party', tail: 'ribbon', shoes: 'mary-janes', prop: 'balloon', aura: 'hearts',
+  }),
+  mascot('mascot-puff', 'Puff', 'Puff the sea sponge', 3, {
+    name: 'Boba Pop', type: 'sea-sponge', expression: 'laughing', palette: 'sky', outfit: 'tee',
+    pose: 'dance', animation: 'party', shoes: 'sneakers', prop: 'camera', scene: 'beach', aura: 'bubbles',
+  }),
+  mascot('mascot-bramble', 'Bramble', 'Bramble the honey bear', 4, {
+    name: 'Biscuit Bean', type: 'honey-bear', expression: 'happy', palette: 'honey', outfit: 'sweater',
+    pose: 'wave', animation: 'zoom', shoes: 'boots', prop: 'book', scene: 'garden',
+  }),
+  mascot('mascot-twila', 'Twila', 'Twila the star sprite', 5, {
+    name: 'Luna Star', type: 'star-sprite', expression: 'starry', palette: 'lilac', outfit: 'stage',
+    accessory: 'star-clip', pose: 'twirl', animation: 'spotlight', prop: 'lightstick', scene: 'night', aura: 'stars',
+  }),
+  mascot('mascot-bao', 'Bao', 'Bao the dumpling pal', 6, {
+    name: 'Tofu Cloud', type: 'dumpling', expression: 'shy', palette: 'peach', outfit: 'pyjamas',
+    pose: 'sit', animation: 'pop', shoes: 'slippers', prop: 'bubble-tea', scene: 'cafe', aura: 'bubbles',
+  }),
+  mascot('mascot-puddle', 'Prince Puddle', 'Prince Puddle the lily frog', 7, {
+    name: 'Pebble Rain', type: 'lily-frog', expression: 'determined', palette: 'matcha', outfit: 'jacket',
+    pose: 'peace', animation: 'slide', shoes: 'sneakers', prop: 'guitar', scene: 'garden',
+  }),
+  mascot('mascot-tempo', 'Tempo', 'Tempo the penguin idol', 8, {
+    name: 'Coco Song', type: 'penguin-idol', expression: 'wink', palette: 'sky', outfit: 'stage',
+    accessory: 'headphones', pose: 'dance', animation: 'spotlight', shoes: 'platforms', prop: 'mic', scene: 'stage', aura: 'confetti',
+  }),
+];
+export const mascotTypes = mascotPresets.map(m => m.recipe.type);
+
 export const MAX_CHARACTERS = 50;
 const KEY = 'meme-garden-artifacts-v1';
 const v1Keys = 'accessory,animation,expression,hair,name,outfit,palette,pose,type,version';

@@ -102,7 +102,7 @@ export function Characters({ posts, onUse, onShowPosts }: {
     .sort((a, b) => sort === 'recent' ? b.updatedAt - a.updatedAt
       : sort === 'all' ? Number(b.favourite ?? false) - Number(a.favourite ?? false) : 0);
   const rarity = draft ? characterRarity(draft) : null;
-  return <section className="characters" aria-label="My characters">
+  return <section className={`characters${draft ? ' designer-open' : ''}`} aria-label="My characters">
     <header><small>PRIVATE • SAVED LOCALLY ON THIS DEVICE</small><h1>My characters</h1>
       <p>Your collectible characters for recurring memes. They live only in this browser or installed app on this device.</p></header>
     {error && <div className="error inline" role="alert">{error}<button onClick={() => setError('')} aria-label="Dismiss error">×</button></div>}
@@ -114,25 +114,23 @@ export function Characters({ posts, onUse, onShowPosts }: {
         <span className="style-tags">{characterStyleTags(draft).map(t => <em key={t}>{t}</em>)}</span>
       </div>
       <h2>{editingId ? 'Edit character' : 'Create a character'}</h2>
+      <div className="designer-tabs" role="tablist" aria-label="Designer sections">
+        {tabs.map(t => <button key={t.id} role="tab" aria-selected={tab === t.id}
+          aria-pressed={tab === t.id} onClick={() => setTab(t.id)}>{t.title}</button>)}
+      </div>
+      <div className="designer-panel">
       <div className="designer-tools">
-        <button onClick={() => change(randomCharacterRecipe(Math.random, draft.name))}>🎲 Randomise</button>
-        <button disabled={history.length === 0} onClick={() => {
-          setDraft(history[history.length - 1]); setHistory(history.slice(0, -1));
-        }}>↩ Undo</button>
         <button onClick={() => change({ ...defaultCharacterRecipe, name: draft.name })}>Reset</button>
         <button onClick={() => change({ ...draft, name: randomCharacterName() })}>🎲 New name</button>
       </div>
-      {characters && characters.length > 0 && <div>
+      {characters && characters.length > 0 && <div className="designer-copy">
         <h3>Copy a look</h3>
         <div className="chips">{characters.map(c => <button key={c.artifactId}
           aria-label={`Copy look of ${c.recipe.name}`}
           onClick={() => change({ ...c.recipe, name: draft.name })}>{c.recipe.name}</button>)}</div>
       </div>}
-      <div className="designer-tabs" role="tablist" aria-label="Designer sections">
-        {tabs.map(t => <button key={t.id} role="tab" aria-selected={tab === t.id}
-          aria-pressed={tab === t.id} onClick={() => setTab(t.id)}>{t.title}</button>)}
-      </div>
       {tab === 'character' && <>
+        <p className="music-note">Plush Bunny, Bow Kitty, Sea Sponge and friends are original Meme Garden mascots.</p>
         <h3>Name</h3>
         <div className="chips">{nameOptions.map(name => <button key={name} aria-pressed={draft.name === name} onClick={() => change({ ...draft, name })}>{name}</button>)}
           <button onClick={() => setNamePage(p => (p + 1) % Math.ceil(characterNames.length / 8))}>More names</button></div>
@@ -143,8 +141,13 @@ export function Characters({ posts, onUse, onShowPosts }: {
           onClick={() => change({ ...draft, [dim.key]: option.id })}>
           {option.swatch && <span className="swatch" style={{ background: option.swatch }} aria-hidden="true" />}
           {option.label}</button>)}</div></div>)}
+      </div>
       <div className="character-actions">
         <button onClick={() => { setDraft(null); setEditingId(null); }}>Cancel</button>
+        <button onClick={() => change(randomCharacterRecipe(Math.random, draft.name))}>🎲 Randomise</button>
+        <button disabled={history.length === 0} onClick={() => {
+          setDraft(history[history.length - 1]); setHistory(history.slice(0, -1));
+        }}>↩ Undo</button>
         <button onClick={() => setExportPayload({
           title: draft.name, subtitle: 'My character card',
           caption: `${draft.name} · ${'★'.repeat(rarity!.stars)} ${rarity!.tier}`,

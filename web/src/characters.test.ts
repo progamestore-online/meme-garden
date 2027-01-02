@@ -176,3 +176,34 @@ describe('character designer v2', () => {
     expect(listCharacters()[0].favourite).toBeUndefined();
   });
 });
+
+import { mascotPresets, mascotTypes } from './characters';
+describe('original Meme Garden mascots', () => {
+  it('ships at least 6 original mascot types with valid distinct presets', () => {
+    expect(mascotPresets.length).toBeGreaterThanOrEqual(6);
+    expect(new Set(mascotTypes).size).toBe(mascotPresets.length);
+    expect(new Set(mascotPresets.map(m => m.id)).size).toBe(mascotPresets.length);
+    const renders = new Set<string>();
+    for (const m of mascotPresets) {
+      expect(characterTypes).toContain(m.recipe.type);
+      expect(validateCharacterRecipe(m.recipe), m.id).toEqual(m.recipe);
+      const html = renderToStaticMarkup(createElement(CharacterArt, { recipe: m.recipe }));
+      expect(html).toContain('<svg');
+      expect(html).not.toContain('NaN');
+      expect(html).not.toContain('undefined');
+      renders.add(html);
+      // Full dimension compatibility: options still validate and render.
+      for (const patch of [{ expression: 'love' }, { hair: 'curly' }, { accessory: 'crown' },
+        { outfit: 'stage' }, { prop: 'mic' }, { scene: 'arcade' }, { frame: 'gold' }, { aura: 'confetti' }]) {
+        const recipe = { ...m.recipe, ...patch };
+        expect(validateCharacterRecipe(recipe), `${m.id} ${JSON.stringify(patch)}`).not.toBeNull();
+        expect(renderToStaticMarkup(createElement(CharacterArt, { recipe }))).toContain('<svg');
+      }
+    }
+    expect(renders.size).toBe(mascotPresets.length);
+  });
+  it('rejects unknown mascot-like type ids', () => {
+    expect(validateCharacterRecipe({ ...defaultCharacterRecipe, type: 'mascot-nibbles' })).toBeNull();
+    expect(validateCharacterRecipe({ ...defaultCharacterRecipe, type: 'plush-bunny-2' })).toBeNull();
+  });
+});

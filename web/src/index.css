@@ -195,3 +195,40 @@
 .music-moods{display:flex;gap:.4rem;overflow-x:auto;padding:.2rem 0 .6rem;scrollbar-width:none}
 .music-mood{flex:0 0 auto;border:1px solid #ccdccc;background:#f6f8ed;color:#344b3b;border-radius:999px;padding:.45rem .8rem;min-height:40px;font-weight:700;text-transform:capitalize}
 .music-mood.selected{background:#3f7a3a;border-color:#3f7a3a;color:#fff}
+
+/* Native-app shell: contained views, no page/horizontal scroll */
+html,body{overscroll-behavior:none}
+.app{overscroll-behavior:contain}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:active{transform:scale(.97)}
+input,select{font-size:16px}
+.library,.templates,.characters{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.wizard-body,.sheet{overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.topic-filters,.selector-chips,.music-moods{flex-wrap:wrap;overflow:visible}
+.topic-filters button,.selector-chips button,.music-moods button{min-height:44px}
+.bottom-nav button{min-height:44px;min-width:0;flex:1}
+.art-choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.4rem,1fr));width:100%}
+.art-choices button{width:auto;min-width:0;overflow-wrap:anywhere}
+.chips button{overflow-wrap:anywhere}
+/* Character designer: fixed preview + segmented tabs + internal panel scroll + fixed action bar */
+.characters.designer-open{overflow:hidden;padding:0 0 calc(4.8rem + env(safe-area-inset-bottom))}
+.designer-open>header{display:none}
+.designer-open .character-editor{height:100%;margin:0;border:0;border-radius:0;padding:max(.5rem,env(safe-area-inset-top)) .8rem 0;display:flex;flex-direction:column;overflow:hidden;background:#f6f8ed}
+.designer-open .character-preview{position:static;flex:0 0 auto;padding:.35rem .5rem}
+.designer-open .character-preview .art{width:min(34vw,8.5rem);height:min(34vw,8.5rem)}
+.designer-open .character-editor>h2{flex:0 0 auto;margin:.35rem 0 0;font-size:1.05rem;text-align:center}
+.designer-tabs{flex:0 0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:.3rem;overflow:visible;position:static;background:transparent;padding:.5rem 0}
+.designer-tabs button{flex:none;min-width:0;padding:.55rem .15rem;font-size:.86rem;white-space:nowrap}
+.designer-panel{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:.2rem .1rem 1rem;scrollbar-width:none}
+.designer-panel::-webkit-scrollbar{display:none}
+.designer-panel .option-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.1rem,1fr));width:100%}
+.designer-panel .option-grid button{min-height:48px;width:auto;min-width:0}
+.designer-panel .chips{width:100%}
+.designer-open .character-actions{flex:0 0 auto;margin:0;padding:.55rem 0 calc(.55rem + env(safe-area-inset-bottom));gap:.45rem;flex-wrap:wrap;background:#f6f8ed;border-top:1px solid #ccdccc}
+.designer-open .character-actions button{flex:1 1 auto;min-height:48px;padding:.65rem .5rem;white-space:nowrap}
+@media(max-height:500px){
+  .designer-open{padding-bottom:3.7rem}
+  .designer-open .character-preview .art{width:5.2rem;height:5.2rem}
+  .designer-open .character-editor>h2{display:none}
+  .designer-open .style-tags{display:none}
+}

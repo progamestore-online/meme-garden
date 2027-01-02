@@ -3,7 +3,7 @@
 // the user's own designed characters (#5). Dialogue is curated fictional
 // fan-POV lines only — no free typing and no real-person quotes.
 import registry from '../../content/kpop-registry.v1.json';
-import { validateCharacterSnapshot } from './characters';
+import { mascotPresets, validateCharacterSnapshot } from './characters';
 import type { CharacterSnapshot } from './characters';
 import { getLibraryRecord } from './kpopLibrary';
 
@@ -26,11 +26,13 @@ export type TemplateRecipe = {
   cast: Record<string, CastSnapshot>; lines: Record<string, string>; artId: string;
 };
 
+// Pets & pals plus the original Meme Garden mascots (distinct designs/names).
 export const petArt = [
   { id: 'cat', name: 'Cat' }, { id: 'dog', name: 'Dog' },
   { id: 'pizza', name: 'Pizza pal' }, { id: 'pancake', name: 'Pancake pal' },
   { id: 'pencil', name: 'Pencil pal' }, { id: 'book', name: 'Book pal' },
-] as const;
+  ...mascotPresets.map(m => ({ id: m.id, name: m.title })),
+];
 export const celebrityArt = registry.artworks.map(a => ({ id: a.artId, name: a.depicts, group: a.group }));
 const celebrityIds = new Set(celebrityArt.map(a => a.id));
 const petIds = new Set<string>(petArt.map(a => a.id));

@@ -1,6 +1,10 @@
 import { artAssets } from './artAssets';
+import { CharacterArt } from './CharacterArt';
+import { mascotPresets } from './characters';
 const label = (id: string) => id.replace(/-/g, ' ');
 export function Art({ id }: { id: string }) {
+  const mascot = mascotPresets.find(m => m.id === id);
+  if (mascot) return <CharacterArt recipe={mascot.recipe} />;
   if (/^(?:(?:bp|illit|bm|bts|skz|ive|lsf|aes|aespa|kat|kse|cor|crt|cortis|iu|ch|cha|chungha)-[a-z0-9-]+|iu|chungha)$/.test(id)) return <div className="art art-kpop" role="img" aria-label={`${label(id)} fan art`}><img className="art-kpop-bg" src={`/art/kpop/${id}.webp`} alt="" aria-hidden="true" /><img className="art-kpop-img" src={`/art/kpop/${id}.webp`} alt="" /></div>;
   return <div className={`art art-${id}`} aria-label={`${artAssets[id] ?? label(id)} illustration`} role="img">
     <svg viewBox="0 0 200 130" aria-hidden="true">

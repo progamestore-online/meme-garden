@@ -7,7 +7,7 @@ import type { Post, Preset } from './localStore';
 import { Art } from './Art';
 import { Characters } from './Characters';
 import { CharacterArt } from './CharacterArt';
-import { listCharacters, snapshotCharacter } from './characters';
+import { listCharacters, mascotPresets, snapshotCharacter } from './characters';
 import type { CharacterArtifact, CharacterSnapshot } from './characters';
 import registry from '../../content/kpop-registry.v1.json';
 import { Templates, TemplateScene } from './Templates';
@@ -223,7 +223,13 @@ export default function MemeComposer() {
       <div className="wizard-body">
       {step === 0 && <><h2>Start from a template</h2><p>Animated conversations and scenes — cast celebrities, pets or your own characters.</p><button className="primary" onClick={() => { setRemix(null); navigate('templates'); }}>Browse templates</button><h2>Or pick a topic</h2><p>What’s growing today?</p><div className="chips">{topics.map(t => <button key={t.id} aria-pressed={topicId === t.id} onClick={() => changeTopic(t.id)}>{t.label}</button>)}</div></>}
       {step === 1 && <><h2>Build your sentence</h2><div className="chips">{patterns.map((p, i) => <button key={p.id} aria-pressed={patternId === p.id} onClick={() => { setPatternId(p.id); setChoices({}); }}>Idea {i+1}: {p.template.replace(/\{([^}]+)\}/g, '___')}</button>)}</div>{pattern?.slots.map(slot => <div className="slot" key={slot.id}><h3>Choose {label(slot.id).toLowerCase()}</h3><div className="chips">{slot.choices.filter(choice => slot.id !== 'member' || !group || choice.groupId === group).map(choice => <button key={choice.id} aria-pressed={selected[slot.id] === choice.id} onClick={() => setChoices(c => ({ ...c, [slot.id]: choice.id, ...(slot.id === 'group' ? { member: '' } : {}) }))}>{choice.text}</button>)}</div></div>)}</>}
-      {step === 2 && <><h2>Choose your art & motion</h2><h3>My characters</h3>{myCharacters.length ? <div className="art-choices">{myCharacters.map(artifact => <button key={artifact.artifactId} aria-pressed={selectedCharacter?.artifactId === artifact.artifactId} onClick={() => { setSelectedCharacter(selectedCharacter?.artifactId === artifact.artifactId ? null : artifact); setPreset(artifact.recipe.animation as Preset); }}><CharacterArt recipe={artifact.recipe} />{artifact.recipe.name}</button>)}</div> : <p>No characters yet — make one in Characters, or use topic art below.</p>}{selectedCharacter && <p>Using {selectedCharacter.recipe.name} — tap again to use topic art instead.</p>}<h3>Topic art</h3><label>Search illustrations <input type="search" value={artSearch} onChange={e => setArtSearch(e.target.value)} /></label><div className="art-choices">{matchingArt.map(option => <button key={option.id} aria-pressed={effectiveArt === option.id} onClick={() => { setSelectedCharacter(null); setArtId(option.id);
+      {step === 2 && <><h2>Choose your art & motion</h2><h3>My characters</h3>{myCharacters.length ? <div className="art-choices">{myCharacters.map(artifact => <button key={artifact.artifactId} aria-pressed={selectedCharacter?.artifactId === artifact.artifactId} onClick={() => { setSelectedCharacter(selectedCharacter?.artifactId === artifact.artifactId ? null : artifact); setPreset(artifact.recipe.animation as Preset); }}><CharacterArt recipe={artifact.recipe} />{artifact.recipe.name}</button>)}</div> : <p>No characters yet — make one in Characters, or use topic art below.</p>}{selectedCharacter && <p>Using {selectedCharacter.recipe.name} — tap again to use topic art instead.</p>}
+        <h3>Mascots &amp; pals</h3><p>Original Meme Garden mascots — tap to star one in your meme.</p>
+        <div className="art-choices">{mascotPresets.map(m => { const artifact: CharacterArtifact = { version: 1, kind: 'character', artifactId: m.artifactId, createdAt: 0, updatedAt: 0, recipe: m.recipe };
+          return <button key={m.id} aria-pressed={selectedCharacter?.artifactId === m.artifactId}
+            onClick={() => { setSelectedCharacter(selectedCharacter?.artifactId === m.artifactId ? null : artifact); setPreset(m.recipe.animation as Preset); }}>
+            <CharacterArt recipe={m.recipe} />{m.title}</button>; })}</div>
+        <h3>Topic art</h3><label>Search illustrations <input type="search" value={artSearch} onChange={e => setArtSearch(e.target.value)} /></label><div className="art-choices">{matchingArt.map(option => <button key={option.id} aria-pressed={effectiveArt === option.id} onClick={() => { setSelectedCharacter(null); setArtId(option.id);
             if (topicId === 'kpop' && option.groupId) {
               const memberChoices = pattern?.slots.find(s => s.id === 'member')?.choices ?? [];
               if (!memberChoices.some(c => c.id === option.id)) {

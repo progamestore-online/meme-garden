@@ -11,11 +11,14 @@ export function CharacterArt({ recipe, animated = false }: { recipe: CharacterRe
   const outfit = characterOutfits.find(o => o.id === recipe.outfit) ?? characterOutfits[0];
   const skinTone = characterSkinTones.find(s => s.id === recipe.skin);
   const hairTone = characterHairColors.find(c => c.id === recipe.hairColor);
-  const typeSkin = recipe.type === 'frog' ? '#8fce6e' : recipe.type === 'ghost' ? '#eef2ff'
-    : recipe.type === 'panda' ? '#fff8f0' : recipe.type === 'penguin' ? '#3c4a63' : palette.skin;
+  const typeSkin = recipe.type === 'frog' || recipe.type === 'lily-frog' ? '#8fce6e' : recipe.type === 'ghost' ? '#eef2ff'
+    : recipe.type === 'panda' ? '#fff8f0' : recipe.type === 'penguin' || recipe.type === 'penguin-idol' ? '#46536e'
+    : recipe.type === 'plush-bunny' ? '#a8dcc8' : recipe.type === 'bow-kitty' ? '#fff3e6'
+    : recipe.type === 'sea-sponge' ? '#7fd8c9' : recipe.type === 'honey-bear' ? '#d9a05b'
+    : recipe.type === 'star-sprite' ? '#ffe89a' : recipe.type === 'dumpling' ? '#fff1dc' : palette.skin;
   const skin = skinTone && skinTone.color ? skinTone.color : typeSkin;
   const hair = hairTone && hairTone.color ? hairTone.color : palette.hair;
-  const faceSkin = recipe.type === 'penguin' && !(skinTone && skinTone.color) ? '#fff8f0' : skin;
+  const faceSkin = (recipe.type === 'penguin' || recipe.type === 'penguin-idol') && !(skinTone && skinTone.color) ? '#fff8f0' : skin;
   const poseTransform = recipe.pose === 'jump' ? 'translate(0 -14)' : recipe.pose === 'dance' ? 'rotate(-6 100 120)'
     : recipe.pose === 'twirl' ? 'rotate(6 100 120)' : recipe.pose === 'sit' ? 'translate(0 16)' : '';
   const armLeft = recipe.pose === 'wave' || recipe.pose === 'peace' ? 'M64 138 Q40 118 34 92'
@@ -60,7 +63,7 @@ export function CharacterArt({ recipe, animated = false }: { recipe: CharacterRe
         : recipe.expression === 'laughing'
           ? <path d="M84 104 Q100 126 116 104 Q100 112 84 104Z" fill="#8a4b3a" />
           : <path d="M86 106 Q100 120 114 106" fill="none" stroke={INK} strokeWidth="4" strokeLinecap="round" />;
-  const mouth = recipe.type === 'penguin' && recipe.mouth === 'classic'
+  const mouth = (recipe.type === 'penguin' || recipe.type === 'penguin-idol') && recipe.mouth === 'classic'
     ? <path d="M90 104 L110 104 L100 116 Z" fill="#f0a13a" />
     : recipe.mouth === 'classic' ? classicMouth
     : recipe.mouth === 'open-smile' ? <path d="M85 103 Q100 124 115 103 Q100 111 85 103Z" fill="#8a4b3a" />
@@ -77,8 +80,9 @@ export function CharacterArt({ recipe, animated = false }: { recipe: CharacterRe
           {recipe.blush === 'sparkle' && <g fill="#f4d35e"><path d="M62 92 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z" /><path d="M138 92 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z" /></g>}</>;
 
   const earKind = recipe.ears === 'auto'
-    ? recipe.type === 'cat' || recipe.type === 'fox' ? 'cat' : recipe.type === 'bunny' ? 'bunny'
-      : recipe.type === 'bear' ? 'bear' : recipe.type === 'panda' ? 'panda'
+    ? recipe.type === 'cat' || recipe.type === 'fox' || recipe.type === 'bow-kitty' ? 'cat' : recipe.type === 'bunny' ? 'bunny'
+      : recipe.type === 'plush-bunny' ? 'floppy' : recipe.type === 'lily-frog' ? 'lily'
+      : recipe.type === 'bear' || recipe.type === 'honey-bear' ? 'bear' : recipe.type === 'panda' ? 'panda'
       : recipe.type === 'robot' ? 'antenna' : recipe.type === 'sprout' ? 'sprout' : 'none'
     : recipe.ears;
   const ears = earKind === 'cat'
@@ -88,6 +92,15 @@ export function CharacterArt({ recipe, animated = false }: { recipe: CharacterRe
       : earKind === 'bear' || earKind === 'panda'
         ? <g fill={earKind === 'panda' ? INK : skin}><circle cx="60" cy="52" r="16" /><circle cx="140" cy="52" r="16" />
             {earKind === 'bear' && <><circle cx="60" cy="52" r="7" fill="#f4a7b9" /><circle cx="140" cy="52" r="7" fill="#f4a7b9" /></>}</g>
+        : earKind === 'floppy'
+          ? <g fill="#7fc4ab"><path d="M70 52 Q44 40 40 84 Q38 116 56 122 Q70 96 74 62Z" />
+              <path d="M130 52 Q158 36 164 66 Q168 92 150 104 Q136 84 128 62Z" />
+              <path d="M58 62 Q48 88 54 108" fill="none" stroke="#f4a7b9" strokeWidth="7" strokeLinecap="round" />
+              <path d="M142 58 Q152 76 148 94" fill="none" stroke="#f4a7b9" strokeWidth="7" strokeLinecap="round" /></g>
+          : earKind === 'lily'
+            ? <g><path d="M56 52 Q100 22 146 50 Q118 66 100 58 Q76 68 56 52Z" fill="#57a773" />
+                <g fill="#f7a8c4"><circle cx="138" cy="44" r="6" /><circle cx="148" cy="50" r="6" /><circle cx="142" cy="58" r="6" /><circle cx="132" cy="56" r="6" /></g>
+                <circle cx="140" cy="51" r="4" fill="#f4d35e" /></g>
         : earKind === 'horns'
           ? <g fill="#f4d35e" stroke="#d9a441" strokeWidth="2"><path d="M64 52 Q52 30 60 14 Q74 28 76 48Z" /><path d="M136 52 Q148 30 140 14 Q126 28 124 48Z" /></g>
           : earKind === 'halo'
@@ -147,7 +160,7 @@ export function CharacterArt({ recipe, animated = false }: { recipe: CharacterRe
     : <path d={recipe.tail === 'devil' ? 'M132 172 Q164 168 168 138' : 'M130 174 Q166 164 162 124'}
         fill="none" stroke={recipe.tail === 'fox' ? '#e8873a' : recipe.tail === 'devil' ? '#c6453c' : skin}
         strokeWidth={recipe.tail === 'fox' ? 17 : 10} strokeLinecap="round" />;
-  const shoes = recipe.shoes === 'none' || recipe.type === 'ghost' ? null
+  const shoes = recipe.shoes === 'none' || recipe.type === 'ghost' || recipe.type === 'star-sprite' ? null
     : <g>
         <ellipse cx="80" cy="190" rx="17" ry="7" fill={recipe.shoes === 'boots' ? '#6b4632' : recipe.shoes === 'mary-janes' ? INK : recipe.shoes === 'slippers' ? '#ffb4c8' : '#ffffff'} stroke="#00000022" />
         <ellipse cx="120" cy="190" rx="17" ry="7" fill={recipe.shoes === 'boots' ? '#6b4632' : recipe.shoes === 'mary-janes' ? INK : recipe.shoes === 'slippers' ? '#ffb4c8' : '#ffffff'} stroke="#00000022" />
@@ -230,17 +243,43 @@ export function CharacterArt({ recipe, animated = false }: { recipe: CharacterRe
         {recipe.pose === 'peace' && <path d="M162 92 L156 76 M162 92 L170 78" stroke={skin} strokeWidth="6" strokeLinecap="round" fill="none" />}
         {body}
         <path d="M68 146 Q100 156 132 146 L133 162 Q100 172 67 162 Z" fill={outfit.accent} opacity=".85" />
-        {recipe.type === 'penguin' && <ellipse cx="100" cy="158" rx="24" ry="26" fill="#fff8f0" opacity=".92" />}
+        {(recipe.type === 'penguin' || recipe.type === 'penguin-idol') && <ellipse cx="100" cy="158" rx="24" ry="26" fill="#fff8f0" opacity=".92" />}
+        {recipe.type === 'honey-bear' && <ellipse cx="100" cy="162" rx="22" ry="20" fill="#f6ddba" opacity=".9" />}
         {ears}
+        {recipe.type === 'star-sprite' && <path d="M100 22 L118 62 L161 66 L128 94 L139 137 L100 113 L61 137 L72 94 L39 66 L82 62Z" fill="#ffd93d" stroke="#e8a13a" strokeWidth="3" strokeLinejoin="round" />}
         {recipe.type === 'robot'
           ? <rect x="54" y="44" width="92" height="84" rx="20" fill={skin} />
-          : <circle cx="100" cy="88" r="47" fill={faceSkin} />}
+          : recipe.type === 'sea-sponge'
+            ? <rect x="52" y="42" width="96" height="92" rx="30" fill={faceSkin} />
+            : recipe.type === 'dumpling'
+              ? <ellipse cx="100" cy="92" rx="54" ry="44" fill={faceSkin} />
+              : recipe.type === 'bow-kitty' || recipe.type === 'lily-frog'
+                ? <ellipse cx="100" cy="90" rx="52" ry="44" fill={faceSkin} />
+                : <circle cx="100" cy="88" r="47" fill={faceSkin} />}
         {recipe.type === 'fox' && <path d="M66 104 Q100 140 134 104 Q126 134 100 136 Q74 134 66 104 Z" fill="#fff7ed" />}
         {recipe.type === 'panda' && <g fill={INK} opacity=".88"><ellipse cx="79" cy="88" rx="11" ry="13" transform="rotate(-16 79 88)" />
           <ellipse cx="121" cy="88" rx="11" ry="13" transform="rotate(16 121 88)" /></g>}
-        {recipe.type === 'frog' && <g fill={skin}><circle cx="72" cy="48" r="13" /><circle cx="128" cy="48" r="13" /></g>}
+        {(recipe.type === 'frog' || recipe.type === 'lily-frog') && <g fill={skin}><circle cx="72" cy="48" r="13" /><circle cx="128" cy="48" r="13" /></g>}
+        {recipe.type === 'sea-sponge' && <g fill="#4fb3a4" opacity=".55"><circle cx="64" cy="62" r="6" /><circle cx="138" cy="58" r="5" />
+          <circle cx="60" cy="112" r="5" /><circle cx="142" cy="116" r="7" /><circle cx="100" cy="52" r="4" /></g>}
+        {recipe.type === 'honey-bear' && <g><ellipse cx="100" cy="106" rx="21" ry="15" fill="#f6ddba" />
+          <ellipse cx="100" cy="99" rx="7" ry="5" fill="#6b4632" /></g>}
+        {recipe.type === 'plush-bunny' && <g><ellipse cx="100" cy="108" rx="18" ry="13" fill="#eafaf2" />
+          <path d="M100 100 c-3-4-10-1-8 4 c1 4 8 7 8 7 c0 0 7-3 8-7 c2-5-5-8-8-4Z" fill="#e75480" />
+          <rect x="62" y="112" width="15" height="13" rx="3" fill="#f7a8c4" transform="rotate(-12 69 118)" />
+          <path d="M64 114 l11 9 M75 114 l-11 9" stroke="#fff" strokeWidth="2" /></g>}
         {blush}
-        {eyes}{recipe.type === 'panda' && recipe.eyes === 'classic' && <g fill="#fff"><circle cx="82" cy="85" r="1.8" /><circle cx="122" cy="85" r="1.8" /></g>}{mouth}{hairShape}{accessory}{prop}{shoes}
+        {eyes}{recipe.type === 'panda' && recipe.eyes === 'classic' && <g fill="#fff"><circle cx="82" cy="85" r="1.8" /><circle cx="122" cy="85" r="1.8" /></g>}{mouth}
+        {recipe.type === 'plush-bunny' && <rect x="95" y="112" width="10" height="11" rx="3" fill="#fff" stroke="#d8cfc4" strokeWidth="1.6" />}
+        {recipe.type === 'bow-kitty' && <g><g stroke="#c9a68a" strokeWidth="2.6" strokeLinecap="round">
+            <path d="M52 96 L34 92 M54 106 L37 108 M148 96 L166 92 M146 106 L163 108" /></g>
+          <path d="M64 42 L38 26 Q32 46 42 62Z M64 42 L92 28 Q98 48 86 62Z" fill="#3fbfae" />
+          <path d="M67 42 l2 4.6 5 .6 -3.7 3.4 1 4.9 -4.3-2.5 -4.3 2.5 1-4.9 -3.7-3.4 5-.6z" fill="#fff3b0" /></g>}
+        {recipe.type === 'dumpling' && <g fill="none" stroke="#e8c39a" strokeWidth="4" strokeLinecap="round">
+            <path d="M64 62 Q72 46 84 56 Q90 42 100 52 Q110 42 116 56 Q128 46 136 62" /></g>}
+        {recipe.type === 'sea-sponge' && <g fill="none" stroke="#bfe9ff" strokeWidth="2.4"><circle cx="156" cy="52" r="7" /><circle cx="168" cy="70" r="5" /><circle cx="44" cy="66" r="5" /></g>}
+        {recipe.type === 'lily-frog' && <g fill="#2e6f5e"><path d="M100 132 L82 122 L82 142Z M100 132 L118 122 L118 142Z" /><circle cx="100" cy="132" r="5" fill="#f4d35e" /></g>}
+        {hairShape}{accessory}{prop}{shoes}
       </g>
       {aura}
     </svg>

@@ -114,3 +114,30 @@ describe('template casting and posts', () => {
     expect(scene).toContain('Fictional fan scene');
   });
 });
+
+import { mascotPresets } from './characters';
+import { Art } from './Art';
+describe('mascot casting', () => {
+  it('mascots are castable in pet/any slots, post and remix-validate', () => {
+    for (const m of mascotPresets) expect(petArt.some(a => a.id === m.id), m.id).toBe(true);
+    const t = getTemplate('pet-chat')!;
+    const cast = { ...defaultCast(t), pet: { kind: 'pet' as const, artId: 'mascot-nibbles' } };
+    const recipe = makeTemplateRecipe(t, cast, defaultLines(t));
+    expect(validateTemplateRecipe(recipe)).toBeTruthy();
+    const id = addTemplatePost(recipe);
+    const post = getPosts().find(p => p.postId === id)!;
+    expect(post.template?.cast.pet).toEqual({ kind: 'pet', artId: 'mascot-nibbles' });
+    expect(post.text).toContain('Nibbles');
+    // Remix path: the stored recipe re-validates as-is.
+    expect(validateTemplateRecipe(post.template)).toBeTruthy();
+    // Mascots cannot fill a celebrity slot.
+    const fan = getTemplate('fan-meet')!;
+    expect(validateTemplateRecipe(makeTemplateRecipe(fan,
+      { ...defaultCast(fan), star: { kind: 'pet' as const, artId: 'mascot-clover' } }, defaultLines(fan)))).toBeNull();
+  });
+  it('mascot cast art renders distinct original SVG', () => {
+    const renders = new Set(mascotPresets.map(m => renderToStaticMarkup(createElement(Art, { id: m.id }))));
+    expect(renders.size).toBe(mascotPresets.length);
+    for (const html of renders) { expect(html).toContain('<svg'); expect(html).not.toContain('undefined'); }
+  });
+});

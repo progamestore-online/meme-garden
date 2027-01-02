@@ -165,6 +165,48 @@ try {
     await page.getByLabel('Close templates').tap();
     await page.getByLabel('Remove your meme').tap(); await page.getByLabel('Confirm remove your meme').tap();
 
+    // Mascots: designer type + template casting from Mascots & pals.
+    await page.getByText('Characters', { exact: true }).tap();
+    await page.getByRole('button', { name: /New character/ }).tap();
+    const plush = page.getByRole('button', { name: 'Character type: Plush Bunny' });
+    await plush.scrollIntoViewIfNeeded(); await plush.tap();
+    assert.equal(await plush.getAttribute('aria-pressed'), 'true', 'mascot type selects in designer');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true, 'no horizontal overflow in designer');
+    const layout = await page.evaluate(() => {
+      const section = document.querySelector('.characters.designer-open');
+      const panel = document.querySelector('.designer-panel');
+      const tabs = document.querySelector('.designer-tabs');
+      const actions = document.querySelector('.character-actions');
+      return {
+        sectionOverflow: getComputedStyle(section).overflow,
+        sectionScrolls: section.scrollHeight > section.clientHeight + 1,
+        panelOverflowY: getComputedStyle(panel).overflowY,
+        panelOverflowX: getComputedStyle(panel).overflowX,
+        tabsOverflow: tabs.scrollWidth > tabs.clientWidth + 1,
+        actionsVisible: actions.getBoundingClientRect().bottom <= innerHeight + 1,
+        bodyScrolls: document.body.scrollHeight > innerHeight + 1,
+      };
+    });
+    assert.equal(layout.sectionOverflow, 'hidden', 'designer shell fixed');
+    assert.equal(layout.sectionScrolls, false, 'designer page does not scroll');
+    assert.equal(layout.panelOverflowY, 'auto', 'option panel scrolls internally');
+    assert.equal(layout.panelOverflowX, 'hidden', 'option panel no horizontal scroll');
+    assert.equal(layout.tabsOverflow, false, 'segmented tabs fit width');
+    assert.equal(layout.actionsVisible, true, 'action bar fixed visible');
+    assert.equal(layout.bodyScrolls, false, 'body does not scroll');
+    await page.getByRole('button', { name: 'Cancel', exact: true }).tap();
+    await page.getByText('Create', { exact: true }).tap();
+    await page.getByRole('button', { name: 'Browse templates' }).tap();
+    await page.getByLabel('Search templates').fill('Pet Reaction');
+    await page.locator('.template-card').filter({ hasText: 'Pet Reaction Chat' }).getByRole('button', { name: 'Use template' }).tap();
+    await page.getByRole('button', { name: 'Mascots & pals', exact: true }).tap();
+    const nibbles = page.locator('.template-cast-choices').getByRole('button', { name: /Nibbles the plush bunny/ });
+    await nibbles.scrollIntoViewIfNeeded(); await nibbles.tap();
+    assert.equal(await nibbles.getAttribute('aria-pressed'), 'true', 'mascot cast selects');
+    await page.getByRole('button', { name: 'Post template meme' }).tap();
+    assert.equal(await page.locator('.feed-stage .template-scene').count(), 1, 'mascot template plays in feed');
+    await page.getByLabel('Remove your meme').tap(); await page.getByLabel('Confirm remove your meme').tap();
+
     // Excitement: shuffle jumps, daily challenge plays.
     await page.getByLabel('Surprise me').tap();
     assert.equal(await page.locator('.feed-stage').count(), 1, 'shuffle keeps feed');

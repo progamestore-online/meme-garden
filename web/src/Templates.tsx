@@ -113,7 +113,7 @@ export function Templates({ myCharacters, initial, onPost, onDesignNew, onClose,
     return <section className="templates" aria-label="Post templates">
       <header><button onClick={onClose} aria-label="Close templates">×</button>
         <div><small>ANIMATED SCENES • CAST YOUR FAVOURITES</small><h1>Templates</h1></div></header>
-      <p>Pick a scene, substitute the cast from celebrities, pets or your own characters, choose the lines, post.</p>
+      <p>Pick a scene, substitute the cast from celebrities, mascots & pals or your own characters, choose the lines, post.</p>
       {musicPicker}
       <div className="template-selectors">
         <label className="template-search">Search templates
@@ -178,10 +178,10 @@ export function Templates({ myCharacters, initial, onPost, onDesignNew, onClose,
     </div>
     <div className="chips" aria-label="Cast source">
       <button aria-pressed={source === 'celebrity'} disabled={slot.kind === 'pet'} onClick={() => setSource('celebrity')}>Celebrities</button>
-      <button aria-pressed={source === 'pet'} disabled={slot.kind === 'celebrity'} onClick={() => setSource('pet')}>Pets &amp; pals</button>
+      <button aria-pressed={source === 'pet'} disabled={slot.kind === 'celebrity'} onClick={() => setSource('pet')}>Mascots &amp; pals</button>
       <button aria-pressed={source === 'own'} onClick={() => setSource('own')}>My characters</button>
     </div>
-    {slot.kind !== 'any' && <p className="music-note">This role takes {slot.kind === 'pet' ? 'a pet or your own character' : 'a celebrity or your own character'}.</p>}
+    {slot.kind !== 'any' && <p className="music-note">This role takes {slot.kind === 'pet' ? 'a mascot, pet or your own character' : 'a celebrity or your own character'}.</p>}
     {source === 'celebrity' && <>
       <label>Search celebrities <input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Member or group" /></label>
       <div className="chips" aria-label="Group filter">
