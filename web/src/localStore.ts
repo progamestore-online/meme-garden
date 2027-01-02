@@ -78,7 +78,7 @@ function read(): State {
     const replies: Record<string, string[]> = {};
     for (const [id, list] of Object.entries(state.replies)) if (ids.has(id) && Array.isArray(list)) replies[id] = list.filter((r): r is string => typeof r === 'string' && replyText.has(r)).slice(0, 100);
     // Add new fictional seeds without changing existing saved records.
-    for (const seed of seeds().posts) if (seed.recipe.topicId === 'kpop' && !ids.has(seed.postId)) posts.push(seed);
+    for (const seed of seeds().posts) if (!ids.has(seed.postId)) posts.push(seed);
     return { posts, likes, replies };
   } catch { throw new Error('Saved garden data is invalid. Clear this site’s storage to start a new garden.'); }
 }

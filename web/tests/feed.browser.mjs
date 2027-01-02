@@ -171,6 +171,19 @@ try {
     await page.getByLabel('Close templates').tap();
     await page.getByLabel('Remove your meme').tap(); await page.getByLabel('Confirm remove your meme').tap();
 
+    // New topics: composer topic-first selection, sentence, art, post, filter.
+    await page.getByText('Create', { exact: true }).tap();
+    await page.getByRole('button', { name: /Gaming/ }).tap();
+    assert.match(await page.locator('.wizard-body').innerText(), /Suggested music mood/);
+    await page.getByRole('button', { name: 'Next', exact: true }).tap();
+    await page.getByRole('button', { name: 'secret level' }).tap();
+    await page.getByRole('button', { name: 'Next', exact: true }).tap();
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true, 'no overflow in topic composer');
+    await page.getByRole('button', { name: 'Next', exact: true }).tap();
+    await page.getByRole('button', { name: 'Post to garden' }).tap();
+    assert.match(await page.locator('.scene-caption').innerText(), /secretlevel/);
+    await page.getByLabel('Remove your meme').tap(); await page.getByLabel('Confirm remove your meme').tap();
+
     // Mascots: designer type + template casting from Mascots & pals.
     await page.getByText('Characters', { exact: true }).tap();
     await page.getByRole('button', { name: /New character/ }).tap();

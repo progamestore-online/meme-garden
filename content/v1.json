@@ -2063,6 +2063,740 @@
           "template": "My {tool} just {action} me."
         }
       ]
+    },
+    {
+      "id": "gaming",
+      "label": "Gaming 🎮",
+      "musicMood": "edm",
+      "branches": [
+        {
+          "id": "gaming-seed-1",
+          "text": "One more level, then I really will sleep."
+        },
+        {
+          "id": "gaming-seed-2",
+          "text": "My victory dance has its own combo meter."
+        },
+        {
+          "id": "gaming-seed-3",
+          "text": "Respawn, regroup, sparkle again."
+        }
+      ],
+      "art": [
+        "gamepad",
+        "trophy"
+      ],
+      "patterns": [
+        {
+          "id": "gaming-pattern-1",
+          "slots": [
+            {
+              "id": "boss",
+              "choices": [
+                {
+                  "id": "final-boss",
+                  "text": "final boss"
+                },
+                {
+                  "id": "secret-level",
+                  "text": "secret level"
+                },
+                {
+                  "id": "speedrun",
+                  "text": "speedrun timer"
+                }
+              ]
+            },
+            {
+              "id": "reaction",
+              "choices": [
+                {
+                  "id": "dance",
+                  "text": "do a victory dance"
+                },
+                {
+                  "id": "snack",
+                  "text": "celebrate with snacks"
+                },
+                {
+                  "id": "screenshot",
+                  "text": "screenshot it for the group chat"
+                }
+              ]
+            }
+          ],
+          "template": "When I finally beat the {boss}, I {reaction}!"
+        },
+        {
+          "id": "gaming-pattern-2",
+          "slots": [
+            {
+              "id": "style",
+              "choices": [
+                {
+                  "id": "cozy",
+                  "text": "cozy questing"
+                },
+                {
+                  "id": "speedy",
+                  "text": "speedrunning"
+                },
+                {
+                  "id": "collector",
+                  "text": "collecting every shiny thing"
+                }
+              ]
+            },
+            {
+              "id": "side",
+              "choices": [
+                {
+                  "id": "snacks",
+                  "text": "snacks"
+                },
+                {
+                  "id": "soundtrack",
+                  "text": "an epic soundtrack"
+                },
+                {
+                  "id": "luck",
+                  "text": "pure luck"
+                }
+              ]
+            }
+          ],
+          "template": "My gaming style is {style} with a side of {side}."
+        },
+        {
+          "id": "gaming-pattern-3",
+          "slots": [
+            {
+              "id": "quest",
+              "choices": [
+                {
+                  "id": "dragon",
+                  "text": "a dragon quest"
+                },
+                {
+                  "id": "race",
+                  "text": "a kart race"
+                },
+                {
+                  "id": "puzzle",
+                  "text": "a puzzle dungeon"
+                }
+              ]
+            },
+            {
+              "id": "item",
+              "choices": [
+                {
+                  "id": "potions",
+                  "text": "potions"
+                },
+                {
+                  "id": "map",
+                  "text": "map"
+                },
+                {
+                  "id": "cheers",
+                  "text": "cheer squad energy"
+                }
+              ]
+            }
+          ],
+          "template": "Team up with me for {quest} — I bring the {item}!"
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "Sports 🏆",
+      "musicMood": "upbeat",
+      "branches": [
+        {
+          "id": "sports-seed-1",
+          "text": "Game day energy: maximum sparkle."
+        },
+        {
+          "id": "sports-seed-2",
+          "text": "I warmed up by cheering very loudly."
+        },
+        {
+          "id": "sports-seed-3",
+          "text": "Win or learn, we still get snacks."
+        }
+      ],
+      "art": [
+        "ball",
+        "medal"
+      ],
+      "patterns": [
+        {
+          "id": "sports-pattern-1",
+          "slots": [
+            {
+              "id": "day",
+              "choices": [
+                {
+                  "id": "game-day",
+                  "text": "game day"
+                },
+                {
+                  "id": "weekend",
+                  "text": "the weekend"
+                },
+                {
+                  "id": "finals",
+                  "text": "finals day"
+                }
+              ]
+            },
+            {
+              "id": "sport",
+              "choices": [
+                {
+                  "id": "soccer",
+                  "text": "soccer"
+                },
+                {
+                  "id": "tennis",
+                  "text": "tennis"
+                },
+                {
+                  "id": "skating",
+                  "text": "skating"
+                }
+              ]
+            }
+          ],
+          "template": "On {day} I am all about {sport}!"
+        },
+        {
+          "id": "sports-pattern-2",
+          "slots": [
+            {
+              "id": "move",
+              "choices": [
+                {
+                  "id": "stretch",
+                  "text": "stretching"
+                },
+                {
+                  "id": "dance",
+                  "text": "a warm-up dance"
+                },
+                {
+                  "id": "snack",
+                  "text": "a power snack"
+                }
+              ]
+            },
+            {
+              "id": "thing",
+              "choices": [
+                {
+                  "id": "team",
+                  "text": "the team"
+                },
+                {
+                  "id": "luck",
+                  "text": "my lucky socks"
+                },
+                {
+                  "id": "sparkle",
+                  "text": "sparkle"
+                }
+              ]
+            }
+          ],
+          "template": "My secret training move is {move} and believing in {thing}."
+        },
+        {
+          "id": "sports-pattern-3",
+          "slots": [
+            {
+              "id": "reaction",
+              "choices": [
+                {
+                  "id": "wave",
+                  "text": "wave"
+                },
+                {
+                  "id": "jump",
+                  "text": "jump"
+                },
+                {
+                  "id": "bow",
+                  "text": "take a bow"
+                }
+              ]
+            }
+          ],
+          "template": "When the crowd cheers, I {reaction} like a champion."
+        }
+      ]
+    },
+    {
+      "id": "travel",
+      "label": "Travel ✈️",
+      "musicMood": "chill",
+      "branches": [
+        {
+          "id": "travel-seed-1",
+          "text": "Window seat, main character energy."
+        },
+        {
+          "id": "travel-seed-2",
+          "text": "My suitcase is 90% snacks and dreams."
+        },
+        {
+          "id": "travel-seed-3",
+          "text": "Collecting sunsets from every timezone."
+        }
+      ],
+      "art": [
+        "plane",
+        "camera"
+      ],
+      "patterns": [
+        {
+          "id": "travel-pattern-1",
+          "slots": [
+            {
+              "id": "place",
+              "choices": [
+                {
+                  "id": "beach",
+                  "text": "the beach"
+                },
+                {
+                  "id": "mountains",
+                  "text": "the mountains"
+                },
+                {
+                  "id": "city",
+                  "text": "a sparkly city"
+                }
+              ]
+            },
+            {
+              "id": "item",
+              "choices": [
+                {
+                  "id": "camera",
+                  "text": "my camera"
+                },
+                {
+                  "id": "snacks",
+                  "text": "snacks"
+                },
+                {
+                  "id": "playlist",
+                  "text": "my playlist"
+                }
+              ]
+            }
+          ],
+          "template": "Next stop: {place} — I packed {item} and big dreams!"
+        },
+        {
+          "id": "travel-pattern-2",
+          "slots": [
+            {
+              "id": "rule",
+              "choices": [
+                {
+                  "id": "snack",
+                  "text": "try the local snacks"
+                },
+                {
+                  "id": "photo",
+                  "text": "take too many photos"
+                },
+                {
+                  "id": "nap",
+                  "text": "nap like a pro"
+                }
+              ]
+            }
+          ],
+          "template": "Travel rule number one: always {rule}."
+        },
+        {
+          "id": "travel-pattern-3",
+          "slots": [
+            {
+              "id": "mood",
+              "choices": [
+                {
+                  "id": "sunny",
+                  "text": "sunny"
+                },
+                {
+                  "id": "cozy",
+                  "text": "cozy"
+                },
+                {
+                  "id": "adventurous",
+                  "text": "adventurous"
+                }
+              ]
+            },
+            {
+              "id": "view",
+              "choices": [
+                {
+                  "id": "ocean",
+                  "text": "the ocean"
+                },
+                {
+                  "id": "stars",
+                  "text": "the stars"
+                },
+                {
+                  "id": "city-lights",
+                  "text": "city lights"
+                }
+              ]
+            }
+          ],
+          "template": "My holiday mood is {mood} with a view of {view}."
+        }
+      ]
+    },
+    {
+      "id": "space",
+      "label": "Space 🚀",
+      "musicMood": "dreamy",
+      "branches": [
+        {
+          "id": "space-seed-1",
+          "text": "Houston, we have a party."
+        },
+        {
+          "id": "space-seed-2",
+          "text": "My orbit is mostly snacks and stargazing."
+        },
+        {
+          "id": "space-seed-3",
+          "text": "Zero gravity, maximum sparkle."
+        }
+      ],
+      "art": [
+        "rocket",
+        "planet"
+      ],
+      "patterns": [
+        {
+          "id": "space-pattern-1",
+          "slots": [
+            {
+              "id": "planet",
+              "choices": [
+                {
+                  "id": "moon",
+                  "text": "the Moon"
+                },
+                {
+                  "id": "mars",
+                  "text": "Mars"
+                },
+                {
+                  "id": "star",
+                  "text": "a tiny star"
+                }
+              ]
+            },
+            {
+              "id": "activity",
+              "choices": [
+                {
+                  "id": "bounce",
+                  "text": "bounce around"
+                },
+                {
+                  "id": "picnic",
+                  "text": "have space picnics"
+                },
+                {
+                  "id": "dance",
+                  "text": "dance in zero gravity"
+                }
+              ]
+            }
+          ],
+          "template": "If I lived on {planet}, I would {activity} every day!"
+        },
+        {
+          "id": "space-pattern-2",
+          "slots": [
+            {
+              "id": "fuel",
+              "choices": [
+                {
+                  "id": "starlight",
+                  "text": "starlight"
+                },
+                {
+                  "id": "snacks",
+                  "text": "snacks"
+                },
+                {
+                  "id": "music",
+                  "text": "music"
+                }
+              ]
+            }
+          ],
+          "template": "My spaceship runs on {fuel} and good vibes."
+        },
+        {
+          "id": "space-pattern-3",
+          "slots": [
+            {
+              "id": "skill",
+              "choices": [
+                {
+                  "id": "float",
+                  "text": "float"
+                },
+                {
+                  "id": "wave",
+                  "text": "wave at Earth"
+                },
+                {
+                  "id": "snack",
+                  "text": "catch floating snacks"
+                }
+              ]
+            }
+          ],
+          "template": "Astronaut training day one: learning to {skill} in space."
+        }
+      ]
+    },
+    {
+      "id": "ocean",
+      "label": "Ocean 🌊",
+      "musicMood": "chill",
+      "branches": [
+        {
+          "id": "ocean-seed-1",
+          "text": "Salty air, happy heart."
+        },
+        {
+          "id": "ocean-seed-2",
+          "text": "The tide brought my good mood back."
+        },
+        {
+          "id": "ocean-seed-3",
+          "text": "Mermaid energy, human snack schedule."
+        }
+      ],
+      "art": [
+        "wave",
+        "shell"
+      ],
+      "patterns": [
+        {
+          "id": "ocean-pattern-1",
+          "slots": [
+            {
+              "id": "plan",
+              "choices": [
+                {
+                  "id": "swim",
+                  "text": "swim"
+                },
+                {
+                  "id": "shells",
+                  "text": "collect shells"
+                },
+                {
+                  "id": "castle",
+                  "text": "build a sandcastle"
+                }
+              ]
+            }
+          ],
+          "template": "Beach day plan: {plan} until sunset!"
+        },
+        {
+          "id": "ocean-pattern-2",
+          "slots": [
+            {
+              "id": "buddy",
+              "choices": [
+                {
+                  "id": "turtle",
+                  "text": "turtle"
+                },
+                {
+                  "id": "crab",
+                  "text": "crab"
+                },
+                {
+                  "id": "seal",
+                  "text": "seal"
+                }
+              ]
+            },
+            {
+              "id": "thing",
+              "choices": [
+                {
+                  "id": "bubbles",
+                  "text": "bubbles"
+                },
+                {
+                  "id": "waves",
+                  "text": "riding waves"
+                },
+                {
+                  "id": "snacks",
+                  "text": "seaweed snacks"
+                }
+              ]
+            }
+          ],
+          "template": "My ocean buddy is a {buddy} who loves {thing}."
+        },
+        {
+          "id": "ocean-pattern-3",
+          "slots": [
+            {
+              "id": "reaction",
+              "choices": [
+                {
+                  "id": "twirl",
+                  "text": "twirl"
+                },
+                {
+                  "id": "sing",
+                  "text": "sing"
+                },
+                {
+                  "id": "splash",
+                  "text": "splash"
+                }
+              ]
+            }
+          ],
+          "template": "When the waves sparkle, I {reaction} like a mermaid."
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "label": "Work 💼",
+      "musicMood": "funky",
+      "branches": [
+        {
+          "id": "work-seed-1",
+          "text": "Inbox zero is my love language."
+        },
+        {
+          "id": "work-seed-2",
+          "text": "Powered by coffee and calendar invites."
+        },
+        {
+          "id": "work-seed-3",
+          "text": "Meeting survived. Snack deserved."
+        }
+      ],
+      "art": [
+        "laptop",
+        "coffee"
+      ],
+      "patterns": [
+        {
+          "id": "work-pattern-1",
+          "slots": [
+            {
+              "id": "power",
+              "choices": [
+                {
+                  "id": "emails",
+                  "text": "clearing emails"
+                },
+                {
+                  "id": "ideas",
+                  "text": "big ideas"
+                },
+                {
+                  "id": "calm",
+                  "text": "staying calm"
+                }
+              ]
+            },
+            {
+              "id": "time",
+              "choices": [
+                {
+                  "id": "coffee",
+                  "text": "coffee"
+                },
+                {
+                  "id": "lunch",
+                  "text": "lunch"
+                },
+                {
+                  "id": "friday",
+                  "text": "Friday"
+                }
+              ]
+            }
+          ],
+          "template": "My work superpower is {power} before {time}."
+        },
+        {
+          "id": "work-pattern-2",
+          "slots": [
+            {
+              "id": "mood",
+              "choices": [
+                {
+                  "id": "focused",
+                  "text": "focused"
+                },
+                {
+                  "id": "sparkly",
+                  "text": "sparkly"
+                },
+                {
+                  "id": "cozy",
+                  "text": "cozy"
+                }
+              ]
+            }
+          ],
+          "template": "Team meeting mood: {mood}, notes taken, snacks ready."
+        },
+        {
+          "id": "work-pattern-3",
+          "slots": [
+            {
+              "id": "reaction",
+              "choices": [
+                {
+                  "id": "celebrate",
+                  "text": "celebrate"
+                },
+                {
+                  "id": "nap",
+                  "text": "nap"
+                },
+                {
+                  "id": "dance",
+                  "text": "desk-dance"
+                }
+              ]
+            }
+          ],
+          "template": "When the deadline lands, I {reaction} like a pro."
+        }
+      ]
     }
   ],
   "reactions": [

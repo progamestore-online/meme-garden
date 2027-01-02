@@ -61,7 +61,7 @@ describe('K-pop knowledge library', () => {
     const post = getPosts().find(p => p.postId === id)!;
     expect(post).toMatchObject({ topicId: 'kpop', libraryId: fact.id, artId: fact.artId, seeded: false });
     expect(post.text).toBe(fact.text);
-    expect(getPosts().filter(p => p.seeded)).toHaveLength(23);
+    expect(getPosts().filter(p => p.seeded)).toHaveLength(41);
     expect(() => addLibraryPost('no-such-card')).toThrow();
   });
 });
