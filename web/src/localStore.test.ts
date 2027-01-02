@@ -10,7 +10,7 @@ beforeEach(() => {
 });
 describe('local prototype', () => {
   it('seeds fictional posts and persists choices, likes, replies and removal', () => {
-    expect(getPosts()).toHaveLength(49);
+    expect(getPosts()).toHaveLength(61);
     expect(getPosts().every(p => p.seeded)).toBe(true);
     addPost(recipe);
     const post = getPosts().find(p => !p.seeded)!;
@@ -19,7 +19,7 @@ describe('local prototype', () => {
     expect(getPosts().find(p => p.postId === post.postId)).toMatchObject({ liked: true, likeCount: 1, replies: [{ text: 'That made me smile!' }] });
     expect(() => removeOwnPost(getPosts().find(p => p.seeded)!.postId)).toThrow();
     removeOwnPost(post.postId);
-    expect(getPosts()).toHaveLength(49);
+    expect(getPosts()).toHaveLength(61);
   });
   it('preserves legacy data and validates animation metadata', () => {
     const seed = getPosts()[0];

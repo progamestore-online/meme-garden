@@ -1,0 +1,190 @@
+// Animated story conversations: original funny anecdote scripts, curated
+// lines only, fictional and labelled. CapCut-style presentation (beat-synced
+// bubbles, stickers, transitions) with original designs — no CapCut assets.
+import { validateCharacterSnapshot } from './characters';
+import { celebrityArt, petArt } from './templates';
+import type { CastSnapshot } from './templates';
+
+export type StoryBeat = {
+  role: string; text: string;
+  reaction?: string; // sticker emoji pop
+  transition: 'slide' | 'zoom' | 'flash' | 'pop';
+};
+export type StoryScript = {
+  id: string; title: string; topic: string; topicLabel: string;
+  roles: { id: string; label: string; defaultArtId: string }[];
+  beats: StoryBeat[];
+};
+const b = (role: string, text: string, reaction?: string, transition: StoryBeat['transition'] = 'pop'): StoryBeat =>
+  ({ role, text, reaction, transition });
+
+export const storyScripts: StoryScript[] = [
+  { id: 'lightstick-battery', title: 'The Lightstick Battery Panic', topic: 'kpop', topicLabel: 'K-pop fan life',
+    roles: [{ id: 'a', label: 'Fan', defaultArtId: 'bp-jennie' }, { id: 'b', label: 'Bestie', defaultArtId: 'bp-lisa' }],
+    beats: [
+      b('a', 'Concert in 10 minutes and my lightstick is DEAD 😱', '😱', 'flash'),
+      b('b', 'You charged it all night!', '🤔'),
+      b('a', 'I charged… the TV remote. They look the same in the dark.', '🙈', 'slide'),
+      b('b', 'So the remote is at 100% and ready to fan-chant.', '😂'),
+      b('a', 'New plan: I wave the remote. If it changes the stage lights, we run.', '📺', 'zoom'),
+      b('b', 'Iconic. Security will think you are the lighting director.', '✨'),
+    ] },
+  { id: 'photocard-trade', title: 'The Great Photocard Trade', topic: 'kpop', topicLabel: 'K-pop fan life',
+    roles: [{ id: 'a', label: 'Collector', defaultArtId: 'illit-moka' }, { id: 'b', label: 'Trader', defaultArtId: 'illit-wonhee' }],
+    beats: [
+      b('a', 'I will trade you two photocards and my lunch for that one.', '🃏'),
+      b('b', 'Your lunch is a single grape.', '🍇'),
+      b('a', 'It is a LUCKY grape. It survived my whole bag.', '🍀', 'zoom'),
+      b('b', 'Deal. But if the grape wins a fan sign, I keep the prize.', '😂'),
+      b('a', 'Pleasure doing business. The grape says thank you.', '🤝', 'flash'),
+    ] },
+  { id: 'boss-fight-cat', title: 'Boss Fight vs The Cat', topic: 'gaming', topicLabel: 'Gaming',
+    roles: [{ id: 'a', label: 'Player', defaultArtId: 'gamepad' }, { id: 'b', label: 'Cat', defaultArtId: 'cat' }],
+    beats: [
+      b('a', 'Final boss. One HP left. No pressure.', '🎮'),
+      b('b', 'Mrrp. (sits on keyboard)', '🐱', 'slide'),
+      b('a', 'You just pressed every potion button at once!', '😱', 'flash'),
+      b('b', 'Mrrp mrrp. (full health, somehow)', '✨'),
+      b('a', 'We won?? You are officially player two now.', '🏆', 'zoom'),
+      b('b', 'Mrrp. (demands treats as loot)', '🐟'),
+    ] },
+  { id: 'lag-excuse', title: 'It Was The Lag', topic: 'gaming', topicLabel: 'Gaming',
+    roles: [{ id: 'a', label: 'Teammate', defaultArtId: 'gamepad' }, { id: 'b', label: 'You', defaultArtId: 'trophy' }],
+    beats: [
+      b('a', 'You walked straight off the map. Twice.', '🗺️'),
+      b('b', 'Lag. Terrible, tragic lag.', '📶'),
+      b('a', 'We are playing a turn-based board game.', '🎲', 'zoom'),
+      b('b', 'The lag is… emotional. I needed time to process the dice.', '😌'),
+      b('a', 'You rolled a six and celebrated off the cliff.', '😂', 'flash'),
+    ] },
+  { id: 'homework-dog', title: 'The Dog Ate It (Really)', topic: 'school', topicLabel: 'School',
+    roles: [{ id: 'a', label: 'Student', defaultArtId: 'pencil' }, { id: 'b', label: 'Teacher', defaultArtId: 'book' }, { id: 'c', label: 'Dog', defaultArtId: 'dog' }],
+    beats: [
+      b('b', 'Where is your homework?', '📚'),
+      b('a', 'The dog ate it. I know how that sounds.', '🙈'),
+      b('c', 'Woof. (burps a corner of page 3)', '🐶', 'pop'),
+      b('b', '…That is my red pen correction on his chin.', '😳', 'zoom'),
+      b('a', 'He only eats A-grade work. He has standards.', '🏅'),
+      b('b', 'Full marks for honesty. The dog gets a detention biscuit.', '🍪', 'flash'),
+    ] },
+  { id: 'group-project', title: 'Group Project Energy', topic: 'school', topicLabel: 'School',
+    roles: [{ id: 'a', label: 'Leader', defaultArtId: 'book' }, { id: 'b', label: 'Teammate', defaultArtId: 'pencil' }],
+    beats: [
+      b('a', 'Slides due tomorrow. Who did the research?', '📊'),
+      b('b', 'I made the title slide. It has animations.', '✨'),
+      b('a', 'The title is “Untitled Presentation 7”.', '😑', 'slide'),
+      b('b', 'But it spins. Twice. In 3D.', '🌀', 'zoom'),
+      b('a', 'Fine, you are Head of Wow. I will do the other 40 slides.', '😂'),
+    ] },
+  { id: 'meeting-mute', title: 'You Are On Mute', topic: 'work', topicLabel: 'Work',
+    roles: [{ id: 'a', label: 'Manager', defaultArtId: 'laptop' }, { id: 'b', label: 'You', defaultArtId: 'coffee' }],
+    beats: [
+      b('b', '(passionate 3-minute speech, muted)', '🔇'),
+      b('a', 'You are on mute. Also, great dancing.', '💃', 'pop'),
+      b('b', 'That was me presenting the quarterly chart. With gestures.', '📈'),
+      b('a', 'The chart was upside down but the energy was up 40%.', '😂', 'flash'),
+      b('b', 'Putting “energy up 40%” in the official report.', '✅', 'zoom'),
+    ] },
+  { id: 'coffee-order', title: 'The Coffee Order', topic: 'work', topicLabel: 'Work',
+    roles: [{ id: 'a', label: 'Barista', defaultArtId: 'coffee' }, { id: 'b', label: 'Customer', defaultArtId: 'laptop' }],
+    beats: [
+      b('b', 'One coffee, please. Surprise me.', '☕'),
+      b('a', 'Name for the cup?', '✍️'),
+      b('b', 'Just write “Monday”. That is who I am today.', '😴', 'slide'),
+      b('a', 'Monday, your oat latte with extra courage is ready.', '💪'),
+      b('b', 'You remembered my order. And my personality.', '😂', 'zoom'),
+    ] },
+  { id: 'airport-gate', title: 'Gate Change Marathon', topic: 'travel', topicLabel: 'Travel',
+    roles: [{ id: 'a', label: 'Traveller', defaultArtId: 'plane' }, { id: 'b', label: 'Friend', defaultArtId: 'camera' }],
+    beats: [
+      b('a', 'Gate changed from 4 to 47. We have 6 minutes.', '✈️', 'flash'),
+      b('b', 'I trained for this. I chase ice-cream trucks.', '🍦'),
+      b('a', 'You are carrying three souvenir snow globes!', '🔮'),
+      b('b', 'They are emotional support globes. Shake one for luck.', '❄️', 'zoom'),
+      b('a', 'We made it! The globes get window seats.', '🏆'),
+    ] },
+  { id: 'cat-suitcase', title: 'The Suitcase Inspector', topic: 'pets', topicLabel: 'Pets',
+    roles: [{ id: 'a', label: 'Human', defaultArtId: 'camera' }, { id: 'b', label: 'Cat', defaultArtId: 'cat' }],
+    beats: [
+      b('a', 'I packed everything. Why is the suitcase purring?', '🧳'),
+      b('b', 'Mrrp. (inside, on the jumpers)', '🐱', 'pop'),
+      b('a', 'You cannot come. It is a work trip.', '💼'),
+      b('b', 'Mrrp. (packs one toy mouse)', '🐭', 'slide'),
+      b('a', 'Fine. Video calls every night, inspector.', '📱', 'zoom'),
+    ] },
+  { id: 'pizza-last-slice', title: 'The Last Slice Treaty', topic: 'food', topicLabel: 'Food',
+    roles: [{ id: 'a', label: 'Hungry', defaultArtId: 'pizza' }, { id: 'b', label: 'Diplomat', defaultArtId: 'pancake' }],
+    beats: [
+      b('a', 'One slice left. We both saw it first.', '🍕'),
+      b('b', 'I propose a treaty: rock, paper, scissors.', '✂️'),
+      b('a', 'You always pick rock. It is your whole personality.', '🪨', 'zoom'),
+      b('b', 'Rock is honest. Rock never pretends to be salad.', '😌'),
+      b('a', 'Split it. Half each, double the friendship.', '🤝', 'flash'),
+      b('b', 'The treaty is signed. In cheese.', '🧀'),
+    ] },
+  { id: 'penalty-kick', title: 'The Penalty Kick', topic: 'sports', topicLabel: 'Sports',
+    roles: [{ id: 'a', label: 'Striker', defaultArtId: 'ball' }, { id: 'b', label: 'Goalie', defaultArtId: 'medal' }],
+    beats: [
+      b('a', 'Top corner. I have practised this 100 times.', '⚽'),
+      b('b', 'And I have watched you practise. You always look left.', '👀', 'slide'),
+      b('a', 'Then today… I look left TWICE.', '😏', 'zoom'),
+      b('b', 'Wait, that worked?! The ball went right!', '😱', 'flash'),
+      b('a', 'Double bluff. Put it in the history books.', '🏆'),
+    ] },
+];
+export const getStory = (id: string) => storyScripts.find(s => s.id === id);
+export const storyTopics = [...new Set(storyScripts.map(s => s.topicLabel))];
+
+export type StoryRecipe = {
+  version: '1'; topicId: string; storyId: string;
+  cast: Record<string, CastSnapshot>; artId: string;
+};
+const celebrityIds = new Set(celebrityArt.map(a => a.id));
+const petIds = new Set([...petArt.map(a => a.id), 'gamepad','trophy','laptop','coffee','plane','camera','ball','medal','rocket','planet','wave','shell']);
+function validCast(value: unknown): CastSnapshot | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const v = value as Record<string, unknown>;
+  const keys = Object.keys(v).sort().join(',');
+  if (keys === 'artId,kind' && v.kind === 'celebrity' && typeof v.artId === 'string' && celebrityIds.has(v.artId))
+    return { kind: 'celebrity', artId: v.artId };
+  if (keys === 'artId,kind' && v.kind === 'pet' && typeof v.artId === 'string' && petIds.has(v.artId))
+    return { kind: 'pet', artId: v.artId };
+  if (keys === 'character,kind' && v.kind === 'own') {
+    const character = validateCharacterSnapshot(v.character);
+    return character ? { kind: 'own', character } : null;
+  }
+  return null;
+}
+export function defaultStoryCast(script: StoryScript): Record<string, CastSnapshot> {
+  return Object.fromEntries(script.roles.map(role => [role.id,
+    celebrityIds.has(role.defaultArtId)
+      ? { kind: 'celebrity' as const, artId: role.defaultArtId }
+      : { kind: 'pet' as const, artId: role.defaultArtId }]));
+}
+export function makeStoryRecipe(script: StoryScript, cast: Record<string, CastSnapshot>): StoryRecipe {
+  const first = script.roles.map(r => cast[r.id]).find(c => c && c.kind !== 'own');
+  return { version: '1', topicId: script.topic, storyId: script.id, cast, artId: first ? first.artId : 'cat' };
+}
+export function validateStoryRecipe(value: unknown): { recipe: StoryRecipe; script: StoryScript; text: string } | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const v = value as Record<string, unknown>;
+  if (Object.keys(v).sort().join(',') !== 'artId,cast,storyId,topicId,version') return null;
+  if (v.version !== '1' || typeof v.storyId !== 'string' || !v.cast || typeof v.cast !== 'object') return null;
+  const script = getStory(v.storyId);
+  if (!script || v.topicId !== script.topic) return null;
+  const castIn = v.cast as Record<string, unknown>;
+  if (Object.keys(castIn).sort().join(',') !== script.roles.map(r => r.id).sort().join(',')) return null;
+  const cast: Record<string, CastSnapshot> = {};
+  for (const role of script.roles) {
+    const member = validCast(castIn[role.id]);
+    if (!member) return null;
+    cast[role.id] = member;
+  }
+  const recipe = makeStoryRecipe(script, cast);
+  if (v.artId !== recipe.artId) return null;
+  return { recipe, script, text: `📖 ${script.title} — fictional story` };
+}
+/** Beat index at a given elapsed time (typing 500ms + hold per beat). */
+export const STORY_BEAT_MS = 1900;
+export const storyBeatAt = (elapsedMs: number, beatCount: number) =>
+  Math.min(beatCount - 1, Math.max(0, Math.floor(elapsedMs / STORY_BEAT_MS)));

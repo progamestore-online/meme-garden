@@ -6,20 +6,23 @@ import type { CharacterSnapshot } from './characters';
 import { validateTemplateRecipe } from './templates';
 import type { TemplateRecipe } from './templates';
 import { getMusicClip } from './music';
+import { defaultStoryCast, getStory, makeStoryRecipe, storyScripts, validateStoryRecipe } from './stories';
+import type { StoryRecipe } from './stories';
+import type { CastSnapshot } from './templates';
 
 type PatternRecipe = { version: string; topicId: string; patternId: string; choices: Record<string, string>; artId: string };
 type BranchRecipe = { version: string; topicId: string; branchId: string; artId: string };
 type LibraryRecipe = { version: string; topicId: string; libraryId: string; artId: string };
 type QuizRecipe = { version: string; topicId: string; quizId: string; artId: string };
 type CharacterPostRecipe = PatternRecipe & { character: CharacterSnapshot };
-type Recipe = PatternRecipe | BranchRecipe | LibraryRecipe | QuizRecipe | CharacterPostRecipe | TemplateRecipe;
+type Recipe = PatternRecipe | BranchRecipe | LibraryRecipe | QuizRecipe | CharacterPostRecipe | TemplateRecipe | StoryRecipe;
 export const presets = ['zoom', 'slide', 'pop', 'type-on', 'party', 'spotlight', 'bounce', 'spin', 'wave', 'dance', 'float', 'wiggle', 'jump', 'sway', 'heartbeat', 'sparkle'] as const;
 export type Preset = typeof presets[number];
 export type Attribution = { version: 1; sourcePostId: string; creatorId: string; creatorHandle: string };
 export type Duet = Attribution & { reaction: string; character: CharacterSnapshot };
 type StoredPost = { postId: string; recipe: Recipe; createdAt: number; seeded: boolean; animation?: { version: 1; preset: Preset; textStyle?: string }; music?: { version: 1; clipId: string }; duet?: Duet; remixOf?: Attribution };
 type State = { posts: StoredPost[]; likes: string[]; replies: Record<string, string[]> };
-export type Post = StoredPost & { duet?: Duet; remixOf?: Attribution; topicId: string; artId: string; patternId?: string; branchId?: string; libraryId?: string; quizId?: string; quiz?: LibraryRecord; character?: CharacterSnapshot; template?: TemplateRecipe; musicTitle?: string; text: string; liked: boolean; likeCount: number; replies: { reactionId: string; text: string }[] };
+export type Post = StoredPost & { duet?: Duet; remixOf?: Attribution; topicId: string; artId: string; patternId?: string; branchId?: string; libraryId?: string; quizId?: string; quiz?: LibraryRecord; character?: CharacterSnapshot; template?: TemplateRecipe; story?: StoryRecipe; musicTitle?: string; text: string; liked: boolean; likeCount: number; replies: { reactionId: string; text: string }[] };
 const KEY = 'meme-garden-prototype-v1';
 const replyText = new Map(content.replies.map(reply => [reply.id, reply.text]));
 
@@ -45,6 +48,8 @@ function resolve(value: unknown): { recipe: Recipe; text: string } | null {
   }
   const template = validateTemplateRecipe(value);
   if (template) return { recipe: template.recipe, text: template.text };
+  const story = validateStoryRecipe(value);
+  if (story) return { recipe: story.recipe, text: story.text };
   const keys = Object.keys(v).sort().join(',');
   if ((keys !== 'artId,choices,patternId,topicId,version' && keys !== 'artId,character,choices,patternId,topicId,version') || typeof v.version !== 'string' || typeof v.topicId !== 'string' || typeof v.patternId !== 'string' || typeof v.artId !== 'string') return null;
   if (!content.topics.find(t => t.id === v.topicId)?.art.includes(v.artId)) return null;
@@ -71,6 +76,9 @@ function seeds(): State {
   for (const id of quizSeedIds) {
     const record = getLibraryRecord(id);
     if (record) posts.push({ postId: `seed-quiz-${id}`, recipe: { version: content.version, topicId: 'kpop', quizId: record.id, artId: record.artId }, createdAt: 50, seeded: true });
+  }
+  for (const script of storyScripts) {
+    posts.push({ postId: `seed-story-${script.id}`, recipe: makeStoryRecipe(script, defaultStoryCast(script)), createdAt: 40, seeded: true });
   }
   return { posts, likes: [], replies: {} };
 }
@@ -123,7 +131,7 @@ function write(state: State) {
 }
 export function getPosts(): Post[] {
   const state = read();
-  return state.posts.map(p => ({ ...p, ...p.recipe, ...('templateId' in p.recipe ? { template: p.recipe as TemplateRecipe } : {}), ...('quizId' in p.recipe ? { quiz: getLibraryRecord((p.recipe as QuizRecipe).quizId) } : {}), text: resolve(p.recipe)!.text, ...(p.music ? { musicTitle: getMusicClip(p.music.clipId)?.title } : {}), liked: state.likes.includes(p.postId), likeCount: Number(state.likes.includes(p.postId)), replies: (state.replies[p.postId] ?? []).map(id => ({ reactionId: id, text: replyText.get(id)! })) }));
+  return state.posts.map(p => ({ ...p, ...p.recipe, ...('templateId' in p.recipe ? { template: p.recipe as TemplateRecipe } : {}), ...('storyId' in p.recipe ? { story: p.recipe as StoryRecipe } : {}), ...('quizId' in p.recipe ? { quiz: getLibraryRecord((p.recipe as QuizRecipe).quizId) } : {}), text: resolve(p.recipe)!.text, ...(p.music ? { musicTitle: getMusicClip(p.music.clipId)?.title } : {}), liked: state.likes.includes(p.postId), likeCount: Number(state.likes.includes(p.postId)), replies: (state.replies[p.postId] ?? []).map(id => ({ reactionId: id, text: replyText.get(id)! })) }));
 }
 const musicField = (clipId?: string | null) => clipId && getMusicClip(clipId) ? { music: { version: 1 as const, clipId } } : {};
 export function addPost(recipe: PatternRecipe & { character?: CharacterSnapshot }, preset: Preset = 'zoom', musicClipId?: string | null, textStyle?: string | null): string {
@@ -205,6 +213,18 @@ export function addDuetPost(sourcePostId: string, character: CharacterSnapshot, 
     ...(source.music ? { music: source.music } : {}),
     duet: { ...attribution, sourcePostId, reaction, character: validChar },
   });
+  write(state);
+  return postId;
+}
+
+export function addStoryPost(storyId: string, cast: Record<string, CastSnapshot>, musicClipId?: string | null): string {
+  const script = getStory(storyId);
+  if (!script) throw new Error('Choose an approved story.');
+  const recipe = makeStoryRecipe(script, cast);
+  if (!validateStoryRecipe(recipe)) throw new Error('Choose approved casting for every role.');
+  const state = read();
+  const postId = crypto.randomUUID();
+  state.posts.push({ postId, recipe, createdAt: Date.now(), seeded: false, animation: { version: 1, preset: 'pop' }, ...musicField(musicClipId) });
   write(state);
   return postId;
 }

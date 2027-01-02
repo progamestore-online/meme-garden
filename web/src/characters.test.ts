@@ -72,10 +72,10 @@ describe('character artifact library', () => {
     expect(listCharacters()).toEqual([]);
   });
   it('preserves existing posts and rejects invalid character snapshots in posts', () => {
-    expect(getPosts()).toHaveLength(49);
+    expect(getPosts()).toHaveLength(61);
     const a = createCharacter(recipeA);
     expect(() => addPost({ version: '1', topicId: 'pets', patternId: 'pet-pattern-1', choices: { animal: 'cat', mood: 'napping' }, artId: 'cat', character: { artifactId: a.artifactId, recipe: { ...recipeA, name: 'Nope' } } })).toThrow();
-    expect(getPosts()).toHaveLength(49);
+    expect(getPosts()).toHaveLength(61);
   });
   it('renders distinct character art and the empty library without typed fields', () => {
     const htmlA = renderToStaticMarkup(createElement(CharacterArt, { recipe: recipeA }));

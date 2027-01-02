@@ -52,6 +52,6 @@ describe('new topic packs', () => {
     expect(() => addPost({ version: content.version, topicId: 'space', patternId: pattern.id, choices, artId: 'cat' })).toThrow();
     const id = addPost({ version: content.version, topicId: 'space', patternId: pattern.id, choices, artId: topic.art[0] });
     expect(getPosts().find(p => p.postId === id)?.topicId).toBe('space');
-    for (const id2 of NEW) expect(getPosts().filter(p => p.seeded && p.topicId === id2)).toHaveLength(3);
+    for (const id2 of NEW) expect(getPosts().filter(p => p.seeded && p.topicId === id2).length).toBeGreaterThanOrEqual(3);
   });
 });

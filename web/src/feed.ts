@@ -4,7 +4,7 @@
 import { musicCatalogue } from './music';
 import type { MusicClip } from './music';
 
-export type PostKind = 'quiz' | 'template' | 'meme';
+export type PostKind = 'quiz' | 'template' | 'meme' | 'story';
 export interface RankablePost {
   postId: string;
   topicId: string;
@@ -13,11 +13,12 @@ export interface RankablePost {
   liked: boolean;
   quiz?: { groupId: string } | null;
   template?: unknown;
+  story?: unknown;
   music?: { clipId: string } | null;
   recipe?: unknown;
 }
 export const postKind = (p: RankablePost): PostKind =>
-  p.quiz ? 'quiz' : p.template ? 'template' : 'meme';
+  p.quiz ? 'quiz' : p.story ? 'story' : p.template ? 'template' : 'meme';
 export const postGroup = (p: RankablePost): string | null =>
   p.quiz?.groupId ?? (p.recipe as { choices?: Record<string, string> } | undefined)?.choices?.group ?? null;
 

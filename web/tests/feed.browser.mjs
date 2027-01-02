@@ -10,7 +10,7 @@ try {
     page.on('request', r => { if (!['GET', 'HEAD'].includes(r.method())) writes.push(r.url()); });
     await page.goto('http://127.0.0.1:5173');
     const caption = async () => await page.locator('.feed-slide.active .scene-caption').count() ? page.locator('.feed-slide.active .scene-caption').first().innerText() : page.locator('.post-meta').innerText();
-    await page.locator('.feed-slide.active .scene-caption').waitFor();
+    await page.locator('.feed-slide.active .scene').first().waitFor();
     const captionStyle = await page.locator('.feed-slide.active .scene-caption').first().evaluate(el => {
       const s = getComputedStyle(el);
       return { bg: s.backgroundColor, color: s.color };
@@ -113,7 +113,7 @@ try {
     assert.match(await page.locator('.comment-earned').innerText(), /\+5|Comment posted/, 'comment reward note');
     await page.getByLabel('Close comments').tap();
     await page.reload();
-    await page.locator('.feed-slide.active .scene-caption').waitFor();
+    await page.locator('.feed-slide.active .scene').first().waitFor();
     // For You re-ranks on reload from learned affinity; find the liked post.
     for (let i = 0; i < 10 && await page.getByLabel('Unlike meme').count() === 0; i++) {
       await page.keyboard.press('ArrowDown'); await page.waitForTimeout(450);
@@ -147,7 +147,19 @@ try {
     await page.getByLabel('Close topics').tap();
     assert.equal(await page.locator('.feed-slide.active .scene.paused').count(), 1);
     await page.getByText('Create', { exact: true }).tap();
-    assert.equal(await page.locator('.hub-card').count(), 4, 'create hub cards');
+    assert.equal(await page.locator('.hub-card').count(), 5, 'create hub cards');
+    // Story composer: preview auto-plays, cast, post lands in feed.
+    await page.getByRole('button', { name: /Story/ }).first().tap();
+    await page.locator('.story-preview .story-scene').waitFor();
+    await page.waitForTimeout(2600);
+    assert.ok(await page.locator('.story-preview .story-bubble').count() >= 1, 'story beats auto-play');
+    assert.ok(await page.locator('.story-preview .story-progress span.on').count() >= 1, 'story progress dots');
+    await page.getByLabel(/Cast Nibbles/).tap();
+    await page.getByRole('button', { name: 'Post story to garden' }).tap();
+    await page.waitForTimeout(900);
+    assert.equal(await page.locator('.feed-slide.active .story-scene').count(), 1, 'story post in feed');
+    assert.match(await page.locator('.post-meta').innerText(), /Lightstick|Story/);
+    await page.getByText('Create', { exact: true }).tap();
     await page.getByRole('button', { name: /Meme/ }).first().tap();
     await page.getByRole('button', { name: /K-pop/ }).first().tap();
     await page.getByRole('button', { name: 'Next', exact: true }).tap();
@@ -188,7 +200,7 @@ try {
     await page.getByRole('button', { name: 'Next', exact: true }).tap();
     await page.getByRole('button', { name: 'Post to garden' }).tap();
     await page.reload();
-    await page.locator('.feed-slide.active .scene-caption').waitFor();
+    await page.locator('.feed-slide.active .scene').first().waitFor();
     for (let i = 0; i < 12 && !/FELIX/.test(await caption()); i++) {
       await page.keyboard.press('ArrowDown'); await page.waitForTimeout(450);
     }
@@ -511,7 +523,7 @@ try {
     assert.match(await page.locator('.wallet-message').innerText(), /Unlocked Star Clip/);
     await page.getByLabel('Close wallet').tap();
     await page.reload();
-    await page.locator('.feed-slide.active .scene-caption').waitFor();
+    await page.locator('.feed-slide.active .scene').first().waitFor();
     await page.getByLabel(/Open quiz wallet/).tap();
     assert.equal(await page.getByRole('button', { name: 'Equipped ✓' }).count() >= 1, true, 'unlock persists equipped');
     await page.getByLabel('Close wallet').tap();
@@ -523,7 +535,7 @@ try {
   const context = await browser.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:5173');
-  await page.locator('.feed-slide.active .scene-caption').waitFor();
+  await page.locator('.feed-slide.active .scene').first().waitFor();
   assert.equal(await page.locator('.feed-slide.active .scene-bg').first().evaluate(el => getComputedStyle(el).animationName), 'none', 'reduced motion is static');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'landscape has no overflow');
   assert.equal(await page.locator('.topic-picker').count(), 0, 'landscape no topic rail');
