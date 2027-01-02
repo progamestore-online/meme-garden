@@ -407,3 +407,128 @@ button{transition:transform .08s ease,background-color .15s ease}
 @media(max-width:360px){.wallet-stats{grid-template-columns:repeat(2,1fr)}.feed-top strong span{display:none}}
 @media(max-height:500px){.quiz-art{top:14%;height:20%}.quiz-kind{display:none}.quiz-question{top:36%;font-size:1.15rem;max-height:22%}.quiz-panel{bottom:calc(6.6rem + env(safe-area-inset-bottom));max-height:38dvh;right:15rem}.quiz-choices{grid-template-columns:1fr 1fr}.quiz-choices button{min-height:44px;padding:.45rem .6rem;font-size:.85rem}}
 @media(prefers-reduced-motion:reduce){.quiz-confetti{display:none}.quiz-choices button.correct,.quiz-choices button.wrong{animation:none}}
+
+/* Clean feed (Serge 2027-01-02): TikTok-clean main screen. One caption zone
+   bottom-left above a single-line meta, compact right rail, minimal top bar,
+   topics/wallet/daily behind icons/sheets. Nothing stacked at the bottom. */
+.feed-top{top:max(.5rem,env(safe-area-inset-top));left:1rem;right:.7rem}
+.feed-top strong{font-size:1rem;text-shadow:0 1px 8px #000c}
+.feed-top-actions{display:flex;gap:.4rem;align-items:center}
+.feed-top-actions button{border:0;border-radius:2rem;background:rgba(10,16,26,.45);color:#fff;min-width:44px;min-height:44px;padding:.5rem .7rem;font-weight:800;backdrop-filter:blur(6px)}
+.scene:after{background:linear-gradient(180deg,rgba(10,16,26,.42),transparent 18%,transparent 52%,rgba(10,16,26,.55) 78%,rgba(10,16,26,.88))}
+.scene-sparkles{top:13%;opacity:.55;font-size:clamp(1rem,4vw,1.6rem)}
+.scene-art{top:11%;left:7%;width:86%;height:43%}
+.scene-caption{top:auto;bottom:calc(7.5rem + env(safe-area-inset-bottom));left:1rem;right:4.6rem;line-height:1.15;font-size:clamp(1.55rem,6.6vw,2.7rem);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.post-meta{bottom:calc(5.05rem + env(safe-area-inset-bottom));left:1rem;right:4.6rem;background:none;border-radius:0;padding:0;font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px #000,0 2px 14px #000c}
+.post-meta span{display:inline;font-size:.86rem;margin:0}
+.post-meta span:before{content:' · '}
+.side-actions{right:.35rem;bottom:calc(5.1rem + env(safe-area-inset-bottom));gap:.55rem}
+.side-actions button{font-size:1.65rem;min-width:3rem;min-height:3rem;text-shadow:0 2px 8px #000}
+.side-actions small{font-size:.72rem}
+.bottom-nav{height:calc(4.4rem + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(10,16,26,.25),rgba(10,16,26,.92) 45%);backdrop-filter:blur(8px)}
+.bottom-nav button{font-size:1.35rem}
+.bottom-nav small{font-size:.62rem}
+.filter-sheet input[type=search]{width:100%;border:1px solid #ccdccc;border-radius:.8rem;padding:.7rem;background:#fff;color:#273c32;min-height:48px;margin:.4rem 0 .7rem}
+.filter-sheet .chips{margin-bottom:.8rem}
+.filter-actions{display:grid;gap:.5rem}
+.filter-actions button{border:1px solid #ccdccc;background:#fff;color:#344b3b;border-radius:.8rem;padding:.75rem;min-height:48px;font-weight:800;text-align:left}
+.filter-actions button:disabled{opacity:.4}
+/* Quiz: question + choices clear of meta/nav, roomier targets */
+.quiz-art{top:9%;left:24%;width:52%;height:24%}
+.quiz-kind{top:calc(max(.5rem,env(safe-area-inset-top)) + 3.4rem)}
+.quiz-question{top:auto;bottom:calc(23.5rem + env(safe-area-inset-bottom));left:1rem;right:4.6rem;max-height:none;-webkit-line-clamp:3}
+.quiz-panel{left:1rem;right:4.6rem;bottom:calc(7.6rem + env(safe-area-inset-bottom));max-height:46dvh}
+.quiz-choices{gap:.55rem}
+.quiz-choices button{min-height:54px;padding:.75rem .85rem;font-size:1rem}
+/* Template scenes in feed: bubble in caption zone, no fictional line overlay */
+.template-cast{top:15%;height:38%}
+.template-bubble{bottom:calc(7.6rem + env(safe-area-inset-bottom))}
+.template-chat-history{top:auto;bottom:calc(13.5rem + env(safe-area-inset-bottom))}
+.template-fictional{display:none}
+.template-scene.compact .template-bubble{bottom:14%}
+.preview-stage .scene-caption{bottom:9%;left:7%;right:7%}
+@media(max-height:500px){
+  .scene-art{top:8%;height:46%}
+  .scene-caption{bottom:calc(6.2rem + env(safe-area-inset-bottom));font-size:clamp(1.15rem,4vw,1.8rem)}
+  .post-meta{bottom:calc(4.55rem + env(safe-area-inset-bottom));right:16rem}
+  .side-actions{bottom:calc(4.6rem + env(safe-area-inset-bottom));display:flex;gap:.3rem}
+  .bottom-nav{height:calc(3.9rem + env(safe-area-inset-bottom))}
+  .quiz-kind{display:none}
+  .quiz-question{bottom:auto;top:34%}
+  .quiz-panel{bottom:calc(6.4rem + env(safe-area-inset-bottom));right:15rem}
+  .template-bubble{bottom:calc(6.4rem + env(safe-area-inset-bottom))}
+}
+
+/* Create hub (Library merged into Create) */
+.create-hub,.create-sub{height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:max(1rem,env(safe-area-inset-top)) 1rem calc(5.6rem + env(safe-area-inset-bottom));background:#111923;color:#eef4ea}
+.create-hub h1,.create-sub h1{margin:.2rem 0;font-size:1.6rem}
+.create-hub header p{color:#a9b8a6}
+.create-hub header small,.create-sub header small{font-size:.6rem;letter-spacing:.12em;color:#a9b8a6}
+.hub-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
+.hub-card{display:grid;gap:.3rem;justify-items:start;text-align:left;background:#1b2836;border:1px solid #2c3e50;border-radius:1.2rem;padding:1rem;color:#eef4ea;min-height:8.5rem}
+.hub-card span{font-size:2rem}
+.hub-card strong{font-size:1.1rem}
+.hub-card small{color:#a9b8a6;font-size:.82rem;line-height:1.35}
+.back-button{border:0;background:none;color:#b8e7a7;font-weight:900;min-height:44px;padding:.4rem 0;font-size:1rem}
+.create-sub .primary{margin-top:.8rem}
+
+/* Dark theme throughout (Serge 2027-01-02): every page/sheet dark like feed */
+html,body{background:#0d141d}
+.wizard,.library,.templates,.characters,.designer-open .character-editor{background:#111923;color:#eef4ea}
+.wizard p,.templates>p,.library header p,.characters header p,.template-card p,.character-open small,.music-note,.music-credit,.library-source,.library-note,.wallet-note,.export-note{color:#a9b8a6}
+.sheet{background:#172332;color:#eef4ea}
+.sheet header h2{color:#eef4ea}
+.chips button,.art-choices button,.motion-toggle,.wizard footer button:not(.primary),.library-actions button,.templates input[type=search],.template-selectors select,.filter-toggle,.template-controls button,.template-footer button:not(.primary),.character-menu button,.character-actions button:not(.primary),.designer-tools button,.designer-tabs button,.music-toggle,.music-none,.music-select,.music-preview,.music-mood,.export-options button,.export-progress button,.quiz-composer-actions button,.filter-actions button,.filter-sheet input[type=search]{background:#1b2836;color:#eef4ea;border-color:#2c3e50}
+.chips [aria-pressed=true],.art-choices [aria-pressed=true],.music-none[aria-pressed=true],.designer-tabs [aria-pressed=true]{background:#2e4a34;border-color:#639466;color:#eaf5df}
+.music-mood.selected{background:#3f7a3a;color:#fff}
+.library-card,.template-card,.character-card,.characters-empty,.character-editor,.music-picker,.quiz-composer,.badge-card,.shop-card,.wallet-stats div{background:#1b2836;border-color:#2c3e50;color:#eef4ea}
+.library-choices button{background:#172332;color:#eef4ea;border-color:#2c3e50}
+.library-choices button.correct{background:#2e4a34;border-color:#639466}
+.library-choices button.wrong{background:#4a2c2c;border-color:#c96f5a}
+.library-kind{color:#f7c8dc}
+.designer-open .character-preview{background:#1b2836}
+.designer-open .character-actions{background:#111923;border-top-color:#2c3e50}
+.filter-bar,.library [aria-label="Card type"],.library [aria-label="Group"]{background:#111923}
+.template-footer{background:#111923}
+.daily-card{background:linear-gradient(135deg,#2c2a1a,#33202c);border-color:#5c4a2a;color:#f3e9c8}
+.wallet-chip{background:linear-gradient(135deg,#2c2a1a,#33202c);border-color:#5c4a2a;color:#f3e9c8}
+.wallet-stats small,.badge-card small,.shop-card small,.quiz-composer-preview small,.template-cast-choices small,.style-tags em{color:#a9b8a6}
+.style-tags em{background:#22344a;color:#c8d8c2}
+.badge-card.earned{background:#2c2a1a;border-color:#e3b341}
+.wallet-level{background:#22344a}
+.quiz-composer-preview{background:#172332}
+.export-music{background:#1b2836;border-color:#2c3e50}
+.character-menu-button,.character-fav{background:#22344a;color:#eef4ea}
+.create-card{color:#b8e7a7}
+input,select{color-scheme:dark}
+.wizard input[type=search],.templates label input{background:#1b2836;color:#eef4ea;border:1px solid #2c3e50;border-radius:.8rem;padding:.7rem;min-height:44px}
+.slot h3,.wizard h3{color:#eef4ea}
+.error{background:#3a2320;color:#ffb3a0}
+
+/* Slim bottom nav: buttons + minimal padding + real safe-area only */
+.bottom-nav{height:calc(3.55rem + env(safe-area-inset-bottom));padding:.15rem .4rem env(safe-area-inset-bottom);align-items:flex-start}
+.bottom-nav button{min-height:2.9rem;font-size:1.25rem;gap:.05rem}
+.bottom-nav small{font-size:.6rem}
+.post-meta{bottom:calc(4.15rem + env(safe-area-inset-bottom))}
+.scene-caption{bottom:calc(6.6rem + env(safe-area-inset-bottom))}
+.side-actions{bottom:calc(4.2rem + env(safe-area-inset-bottom))}
+.quiz-panel{bottom:calc(6.7rem + env(safe-area-inset-bottom))}
+.quiz-question{bottom:calc(22.6rem + env(safe-area-inset-bottom))}
+.template-bubble{bottom:calc(6.7rem + env(safe-area-inset-bottom))}
+.template-chat-history{bottom:calc(12.6rem + env(safe-area-inset-bottom))}
+.library,.templates,.characters,.create-hub,.create-sub{padding-bottom:calc(4.3rem + env(safe-area-inset-bottom))}
+.characters.designer-open{padding-bottom:calc(3.55rem + env(safe-area-inset-bottom))}
+@media(max-height:500px){
+  .bottom-nav{height:calc(3.2rem + env(safe-area-inset-bottom))}
+  .post-meta{bottom:calc(3.75rem + env(safe-area-inset-bottom))}
+  .scene-caption{bottom:calc(5.4rem + env(safe-area-inset-bottom))}
+  .side-actions{bottom:calc(3.8rem + env(safe-area-inset-bottom))}
+  .quiz-panel{bottom:calc(5.6rem + env(safe-area-inset-bottom))}
+  .template-bubble{bottom:calc(5.6rem + env(safe-area-inset-bottom))}
+}
+.back-button{display:block}
+.bottom-nav{height:calc(3.3rem + env(safe-area-inset-bottom))}
+.characters.designer-open{padding-bottom:calc(3.3rem + env(safe-area-inset-bottom))}
+.library header .back-button{display:inline-block;min-height:36px;padding:.2rem 0;margin-right:.6rem}
+.library header small{vertical-align:middle}
+.library h1{font-size:1.3rem}
