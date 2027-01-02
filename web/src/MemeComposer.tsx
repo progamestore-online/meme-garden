@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { content, getPatterns, resolvePattern } from '../../src/content.mjs';
 import { addLibraryPost, addPost, addQuizPost, addReply, addTemplatePost, getPosts, removeOwnPost, toggleLike, presets } from './localStore';
 import { filterLibrary, getLibraryChoice, getLibraryScore, isCorrect, libraryCardText, libraryCounts, libraryGroups, recordLibraryAnswer } from './kpopLibrary';
@@ -16,6 +16,8 @@ import type { TemplateRecipe } from './templates';
 import { celebrityArt } from './templates';
 import { MusicPicker } from './MusicPicker';
 import { playMusic, stopMusic } from './music';
+import { clipForPost, getAffinity, isDoubleTap, rankPosts, recordSignal, resetAffinity, saveAffinity, shouldPlayMusic, toggleSaved } from './feed';
+import type { Affinity, Signal, TapPoint } from './feed';
 import { dailyChallenge, dailyDoneToday, getDailyState, markDailyDone, playStinger, setSoundEnabled, soundEnabled } from './fx';
 import { libraryRecords } from './kpopLibrary';
 import { ExportSheet, templateExportPayload } from './exporter';
@@ -186,12 +188,26 @@ export default function MemeComposer() {
   const [exportPayload, setExportPayload] = useState<ExportPayload | null>(null);
   const [wallet, setWallet] = useState<Wallet>(() => getWallet());
   const [walletOpen, setWalletOpen] = useState(false);
+  const [affinity, setAffinity] = useState<Affinity>(getAffinity);
+  const [rankEpoch, setRankEpoch] = useState(0);
+  const [hiddenIds, setHiddenIds] = useState<string[]>([]);
+  const [optionsOpen, setOptionsOpen] = useState(false);
+  const [soundSheetOpen, setSoundSheetOpen] = useState(false);
+  const [tapHeart, setTapHeart] = useState<{ x: number; y: number; seed: number } | null>(null);
+  const [pauseFlash, setPauseFlash] = useState(0);
+  const [docHidden, setDocHidden] = useState(false);
   const celebrate = (kind: 'confetti' | 'hearts') => { setBurstKind(kind); setBurst(b => b + 1); };
-  const touch = useRef<number | null>(null);
-  const suppressTap = useRef(false);
-  const wheel = useRef(0);
   const lastLikeTouch = useRef(0);
   const likeTouch = useRef<{ x: number; y: number } | null>(null);
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const affinityRef = useRef(affinity);
+  const lastTap = useRef<TapPoint | null>(null);
+  const tapTimer = useRef<number | null>(null);
+  const pressTimer = useRef<number | null>(null);
+  const pressStart = useRef<{ x: number; y: number; at: number } | null>(null);
+  const suppressClick = useRef(false);
+  const dwell = useRef<{ postId: string; at: number; post: Post } | null>(null);
+  const optionsOpenedAt = useRef(0);
   const topic = topics.find(t => t.id === topicId)!;
   const patterns = getPatterns(content.version, topicId) ?? [];
   const pattern = patterns.find(p => p.id === patternId);
@@ -212,10 +228,23 @@ export default function MemeComposer() {
   const postArtIds = (p: Post) => [p.artId,
     ...Object.values(p.template?.cast ?? {}).map(c => c.kind !== 'own' ? c.artId : undefined)];
   const artistArtIds = artistFilter ? registry.artworks.filter(a => a.depicts === artistFilter).map(a => a.artId) : [];
-  const visible = [...posts].sort((a,b) => b.createdAt - a.createdAt).filter(p => (view !== 'mine' || !p.seeded)
+  const filtered = [...posts].sort((a,b) => b.createdAt - a.createdAt).filter(p => (view !== 'mine' || !p.seeded)
+    && !hiddenIds.includes(p.postId)
     && (filter === 'all' || (filter === 'quiz' ? !!p.quizId : p.topicId === filter))
     && (!characterFilter || postCharacterIds(p).includes(characterFilter.artifactId))
     && (!artistFilter || postArtIds(p).some(id => id && artistArtIds.includes(id))));
+  const forYou = view === 'home' && filter === 'all' && !characterFilter && !artistFilter;
+  const filteredIds = filtered.map(p => p.postId).join(',');
+  // Order is frozen for the session: learning applies on refresh/reopen so
+  // posts never jump under your finger mid-scroll.
+  const orderIds = useMemo(() => {
+    const list = filteredIds ? filteredIds.split(',') : [];
+    if (!forYou) return list;
+    const byId = new Map(filtered.map(p => [p.postId, p]));
+    return rankPosts(list.map(id => byId.get(id)!).filter(Boolean), affinityRef.current).map(p => p.postId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filteredIds, rankEpoch, forYou]);
+  const visible = orderIds.map(id => filtered.find(p => p.postId === id)).filter((p): p is Post => !!p);
   const current = visible[Math.min(index, Math.max(0, visible.length - 1))];
   function refresh() { setPosts(getPosts()); setWallet(getWallet());
     try { const list = listCharacters(); setMyCharacters(list);
@@ -223,15 +252,130 @@ export default function MemeComposer() {
     } catch { setMyCharacters([]); } }
   useEffect(() => { try { refresh(); } catch (e) { setError(e instanceof Error ? e.message : 'Could not load your garden.'); } }, []);
   function perform(action: () => void) { try { action(); refresh(); setError(''); } catch (e) { setError(e instanceof Error ? e.message : 'Something went wrong.'); } }
-  function move(delta: number) { setIndex(i => Math.max(0, Math.min(visible.length - 1, i + delta))); setReplyOpen(false); }
+  function scrollToIndex(target: number, smooth = true) {
+    const el = scrollRef.current?.querySelector<HTMLElement>(`[data-slide="${target}"]`);
+    if (el && scrollRef.current) {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      scrollRef.current.scrollTo({ top: el.offsetTop, behavior: smooth && !reduced ? 'smooth' : 'auto' });
+    }
+  }
+  function goTo(target: number) {
+    const clamped = Math.max(0, Math.min(visible.length - 1, target));
+    setIndex(clamped); setReplyOpen(false); scrollToIndex(clamped);
+  }
+  function move(delta: number) { goTo(index + delta); }
+  function learn(post: Post, signal: Signal) {
+    setAffinity(prev => { const next = recordSignal(prev, post, signal); affinityRef.current = next; saveAffinity(next); return next; });
+  }
+  function likePost(post: Post, viaDoubleTap = false) {
+    if (post.liked && viaDoubleTap) return;
+    if (!post.liked) { celebrate('hearts'); playStinger('pop'); learn(post, 'like'); }
+    else learn(post, 'unlike');
+    perform(() => toggleLike(post.postId));
+  }
   useEffect(() => { function key(e: KeyboardEvent) { if ((view !== 'home' && view !== 'mine') || replyOpen || e.target instanceof HTMLSelectElement || e.target instanceof HTMLInputElement) return; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); move(e.key === 'ArrowDown' ? 1 : -1); } } window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key); });
   function changeTopic(id: string) { const next = topics.find(t => t.id === id)!; setTopicId(id); setPatternId(next.patterns[0].id); setChoices({}); setArtId(next.art[0]); }
+  const currentClip = current ? clipForPost(current) : null;
+  const sheetOpen = replyOpen || filterOpen || walletOpen || optionsOpen || soundSheetOpen || !!exportPayload;
   useEffect(() => {
-    if (soundOn && (view === 'home' || view === 'mine') && current?.music && !paused && !replyOpen) playMusic(current.music.clipId);
-    else if (view !== 'create' && view !== 'templates') stopMusic();
-  }, [soundOn, view, current?.postId, current?.music?.clipId, paused, replyOpen]);
-  useEffect(() => { if (view !== 'home' && view !== 'mine') stopMusic(); }, [view]);
+    const onVis = () => setDocHidden(document.hidden);
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, []);
+  useEffect(() => {
+    if (view === 'create' || view === 'templates') return; // picker owns preview
+    if (currentClip && shouldPlayMusic({ soundOn, inFeed: view === 'home' || view === 'mine', paused, sheetOpen, documentHidden: docHidden }))
+      playMusic(currentClip.id);
+    else stopMusic();
+  }, [soundOn, view, current?.postId, currentClip?.id, paused, sheetOpen, docHidden]);
+  useEffect(() => {
+    const root = scrollRef.current;
+    if (!root || (view !== 'home' && view !== 'mine')) return;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio >= 0.6) {
+          const i = Number((entry.target as HTMLElement).dataset.slide);
+          if (!Number.isNaN(i)) { setIndex(prev => prev === i ? prev : i); setReplyOpen(false); }
+        }
+      }
+    }, { root, threshold: [0.6] });
+    root.querySelectorAll('[data-slide]').forEach(el => observer.observe(el));
+    return () => observer.disconnect();
+  }, [view, visible.length, filteredIds]);
+  useEffect(() => { // preload neighbour art so swipes land instantly
+    for (const p of [visible[index - 1], visible[index + 1]]) {
+      if (p?.topicId === 'kpop') { const img = new Image(); img.src = `/art/kpop/${p.artId}.webp`; }
+    }
+  }, [index, filteredIds]);
+  useEffect(() => { // dwell / skip learning
+    if (!current || (view !== 'home' && view !== 'mine')) return;
+    dwell.current = { postId: current.postId, at: Date.now(), post: current };
+    return () => {
+      const d = dwell.current;
+      if (!d) return;
+      const seconds = (Date.now() - d.at) / 1000;
+      if (seconds >= 4) learn(d.post, 'dwell');
+      else if (seconds <= 1.2 && d.post.seeded) learn(d.post, 'skip');
+    };
+  }, [current?.postId, view]);
+  useEffect(() => { scrollRef.current?.scrollTo({ top: 0 }); }, [filter, view, characterFilter, artistFilter]);
   function navigate(next: 'home' | 'create' | 'mine' | 'characters' | 'templates') { setView(next); setFilter('all'); setCharacterFilter(null); setArtistFilter(null); setRemoveArmed(null); setIndex(0); setReplyOpen(false); if (next === 'create') { setStep(0); setCreateMode('hub'); } refresh(); }
+  const sceneFor = (post: Post, i: number) => {
+    const isActive = i === index;
+    const scenePaused = paused || replyOpen || !isActive;
+    if (post.quiz) return <QuizScene key={post.postId} record={post.quiz} paused={scenePaused} onAnswered={result => { setWallet(result.wallet); learn(post, result.correct ? 'quiz-correct' : 'quiz-wrong'); if (result.correct) { celebrate('confetti'); playStinger('correct'); if (post.quiz!.id === dailyChallenge().quiz.id) markDailyDone(); } }} />;
+    if (post.template) return <TemplateScene key={post.postId} recipe={post.template} paused={scenePaused}/>;
+    return <Scene key={post.postId} text={post.text} artId={post.artId} preset={post.animation?.preset ?? 'zoom'} paused={scenePaused} character={post.character} textStyle={post.animation?.textStyle}/>;
+  };
+  const interactiveTarget = (e: React.PointerEvent | React.MouseEvent) =>
+    !!(e.target as HTMLElement).closest('button, a, input, select, .quiz-panel, .side-actions, .feed-top, .sound-pill, .post-meta');
+  function stageTap(e: React.MouseEvent) {
+    if (!current || interactiveTarget(e)) return;
+    if (suppressClick.current) { suppressClick.current = false; return; }
+    const tap: TapPoint = { x: e.clientX, y: e.clientY, at: Date.now() };
+    if (isDoubleTap(lastTap.current, tap)) {
+      lastTap.current = null;
+      if (tapTimer.current) window.clearTimeout(tapTimer.current);
+      const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+      setTapHeart({ x: tap.x - rect.left, y: tap.y - rect.top, seed: Date.now() });
+      likePost(current, true);
+      return;
+    }
+    lastTap.current = tap;
+    if (tapTimer.current) window.clearTimeout(tapTimer.current);
+    tapTimer.current = window.setTimeout(() => {
+      setPaused(prev => !prev);
+      setPauseFlash(f => f + 1);
+    }, 300);
+  }
+  function pressDown(e: React.PointerEvent) {
+    if (!current || interactiveTarget(e)) return;
+    pressStart.current = { x: e.clientX, y: e.clientY, at: Date.now() };
+    if (pressTimer.current) window.clearTimeout(pressTimer.current);
+    pressTimer.current = window.setTimeout(() => {
+      suppressClick.current = true;
+      optionsOpenedAt.current = Date.now();
+      setOptionsOpen(true);
+    }, 550);
+  }
+  function pressMove(e: React.PointerEvent) {
+    const start = pressStart.current;
+    if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 12 && pressTimer.current)
+      window.clearTimeout(pressTimer.current);
+  }
+  function pressUp() { if (pressTimer.current) window.clearTimeout(pressTimer.current); pressStart.current = null; }
+  const exportCurrent = () => { if (current) setExportPayload(current.template
+    ? templateExportPayload(current.template, current.music?.clipId)
+    : {
+      title: current.quiz ? '❓ Meme Garden quiz' : current.libraryId ? 'K-pop library card' : label(current.topicId),
+      details: current.quiz ? [current.quiz.choices?.map((c, i) => `${'ABCD'[i]}. ${c}`).join('   ') ?? '', 'Tap an answer in Meme Garden to earn coins 🪙'] : undefined,
+      subtitle: current.seeded ? 'Garden inspiration' : 'Your meme',
+      caption: current.text,
+      actors: [current.character
+        ? { name: current.character.recipe.name, character: current.character.recipe }
+        : { name: celebrityArt.find(a => a.id === current.artId)?.name ?? label(current.artId), artId: current.artId }],
+      musicClipId: current.music?.clipId, filename: 'meme-garden-meme',
+    }); };
   const nav = (currentView: string) => <nav className="bottom-nav" aria-label="Main navigation"><button aria-current={currentView === 'home' ? 'page' : undefined} onClick={() => navigate('home')}>⌂<small>Home</small></button><button className="create-nav" aria-current={currentView === 'create' ? 'page' : undefined} onClick={() => navigate('create')}>＋<small>Create</small></button><button aria-current={currentView === 'characters' ? 'page' : undefined} onClick={() => navigate('characters')}>☺<small>Characters</small></button><button aria-current={currentView === 'mine' ? 'page' : undefined} onClick={() => navigate('mine')}>❀<small>My memes</small></button></nav>;
   return <main className="app">
     {error && <div className="error" role="alert">{error}<button onClick={() => setError('')} aria-label="Dismiss error">×</button></div>}
@@ -263,27 +407,31 @@ export default function MemeComposer() {
         musicClipId: musicId, filename: 'meme-garden-meme',
       })}>Export / share preview</button><MusicPicker value={musicId} onChange={setMusicId}/></>}
       </div><footer>{step > 0 && <button onClick={() => setStep(step - 1)}>Back</button>}{step < 3 ? <button className="primary" onClick={() => setStep(step + 1)}>Next</button> : <button className="primary" disabled={!preview} onClick={() => perform(() => { addPost({ version: content.version, topicId, patternId, choices: selected, artId: effectiveArt, ...(selectedCharacter ? { character: snapshotCharacter(selectedCharacter) } : {}) }, preset, musicId, captionStyle); setView('home'); setFilter('all'); setIndex(0); celebrate('confetti'); playStinger('sparkle'); setMusicId(null); })}>Post to garden</button>}</footer></section> : <>
-      {current ? <section className="feed-stage" aria-label={`Meme ${Math.min(index + 1, visible.length)} of ${visible.length}`} onTouchStart={e => { suppressTap.current = false; touch.current = (e.target as HTMLElement).closest('.stage-tap') ? e.touches[0].clientY : null; }} onTouchEnd={e => { if (touch.current !== null) { const d = touch.current - e.changedTouches[0].clientY; if (Math.abs(d) > 50) { suppressTap.current = true; move(d > 0 ? 1 : -1); } touch.current = null; } }} onWheel={e => { if (Math.abs(e.deltaY) > 20 && Date.now() - wheel.current > 600) { wheel.current = Date.now(); move(e.deltaY > 0 ? 1 : -1); } }}>
-        <div className="stage-tap" onClick={() => { if (suppressTap.current) { suppressTap.current = false; return; }
-          if (index >= visible.length - 1) { setIndex(0); setReplyOpen(false); } else move(1); }} >{current.quiz ? <QuizScene key={current.postId} record={current.quiz} paused={paused || replyOpen} onAnswered={result => { setWallet(result.wallet); if (result.correct) { celebrate('confetti'); playStinger('correct'); if (current.quiz!.id === dailyChallenge().quiz.id) markDailyDone(); } }} /> : current.template ? <TemplateScene key={current.postId} recipe={current.template} paused={paused || replyOpen}/> : <Scene key={current.postId} text={current.text} artId={current.artId} preset={current.animation?.preset ?? 'zoom'} paused={paused || replyOpen} character={current.character} textStyle={current.animation?.textStyle}/>}</div>
+      {current ? <section className="feed-stage" aria-label={`Meme ${Math.min(index + 1, visible.length)} of ${visible.length}`}>
+        <div className="feed-scroll" ref={scrollRef} onClick={stageTap}
+          onPointerDown={pressDown} onPointerMove={pressMove} onPointerUp={pressUp} onPointerCancel={pressUp}>
+          {visible.map((post, i) => <div key={post.postId} data-slide={i}
+            className={`feed-slide${i === index ? ' active' : ''}`} aria-hidden={i !== index}>
+            {i >= index - 1 && i <= index + 2
+              ? <div className="stage-tap">{sceneFor(post, i)}</div>
+              : <div className="stage-tap slide-placeholder" aria-hidden="true" />}
+          </div>)}
+        </div>
         <Burst seed={burst} kind={burstKind} />
+        {tapHeart && <span key={tapHeart.seed} className="tap-heart" aria-hidden="true"
+          style={{ left: tapHeart.x, top: tapHeart.y }}>♥</span>}
+        {pauseFlash > 0 && <span key={pauseFlash} className="pause-flash" aria-hidden="true">{paused ? 'Ⅱ' : '▶'}</span>}
         <header className="feed-top"><strong>✿ <span>Meme Garden</span></strong><span className="feed-top-actions"><button aria-label="Topics and search" aria-expanded={filterOpen} onClick={() => setFilterOpen(true)}>🔍</button><button className="wallet-feed-chip" aria-label={`Open quiz wallet, ${wallet.balance} coins`} onClick={() => setWalletOpen(true)}>🪙 {wallet.balance}</button><button onClick={() => { const next = !soundOn; setSoundOn(next); setSoundEnabled(next); if (next) playStinger('pop'); }} aria-label={soundOn ? 'Mute music' : 'Play music'} aria-pressed={soundOn}>{soundOn ? '♪' : '♪̸'}</button></span></header>
-        <div className="post-meta"><strong>{current.seeded ? '✿ Garden inspiration' : '✿ Your meme'}</strong><span>{current.quiz ? '❓ Quiz post · earn 🪙' : current.template ? 'Template scene' : label(current.topicId)}{current.template && wallet.equipped['template-badge'] ? ` · ${wallet.equipped['template-badge'] === 'template-badge-crown' ? '👑 Crown badge' : '⭐ Star badge'}` : ''}{current.character ? ` · starring ${current.character.recipe.name}` : ''}{current.musicTitle ? ` · ♪ ${current.musicTitle}` : ''} · {current.seeded ? 'Fictional example' : 'Only on this device'}</span></div><div className="side-actions"><button aria-label={current.liked ? 'Unlike meme' : 'Like meme'} aria-pressed={current.liked} onTouchStart={e => { const t = e.touches[0]; likeTouch.current = { x: t.clientX, y: t.clientY }; }} onTouchCancel={() => { likeTouch.current = null; }} onTouchEnd={e => { e.stopPropagation(); const start = likeTouch.current; const end = e.changedTouches[0]; likeTouch.current = null; if (!start || !end || Math.hypot(end.clientX - start.x, end.clientY - start.y) > 10) { lastLikeTouch.current = Date.now(); return; } lastLikeTouch.current = Date.now(); if (!current.liked) { celebrate('hearts'); playStinger('pop'); } perform(() => toggleLike(current.postId)); }} onClick={e => { if (e.detail !== 0 && Date.now() - lastLikeTouch.current < 700) return; if (!current.liked) { celebrate('hearts'); playStinger('pop'); } perform(() => toggleLike(current.postId)); }}>{current.liked ? '♥' : '♡'}<small>{current.likeCount}</small></button><button aria-label="Replies" onClick={() => setReplyOpen(true)}>☷<small>{current.replies.length}</small></button>{current.template && <button aria-label="Remix template" onClick={() => { setRemix(current.template!); refresh(); setView('templates'); }}>⧉</button>}{!current.seeded && <button aria-label={removeArmed === current.postId ? 'Confirm remove your meme' : 'Remove your meme'}
+        {currentClip && <button className="sound-pill" aria-label={`Sound: ${currentClip.title}. Open sound options`} onClick={() => setSoundSheetOpen(true)}>
+          <span className={`sound-disc${soundOn && !paused ? ' spinning' : ''}`} aria-hidden="true">♪</span>
+          <span className="sound-title">{currentClip.title}</span>
+          <small>{soundOn ? 'PGS Music Library' : 'tap ♪ to unmute'}</small>
+        </button>}
+        <div className="post-meta"><strong>{current.seeded ? '✿ Garden inspiration' : '✿ Your meme'}</strong><span>{current.quiz ? '❓ Quiz post · earn 🪙' : current.template ? 'Template scene' : label(current.topicId)}{current.template && wallet.equipped['template-badge'] ? ` · ${wallet.equipped['template-badge'] === 'template-badge-crown' ? '👑 Crown badge' : '⭐ Star badge'}` : ''}{current.character ? ` · starring ${current.character.recipe.name}` : ''} · {current.seeded ? 'Fictional example' : 'Only on this device'}</span></div><div className="side-actions"><button aria-label={current.liked ? 'Unlike meme' : 'Like meme'} aria-pressed={current.liked} onTouchStart={e => { const t = e.touches[0]; likeTouch.current = { x: t.clientX, y: t.clientY }; }} onTouchCancel={() => { likeTouch.current = null; }} onTouchEnd={e => { e.stopPropagation(); const start = likeTouch.current; const end = e.changedTouches[0]; likeTouch.current = null; if (!start || !end || Math.hypot(end.clientX - start.x, end.clientY - start.y) > 10) { lastLikeTouch.current = Date.now(); return; } lastLikeTouch.current = Date.now(); likePost(current); }} onClick={e => { if (e.detail !== 0 && Date.now() - lastLikeTouch.current < 700) return; likePost(current); }}>{current.liked ? '♥' : '♡'}<small>{current.likeCount}</small></button><button aria-label="Replies" onClick={() => setReplyOpen(true)}>☷<small>{current.replies.length}</small></button>{current.template && <button aria-label="Remix template" onClick={() => { setRemix(current.template!); refresh(); setView('templates'); }}>⧉</button>}{!current.seeded && <button aria-label={removeArmed === current.postId ? 'Confirm remove your meme' : 'Remove your meme'}
             onClick={() => { if (removeArmed !== current.postId) { setRemoveArmed(current.postId); return; }
               setRemoveArmed(null); perform(() => { removeOwnPost(current.postId);
                 setIndex(i => Math.max(0, Math.min(i, visible.length - 2))); }); }}>
-            {removeArmed === current.postId ? '?' : '×'}</button>}<button aria-label="Export or share meme" onClick={() => setExportPayload(current.template
-            ? templateExportPayload(current.template, current.music?.clipId)
-            : {
-              title: current.quiz ? '❓ Meme Garden quiz' : current.libraryId ? 'K-pop library card' : label(current.topicId),
-              details: current.quiz ? [current.quiz.choices?.map((c, i) => `${'ABCD'[i]}. ${c}`).join('   ') ?? '', 'Tap an answer in Meme Garden to earn coins 🪙'] : undefined,
-              subtitle: current.seeded ? 'Garden inspiration' : 'Your meme',
-              caption: current.text,
-              actors: [current.character
-                ? { name: current.character.recipe.name, character: current.character.recipe }
-                : { name: celebrityArt.find(a => a.id === current.artId)?.name ?? label(current.artId), artId: current.artId }],
-              musicClipId: current.music?.clipId, filename: 'meme-garden-meme',
-            })}>↗</button>
+            {removeArmed === current.postId ? '?' : '×'}</button>}<button aria-label="Export or share meme" onClick={exportCurrent}>↗</button>
           </div>
       </section> : <section className="empty"><h1>{view === 'mine' ? 'Your garden is waiting' : 'No memes here yet'}</h1><p>Make a little something for this device.</p>
         {(filter !== 'all' || characterFilter || artistFilter) && <button onClick={() => { setFilter('all'); setCharacterFilter(null); setArtistFilter(null); setIndex(0); }}>Show all memes</button>}
@@ -293,10 +441,26 @@ export default function MemeComposer() {
           <div className="chips" aria-label="Topics">{[{id: 'all', label: 'All'}, {id: 'quiz', label: '❓ Quiz'}, ...topics].filter(t2 => fold(t2.label).includes(fold(topicSearch.trim()))).map(t2 => <button key={t2.id} aria-pressed={filter === t2.id} onClick={() => { setFilter(t2.id); setArtistFilter(null); setIndex(0); setTopicSearch(''); setFilterOpen(false); }}>{t2.label}</button>)}
           {artistFilter && <button aria-pressed="true" onClick={() => { setArtistFilter(null); setIndex(0); setFilterOpen(false); }}>{artistFilter} ×</button>}{topicSearch.trim() && [...registry.groups.flatMap(g => [g.name, ...g.members]), ...registry.solos.map(s => s.name)].filter(name => fold(name).includes(fold(topicSearch.trim()))).map(name => <button key={name} onClick={() => { setFilter('kpop'); setArtistFilter(name); setIndex(0); setTopicSearch(''); setFilterOpen(false); }}>{name}</button>)}</div>
           {characterFilter && <p>Posts with {characterFilter.name} <button onClick={() => { setCharacterFilter(null); setIndex(0); setFilterOpen(false); }}>Show all</button></p>}
-          <div className="filter-actions"><button aria-label="Surprise me" disabled={visible.length < 2} onClick={() => { let next = index; while (next === index) next = Math.floor(Math.random() * visible.length); setIndex(next); setReplyOpen(false); setFilterOpen(false); playStinger('sparkle'); }}>🎲 Shuffle</button><button aria-label={paused ? 'Play animation' : 'Pause animation'} aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? '▶ Play animation' : 'Ⅱ Pause animation'}</button><button onClick={() => { setFilterOpen(false); setView('create'); setCreateMode('knowledge'); }}>⭐ Daily challenge · 🔥 {getDailyState().streak} day streak</button></div>
+          <div className="filter-actions"><button aria-label="Surprise me" disabled={visible.length < 2} onClick={() => { let next = index; while (next === index) next = Math.floor(Math.random() * visible.length); setFilterOpen(false); goTo(next); playStinger('sparkle'); }}>🎲 Shuffle</button><button aria-label={paused ? 'Play animation' : 'Pause animation'} aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? '▶ Play animation' : 'Ⅱ Pause animation'}</button><button onClick={() => { setFilterOpen(false); setView('create'); setCreateMode('knowledge'); }}>⭐ Daily challenge · 🔥 {getDailyState().streak} day streak</button>
+          <button onClick={() => { setFilterOpen(false); setIndex(0); setRankEpoch(e => e + 1); scrollRef.current?.scrollTo({ top: 0 }); }}>✨ Refresh For You</button>
+          <button onClick={() => { const fresh = resetAffinity(); affinityRef.current = fresh; setAffinity(fresh); setHiddenIds([]); setFilterOpen(false); setIndex(0); setRankEpoch(e => e + 1); scrollRef.current?.scrollTo({ top: 0 }); }}>↺ Reset For You learning</button></div>
         </section></div>}
       {replyOpen && current && <div className="sheet-backdrop" onClick={() => setReplyOpen(false)}><section className="sheet" role="dialog" aria-modal="true" aria-label="Replies" onClick={e => e.stopPropagation()}><header><h2>Replies</h2><button onClick={() => setReplyOpen(false)} aria-label="Close replies">×</button></header>{current.replies.map((r,i) => <p key={i}>✿ {r.text}</p>)}<h3>Pick a reply</h3>{content.replies.every(r => current.replies.some(reply => reply.reactionId === r.id))
           && <p>All replies used — the garden has spoken! ✿</p>}<div className="chips">{content.replies.filter(r => !current.replies.some(reply => reply.reactionId === r.id)).map(r => <button key={r.id} onClick={() => perform(() => { addReply(current.postId, r.id); setReplyOpen(false); })}>{r.text}</button>)}</div></section></div>}
+      {optionsOpen && current && <div className="sheet-backdrop" onClick={() => { if (Date.now() - optionsOpenedAt.current > 500) setOptionsOpen(false); }}><section className="sheet options-sheet" role="dialog" aria-modal="true" aria-label="Post options" onClick={e => e.stopPropagation()}><header><h2>Post options</h2><button onClick={() => setOptionsOpen(false)} aria-label="Close post options">×</button></header>
+        <div className="filter-actions">
+          {current.template && <button onClick={() => { setOptionsOpen(false); setRemix(current.template!); refresh(); setView('templates'); }}>⧉ Remix this template</button>}
+          <button onClick={() => { setOptionsOpen(false); exportCurrent(); }}>↗ Share / export</button>
+          <button aria-pressed={affinity.saved.includes(current.postId)} onClick={() => { const next = toggleSaved(affinity, current.postId); affinityRef.current = next; setAffinity(next); saveAffinity(next); }}>{affinity.saved.includes(current.postId) ? '🔖 Saved ✓' : '🔖 Save post'}</button>
+          {currentClip && <button onClick={() => { setOptionsOpen(false); setMusicId(currentClip.id); setView('create'); setCreateMode('hub'); }}>♪ Use this sound — {currentClip.title}</button>}
+          <button onClick={() => { learn(current, 'not-interested'); setHiddenIds(ids => [...ids, current.postId]); setOptionsOpen(false); }}>🚫 Not interested</button>
+        </div></section></div>}
+      {soundSheetOpen && currentClip && <div className="sheet-backdrop" onClick={() => setSoundSheetOpen(false)}><section className="sheet sound-sheet" role="dialog" aria-modal="true" aria-label="Sound options" onClick={e => e.stopPropagation()}><header><h2>♪ {currentClip.title}</h2><button onClick={() => setSoundSheetOpen(false)} aria-label="Close sound options">×</button></header>
+        <p>{currentClip.moods.join(' · ')} · {currentClip.bpm} BPM · original track from the PGS Music Library, free for all PGS games.</p>
+        <div className="filter-actions">
+          <button onClick={() => { const next = !soundOn; setSoundOn(next); setSoundEnabled(next); }}>{soundOn ? '♪̸ Mute music' : '♪ Play music'}</button>
+          <button onClick={() => { setSoundSheetOpen(false); setMusicId(currentClip.id); setView('create'); setCreateMode('hub'); }}>🎨 Use this sound in a post</button>
+        </div></section></div>}
       {nav(view)}
     </>}
     {walletOpen && <WalletSheet wallet={wallet} onClose={() => setWalletOpen(false)} onChange={next => { setWallet(next); refresh(); }} />}

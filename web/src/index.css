@@ -532,3 +532,62 @@ input,select{color-scheme:dark}
 .library header .back-button{display:inline-block;min-height:36px;padding:.2rem 0;margin-right:.6rem}
 .library header small{vertical-align:middle}
 .library h1{font-size:1.3rem}
+
+/* TikTok wave 1: vertical snap feed, gestures, sound pill */
+.feed-stage{touch-action:auto}
+.feed-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.feed-scroll::-webkit-scrollbar{display:none}
+.feed-slide{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
+.feed-slide .stage-tap{position:absolute;inset:0}
+.slide-placeholder{background:linear-gradient(160deg,#172332,#111923)}
+.tap-heart{position:absolute;z-index:7;transform:translate(-50%,-50%);font-size:5.5rem;color:#ff5c7a;text-shadow:0 6px 24px #000a;pointer-events:none;animation:tap-heart-pop .8s ease-out forwards}
+@keyframes tap-heart-pop{0%{transform:translate(-50%,-50%) scale(.3) rotate(-14deg);opacity:0}25%{transform:translate(-50%,-50%) scale(1.25) rotate(6deg);opacity:1}55%{transform:translate(-50%,-58%) scale(1)}100%{transform:translate(-50%,-95%) scale(.92);opacity:0}}
+.pause-flash{position:absolute;z-index:7;left:50%;top:42%;transform:translate(-50%,-50%);font-size:4.2rem;color:#fffc;text-shadow:0 6px 24px #000b;pointer-events:none;animation:pause-flash .65s ease-out forwards}
+@keyframes pause-flash{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.25)}}
+.sound-pill{position:absolute;z-index:2;left:1rem;bottom:calc(5.55rem + env(safe-area-inset-bottom));display:flex;align-items:center;gap:.5rem;max-width:calc(100% - 6rem);min-height:44px;border:0;border-radius:2rem;background:rgba(10,16,26,.55);color:#fff;padding:.35rem .85rem .35rem .4rem;font-weight:800;backdrop-filter:blur(6px);text-align:left}
+.sound-pill small{color:#c8d8c2;font-weight:600;white-space:nowrap}
+.sound-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sound-disc{display:grid;place-items:center;width:2rem;height:2rem;flex:0 0 auto;border-radius:50%;background:radial-gradient(circle,#f7c8dc 0 22%,#263444 24% 62%,#111923 64%);color:#fff;font-size:.95rem;border:2px solid #ffffff44}
+.sound-disc.spinning{animation:sound-spin 3.2s linear infinite}
+@keyframes sound-spin{to{transform:rotate(360deg)}}
+.scene-caption{bottom:calc(7.9rem + env(safe-area-inset-bottom))}
+.quiz-panel{bottom:calc(8rem + env(safe-area-inset-bottom))}
+.quiz-question{bottom:calc(24rem + env(safe-area-inset-bottom))}
+.template-bubble{bottom:calc(8rem + env(safe-area-inset-bottom))}
+.template-chat-history{bottom:calc(14rem + env(safe-area-inset-bottom))}
+.options-sheet p,.sound-sheet p{color:#a9b8a6}
+@media(max-height:500px){
+  .sound-pill{bottom:calc(5.15rem + env(safe-area-inset-bottom));max-width:calc(100% - 17rem)}
+  .scene-caption{bottom:calc(7rem + env(safe-area-inset-bottom))}
+  .quiz-panel{bottom:calc(7rem + env(safe-area-inset-bottom))}
+  .template-bubble{bottom:calc(7rem + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+  .feed-scroll{scroll-behavior:auto}
+  .sound-disc.spinning{animation:none}
+  .tap-heart,.pause-flash{animation:none;opacity:0}
+}
+/* Swipe starting on quiz choices must chain to the snap feed */
+.quiz-panel{overscroll-behavior:auto;touch-action:pan-y}
+/* Quiz post layout: stacked flow so question/choices/reveal never overlap
+   and swipes chain to the snap feed (panel is not a scroller). */
+.quiz-scene{display:flex;flex-direction:column;padding:4.1rem 1rem 9.9rem;gap:.5rem}
+.quiz-scene .quiz-art{position:relative;top:auto;left:auto;width:44%;height:17dvh;margin:0 auto;flex:0 0 auto}
+.quiz-scene .quiz-kind{position:static;text-align:center;flex:0 0 auto}
+.quiz-scene .quiz-question{position:static;bottom:auto;left:auto;right:auto;flex:0 0 auto;font-size:clamp(1.25rem,5.8vw,1.9rem);-webkit-line-clamp:2;margin-right:3.4rem}
+.quiz-scene .quiz-panel{position:relative;left:auto;right:auto;bottom:auto;max-height:none;overflow:visible;margin-right:3.4rem;flex:0 1 auto}
+.quiz-choices button{min-height:50px;padding:.6rem .8rem}
+.quiz-reveal{padding:.55rem .75rem;font-size:.86rem}
+@media(max-height:500px){
+  .quiz-scene{padding:3.4rem 1rem 7.2rem;gap:.35rem}
+  .quiz-scene .quiz-art{display:none}
+  .quiz-scene .quiz-kind{display:none}
+  .quiz-scene .quiz-question{font-size:1.1rem;margin-right:14rem}
+  .quiz-scene .quiz-panel{margin-right:14rem}
+  .quiz-choices{grid-template-columns:1fr 1fr}
+  .quiz-choices button{min-height:44px}
+}
+.scene-caption{bottom:calc(8.7rem + env(safe-area-inset-bottom))}
+.template-bubble{bottom:calc(8.7rem + env(safe-area-inset-bottom))}
+.quiz-scene .quiz-question{bottom:auto}
+@media(max-height:500px){.scene-caption{bottom:calc(7.6rem + env(safe-area-inset-bottom))}.template-bubble{bottom:calc(7.6rem + env(safe-area-inset-bottom))}}

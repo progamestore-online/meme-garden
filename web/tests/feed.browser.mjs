@@ -9,9 +9,9 @@ try {
     const writes = [];
     page.on('request', r => { if (!['GET', 'HEAD'].includes(r.method())) writes.push(r.url()); });
     await page.goto('http://127.0.0.1:5173');
-    const caption = () => page.locator('.scene-caption').innerText();
-    await page.locator('.scene-caption').waitFor();
-    const captionStyle = await page.locator('.scene-caption').evaluate(el => {
+    const caption = () => page.locator('.feed-slide.active .scene-caption').first().innerText();
+    await page.locator('.feed-slide.active .scene-caption').waitFor();
+    const captionStyle = await page.locator('.feed-slide.active .scene-caption').first().evaluate(el => {
       const s = getComputedStyle(el);
       return { bg: s.backgroundColor, color: s.color };
     });
@@ -19,7 +19,7 @@ try {
     assert.ok(captionStyle.color.length > 0, 'caption text colour set');
     // Clean feed: no topic rail/select on main screen, caption clear of nav/meta.
     const feedLayout = await page.evaluate(() => {
-      const r = sel => document.querySelector(sel).getBoundingClientRect();
+      const r = sel => document.querySelector('.feed-slide.active '+sel)?.getBoundingClientRect() ?? document.querySelector(sel).getBoundingClientRect();
       const lum = el => { const [r2,g,b] = getComputedStyle(el).backgroundColor.match(/[\d.]+/g).map(Number); return (0.2126*r2+0.7152*g+0.0722*b)/255; };
       return {
         topicPicker: document.querySelectorAll('.topic-picker').length,
@@ -42,21 +42,34 @@ try {
     assert.ok(feedLayout.overflowX <= 0, 'feed no horizontal overflow');
     // Quiz posts: seeded first, choice tap answers without advancing feed.
     assert.match(await caption(), /SQUARE ONE/, 'seeded quiz post first');
-    assert.equal(await page.locator('.quiz-choices button').count(), 4, 'four quiz choices');
+    assert.equal(await page.locator('.feed-slide.active .quiz-choices button').count(), 4, 'four quiz choices');
     const quizLayout = await page.evaluate(() => {
-      const panel = document.querySelector('.quiz-panel').getBoundingClientRect();
+      const panel = document.querySelector('.feed-slide.active .quiz-panel').getBoundingClientRect();
       const side = document.querySelector('.side-actions').getBoundingClientRect();
       const nav = document.querySelector('.bottom-nav').getBoundingClientRect();
       return { panelRight: panel.right, sideLeft: side.left, panelBottom: panel.bottom, navTop: nav.top,
-        minChoice: Math.min(...[...document.querySelectorAll('.quiz-choices button')].map(b => b.getBoundingClientRect().height)) };
+        minChoice: Math.min(...[...document.querySelectorAll('.feed-slide.active .quiz-choices button')].map(b => b.getBoundingClientRect().height)) };
     });
     assert.ok(quizLayout.panelRight <= quizLayout.sideLeft + 1, 'quiz choices clear of side actions');
     assert.ok(quizLayout.panelBottom <= quizLayout.navTop, 'quiz panel clear of bottom nav');
     assert.ok(quizLayout.minChoice >= 44, 'quiz choice touch targets >= 44px');
-    await page.locator('.quiz-choices button').filter({ hasText: 'BLACKPINK' }).tap();
+    const snap = await page.evaluate(() => {
+      const scroller = document.querySelector('.feed-scroll');
+      const slide = document.querySelector('.feed-slide.active');
+      return { snapType: getComputedStyle(scroller).scrollSnapType,
+        slideH: slide.getBoundingClientRect().height, stageH: document.querySelector('.feed-stage').getBoundingClientRect().height,
+        pill: document.querySelector('.sound-pill')?.textContent ?? '',
+        pillBottom: document.querySelector('.sound-pill').getBoundingClientRect().bottom,
+        navTop: document.querySelector('.bottom-nav').getBoundingClientRect().top };
+    });
+    assert.match(snap.snapType, /y/, 'vertical snap feed');
+    assert.ok(Math.abs(snap.slideH - snap.stageH) <= 2, 'one post fills viewport');
+    assert.match(snap.pill, /PGS Music Library|unmute/, 'sound pill shows track');
+    assert.ok(snap.pillBottom <= snap.navTop, 'sound pill clear of nav');
+    await page.locator('.feed-slide.active .quiz-choices button').filter({ hasText: 'BLACKPINK' }).tap();
     assert.match(await caption(), /SQUARE ONE/, 'choice tap does not advance feed');
-    assert.match(await page.locator('.quiz-reveal').innerText(), /Correct!.*\+55/, 'correct reveal pays 55 coins');
-    assert.match(await page.locator('.quiz-reveal').innerText(), /Source:/, 'quiz source shown');
+    assert.match(await page.locator('.feed-slide.active .quiz-reveal').innerText(), /Correct!.*\+55/, 'correct reveal pays 55 coins');
+    assert.match(await page.locator('.feed-slide.active .quiz-reveal').innerText(), /Source:/, 'quiz source shown');
     assert.equal(await page.getByLabel(/Open quiz wallet, 85 coins/).count(), 1, 'wallet chip shows 85');
     await page.getByLabel(/Open quiz wallet/).tap();
     assert.equal(await page.getByRole('dialog', { name: 'Quiz wallet' }).count(), 1, 'wallet opens');
@@ -71,20 +84,37 @@ try {
     await page.getByRole('button', { name: 'Topics and search' }).tap();
     await page.getByRole('button', { name: 'All', exact: true }).tap();
     const first = await caption();
-    await page.locator('.stage-tap').tap({ position: { x: width / 2, y: 200 } }); // tap art, not quiz choices
-    assert.notEqual(await caption(), first, 'stage tap advances');
+    await page.locator('.feed-slide.active .stage-tap').tap({ position: { x: width / 2, y: 200 } }); // single tap pauses
+    await page.waitForTimeout(450);
+    assert.equal(await caption(), first, 'single tap does not advance');
+    assert.equal(await page.locator('.feed-slide.active .scene.paused').count(), 1, 'single tap pauses');
+    await page.locator('.feed-slide.active .stage-tap').tap({ position: { x: width / 2, y: 200 } });
+    await page.waitForTimeout(450);
+    assert.equal(await page.locator('.feed-slide.active .scene.paused').count(), 0, 'tap again resumes');
+    // double-tap likes with heart burst
+    await page.locator('.feed-slide.active .stage-tap').tap({ position: { x: width / 2, y: 200 } });
+    await page.locator('.feed-slide.active .stage-tap').tap({ position: { x: width / 2, y: 200 } });
+    await page.waitForTimeout(150);
+    assert.equal(await page.getByLabel('Unlike meme').count(), 1, 'double-tap likes');
+    assert.equal(await page.locator('.tap-heart').count(), 1, 'heart burst at tap point');
+    await page.getByLabel('Unlike meme').tap();
     const second = await caption();
     const cdp = await context.newCDPSession(page);
-    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: width / 2, y: 650 }] });
-    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: width / 2, y: 300 }] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: width / 2, y: 620 }] });
+    for (let y = 574; y >= 160; y -= 46) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: width / 2, y }] }); await page.waitForTimeout(30); }
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-    assert.notEqual(await caption(), second, 'touch swipe advances');
+    await page.waitForTimeout(900);
+    assert.notEqual(await caption(), second, `touch swipe snaps to next post (width ${width}, scrollTop ${await page.evaluate(() => document.querySelector('.feed-scroll').scrollTop)}, options ${await page.getByRole('dialog', { name: 'Post options' }).count()})`);
     await page.waitForTimeout(400);
     await page.getByLabel('Like meme').tap();
     await page.getByLabel('Replies', { exact: true }).tap();
     await page.locator('.sheet .chips button').first().tap();
     await page.reload();
-    await page.locator('.stage-tap').tap({ position: { x: width / 2, y: 180 } }); await page.locator('.stage-tap').tap({ position: { x: width / 2, y: 180 } });
+    await page.locator('.feed-slide.active .scene-caption').waitFor();
+    // For You re-ranks on reload from learned affinity; find the liked post.
+    for (let i = 0; i < 10 && await page.getByLabel('Unlike meme').count() === 0; i++) {
+      await page.keyboard.press('ArrowDown'); await page.waitForTimeout(450);
+    }
     assert.equal(await page.getByLabel('Unlike meme').count(), 1, 'like persisted');
     await page.getByLabel('Replies', { exact: true }).tap();
     assert.equal(await page.getByText('That made me smile!').count(), 1, 'reply persisted');
@@ -92,7 +122,7 @@ try {
     await page.getByRole('button', { name: 'Topics and search' }).tap();
     await page.getByLabel('Pause animation').tap();
     await page.getByLabel('Close topics').tap();
-    assert.equal(await page.locator('.scene.paused').count(), 1);
+    assert.equal(await page.locator('.feed-slide.active .scene.paused').count(), 1);
     await page.getByText('Create', { exact: true }).tap();
     assert.equal(await page.locator('.hub-card').count(), 4, 'create hub cards');
     await page.getByRole('button', { name: /Meme/ }).first().tap();
@@ -116,10 +146,10 @@ try {
       assert.equal(await page.getByRole('button', { name, exact: true }).getAttribute('aria-pressed'), 'true');
     }
     await page.getByRole('button', { name: 'Next', exact: true }).tap();
-    assert.equal(await page.locator('.preset-spotlight').count(), 1);
+    assert.equal(await page.locator('.preview-stage .preset-spotlight').count(), 1);
     await page.getByRole('button', { name: 'Post to garden' }).tap();
     assert.equal(await page.getByText('✿ Your meme').count(), 1);
-    assert.equal(await page.locator('.preset-spotlight').count(), 1);
+    assert.equal(await page.locator('.feed-slide.active .preset-spotlight').count(), 1);
     await page.getByLabel('Remove your meme').tap(); await page.getByLabel('Confirm remove your meme').tap();
     assert.equal(await page.getByText('✿ Your meme').count(), 0);
     await page.getByText('Create', { exact: true }).tap();
@@ -135,7 +165,7 @@ try {
     await page.getByRole('button', { name: 'Next', exact: true }).tap();
     await page.getByRole('button', { name: 'Post to garden' }).tap();
     await page.reload();
-    assert.match(await page.locator('.scene-caption').innerText(), /FELIX.*Stray\s*Kids/);
+    assert.match(await caption(), /FELIX.*Stray\s*Kids/);
     await page.getByLabel('Remove your meme').tap(); await page.getByLabel('Confirm remove your meme').tap();
     // Character library (#5): create two, use one in a post, delete the
     // artifact and confirm the post snapshot still renders.
@@ -190,7 +220,7 @@ try {
     await page.getByRole('button', { name: 'Confirm delete', exact: true }).tap();
     assert.equal(await page.locator('.character-card .character-open').count(), 1, 'artifact deleted');
     await page.getByText('Home', { exact: true }).tap();
-    assert.equal(await page.locator('.feed-stage .character-art').count(), 1, 'post snapshot survives delete');
+    assert.equal(await page.locator('.feed-slide.active .character-art').count(), 1, 'post snapshot survives delete');
     await page.getByLabel('Remove your meme').tap(); await page.getByLabel('Confirm remove your meme').tap();
     // Templates: gallery, casting from celebrity + own character, lines,
     // preview pause, post, feed playback and remix.
@@ -239,10 +269,10 @@ try {
     await page.getByRole('button', { name: 'Pause scene' }).tap();
     assert.equal(await page.locator('.template-preview-stage .template-scene.paused').count(), 1, 'preview pauses');
     await page.getByRole('button', { name: 'Post template meme' }).tap();
-    assert.equal(await page.locator('.feed-stage .template-scene').count(), 1, 'template plays in feed');
+    assert.equal(await page.locator('.feed-slide.active .template-scene').count(), 1, 'template plays in feed');
     assert.match(await page.locator('.post-meta').innerText(), /Template scene/);
     await page.reload();
-    assert.equal(await page.locator('.feed-stage .template-scene').count(), 1, 'template post persists');
+    assert.equal(await page.locator('.feed-slide.active .template-scene').count(), 1, 'template post persists');
     await page.getByLabel('Remix template').tap();
     assert.equal(await page.getByText('Group Chat Chaos').count() >= 1, true, 'remix reopens scene');
     await page.getByLabel('Back to templates').tap();
@@ -260,7 +290,7 @@ try {
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true, 'no overflow in topic composer');
     await page.getByRole('button', { name: 'Next', exact: true }).tap();
     await page.getByRole('button', { name: 'Post to garden' }).tap();
-    assert.match(await page.locator('.scene-caption').innerText(), /secretlevel/);
+    assert.match(await caption(), /secretlevel/);
     await page.getByLabel('Remove your meme').tap(); await page.getByLabel('Confirm remove your meme').tap();
 
     // Mascots: designer type + template casting from Mascots & pals.
@@ -308,7 +338,7 @@ try {
     await nibbles.scrollIntoViewIfNeeded(); await nibbles.tap();
     assert.equal(await nibbles.getAttribute('aria-pressed'), 'true', 'mascot cast selects');
     await page.getByRole('button', { name: 'Post template meme' }).tap();
-    assert.equal(await page.locator('.feed-stage .template-scene').count(), 1, 'mascot template plays in feed');
+    assert.equal(await page.locator('.feed-slide.active .template-scene').count(), 1, 'mascot template plays in feed');
     await page.getByLabel('Remove your meme').tap(); await page.getByLabel('Confirm remove your meme').tap();
 
     // Excitement: shuffle jumps, daily challenge plays.
@@ -378,11 +408,28 @@ try {
     await sparkle.scrollIntoViewIfNeeded(); await sparkle.tap();
     assert.equal(await sparkle.getAttribute('aria-pressed'), 'true', 'create music selects');
     await page.getByRole('button', { name: 'Post to garden' }).tap();
-    assert.match(await page.locator('.post-meta').innerText(), /♪ Sparkle Beat/, 'music attaches to post');
+    assert.match(await page.locator('.sound-pill').innerText(), /Sparkle Beat/, 'music attaches to post');
     await page.getByLabel('Play music').tap();
     assert.equal(await page.getByLabel('Mute music').count(), 1, 'feed music toggle plays');
     await page.getByLabel('Mute music').tap();
     await page.getByLabel('Remove your meme').tap(); await page.getByLabel('Confirm remove your meme').tap();
+
+    // Long-press options: save + not interested removes post from session feed.
+    const beforeOptions = await caption();
+    const cdp2 = await context.newCDPSession(page);
+    await cdp2.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: width / 2, y: 220 }] });
+    await page.waitForTimeout(750);
+    await cdp2.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    assert.equal(await page.getByRole('dialog', { name: 'Post options' }).count(), 1, 'long-press opens options');
+    await page.getByRole('button', { name: /Save post/ }).tap();
+    assert.equal(await page.getByRole('button', { name: /Saved/ }).count(), 1, 'save toggles');
+    await page.getByRole('button', { name: /Not interested/ }).tap();
+    await page.waitForTimeout(400);
+    assert.notEqual(await caption(), beforeOptions, 'not interested removes post');
+    // Sound sheet from pill
+    await page.locator('.sound-pill').tap();
+    assert.equal(await page.getByRole('dialog', { name: 'Sound options' }).count(), 1, 'sound sheet opens');
+    await page.getByLabel('Close sound options').tap();
 
     // Export/share: feed image download, template video cancel, library and
     // character card sheets. All client-side; downloads only, no writes.
@@ -423,7 +470,7 @@ try {
     await postQuiz.scrollIntoViewIfNeeded();
     assert.equal(await page.locator('.quiz-composer-preview').count(), 1, 'quiz composer auto question');
     await postQuiz.tap();
-    assert.equal(await page.locator('.feed-stage .quiz-scene').count(), 1, 'composed quiz post in feed');
+    assert.equal(await page.locator('.feed-slide.active .quiz-scene').count(), 1, 'composed quiz post in feed');
     assert.match(await page.locator('.post-meta').innerText(), /Quiz post/);
     await page.getByLabel('Remove your meme').tap(); await page.getByLabel('Confirm remove your meme').tap();
     // Shop: spend coins on a cosmetic, persists across reload.
@@ -433,7 +480,7 @@ try {
     assert.match(await page.locator('.wallet-message').innerText(), /Unlocked Star Clip/);
     await page.getByLabel('Close wallet').tap();
     await page.reload();
-    await page.locator('.scene-caption').waitFor();
+    await page.locator('.feed-slide.active .scene-caption').waitFor();
     await page.getByLabel(/Open quiz wallet/).tap();
     assert.equal(await page.getByRole('button', { name: 'Equipped ✓' }).count() >= 1, true, 'unlock persists equipped');
     await page.getByLabel('Close wallet').tap();
@@ -445,19 +492,20 @@ try {
   const context = await browser.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:5173');
-  await page.locator('.scene-caption').waitFor();
-  assert.equal(await page.locator('.scene-bg').evaluate(el => getComputedStyle(el).animationName), 'none', 'reduced motion is static');
+  await page.locator('.feed-slide.active .scene-caption').waitFor();
+  assert.equal(await page.locator('.feed-slide.active .scene-bg').first().evaluate(el => getComputedStyle(el).animationName), 'none', 'reduced motion is static');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'landscape has no overflow');
   assert.equal(await page.locator('.topic-picker').count(), 0, 'landscape no topic rail');
   const landCaption = await page.evaluate(() => {
-    const c = document.querySelector('.scene-caption').getBoundingClientRect();
+    const c = document.querySelector('.feed-slide.active .scene-caption').getBoundingClientRect();
     const n = document.querySelector('.bottom-nav').getBoundingClientRect();
     return { captionBottom: c.bottom, navTop: n.top };
   });
   assert.ok(landCaption.captionBottom <= landCaption.navTop, 'landscape caption clear of nav');
-  const first = await page.locator('.scene-caption').innerText();
+  const landFirst = await page.locator('.feed-slide.active .scene-caption').first().innerText();
   await page.keyboard.press('ArrowDown');
-  assert.notEqual(await page.locator('.scene-caption').innerText(), first, 'keyboard advances');
+  await page.waitForTimeout(600);
+  assert.notEqual(await page.locator('.feed-slide.active .scene-caption').first().innerText(), landFirst, 'keyboard advances');
   await page.getByLabel('Like meme').tap();
   assert.equal(await page.getByLabel('Unlike meme').count(), 1, 'touch toggles like once');
   await page.waitForTimeout(800);
