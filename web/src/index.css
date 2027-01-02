@@ -192,3 +192,6 @@
 .export-progress button{border:1px solid #ccdccc;background:white;color:#344b3b;border-radius:.8rem;padding:.7rem;min-height:44px}
 .export-status{font-weight:700;color:#2c5a2e}
 .export-error{font-weight:700;color:#a33b32}
+.music-moods{display:flex;gap:.4rem;overflow-x:auto;padding:.2rem 0 .6rem;scrollbar-width:none}
+.music-mood{flex:0 0 auto;border:1px solid #ccdccc;background:#f6f8ed;color:#344b3b;border-radius:999px;padding:.45rem .8rem;min-height:40px;font-weight:700;text-transform:capitalize}
+.music-mood.selected{background:#3f7a3a;border-color:#3f7a3a;color:#fff}

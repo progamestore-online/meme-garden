@@ -17,6 +17,20 @@ describe('PGS Music Library seed catalogue', () => {
       expect(clipDurationSeconds(c)).toBeLessThan(20);
     }
   });
+  it('includes the six rendered K-pop tracks streaming from the platform library', () => {
+    const streamed = musicCatalogue.filter(c => c.streamUrl);
+    expect(streamed.map(c => c.id)).toEqual([
+      'kpop-soda-pop-heart', 'kpop-neon-crown', 'kpop-moonlight-drive',
+      'kpop-mirrorball-funk', 'kpop-paper-stars', 'kpop-diamond-mode',
+    ]);
+    for (const c of streamed) {
+      expect(c.streamUrl).toBe(`https://mcp.progamestore.online/v1/music/clips/${c.id}.opus`);
+      expect(c.moods).toContain('k-pop');
+      expect(c.source).toBe('pgs-music-library-kpop-v2');
+    }
+    // Legacy seed IDs keep working for existing posts.
+    expect(getMusicClip('kpop-sparkle-beat')?.streamUrl).toBeUndefined();
+  });
   it('looks up clips by id only', () => {
     expect(getMusicClip('kpop-sparkle-beat')?.title).toBe('Sparkle Beat');
     expect(getMusicClip('nope')).toBeNull();

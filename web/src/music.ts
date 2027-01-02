@@ -20,12 +20,15 @@ export interface MusicClip {
   licence: string;
   credit: string;
   source: string;
+  /** Platform-hosted rendered track (PGS Music Library). Played when reachable;
+   * the synth recipe below is the offline/pre-deploy fallback. */
+  streamUrl?: string;
 }
 const clip = (c: Omit<MusicClip, 'licence' | 'credit' | 'source'>): MusicClip => ({
+  source: c.streamUrl ? 'pgs-music-library-kpop-v2' : 'pgs-music-library-seed-v1',
   ...c,
   licence: 'Original work for ProGameStore — free for all PGS games',
-  credit: 'Original loop composed for the PGS Music Library',
-  source: 'pgs-music-library-seed-v1',
+  credit: 'Original track composed for the PGS Music Library',
 });
 export const musicCatalogue: MusicClip[] = [
   clip({ id: 'kpop-sparkle-beat', title: 'Sparkle Beat', moods: ['k-pop', 'upbeat', 'dance'], bpm: 128, bars: 2, wave: 'square',
@@ -44,6 +47,24 @@ export const musicCatalogue: MusicClip[] = [
     melody: [64,0,63,0, 64,0,67,0, 66,0,64,0, 62,0,59,0], bass: [40,0,0,40, 0,0,43,0, 38,0,0,38, 0,0,35,0], drums: 'h.h.h.h.h.h.h.h.' }),
   clip({ id: 'epic-stage-lights', title: 'Stage Lights', moods: ['epic', 'stage', 'dance'], bpm: 140, bars: 2, wave: 'sawtooth',
     melody: [69,69,72,69, 76,74,72,69, 67,67,71,67, 74,72,71,67], bass: [45,45,0,45, 41,41,0,41, 43,43,0,43, 40,40,0,40], drums: 'khskhskhskhskhsk' }),
+  clip({ id: 'kpop-soda-pop-heart', title: 'Soda Pop Heart', moods: ['k-pop', 'bubblegum', 'cute', 'upbeat'], bpm: 124, bars: 2, wave: 'square',
+    melody: [76,0,79,0,81,0,79,76,74,0,79,0,83,0,81,79], bass: [48,0,48,0,43,0,43,0,45,0,45,0,41,0,41,0], drums: 'khshkhshkhshkhsh',
+    streamUrl: 'https://mcp.progamestore.online/v1/music/clips/kpop-soda-pop-heart.opus' }),
+  clip({ id: 'kpop-neon-crown', title: 'Neon Crown', moods: ['k-pop', 'girl-crush', 'edm', 'comeback', 'dance'], bpm: 128, bars: 2, wave: 'sawtooth',
+    melody: [78,0,78,81,80,78,76,0,74,0,78,0,81,83,81,0], bass: [42,42,42,42,38,38,38,38,40,40,40,40,37,37,37,37], drums: 'khskhskhskhskhsk',
+    streamUrl: 'https://mcp.progamestore.online/v1/music/clips/kpop-neon-crown.opus' }),
+  clip({ id: 'kpop-moonlight-drive', title: 'Moonlight Drive', moods: ['k-pop', 'dreamy', 'synth-pop', 'chill', 'romantic'], bpm: 104, bars: 2, wave: 'triangle',
+    melody: [76,0,0,74,72,0,74,0,71,0,72,0,76,0,79,0], bass: [45,0,0,0,41,0,0,0,43,0,0,0,40,0,0,0], drums: 'k.h.k.h.k.h.k.h.',
+    streamUrl: 'https://mcp.progamestore.online/v1/music/clips/kpop-moonlight-drive.opus' }),
+  clip({ id: 'kpop-mirrorball-funk', title: 'Mirrorball Funk', moods: ['k-pop', 'disco', 'funky', 'dance', 'upbeat'], bpm: 116, bars: 2, wave: 'square',
+    melody: [81,80,81,0,76,78,81,0,83,81,78,0,76,74,76,0], bass: [45,0,57,0,45,0,55,57,40,0,52,0,40,0,50,52], drums: 'khshkhshkhshkhsh',
+    streamUrl: 'https://mcp.progamestore.online/v1/music/clips/kpop-mirrorball-funk.opus' }),
+  clip({ id: 'kpop-paper-stars', title: 'Paper Stars', moods: ['k-pop', 'ballad', 'emotional', 'piano', 'romantic'], bpm: 72, bars: 2, wave: 'sine',
+    melody: [79,0,76,0,74,0,72,0,76,0,79,0,81,0,79,0], bass: [48,0,0,0,45,0,0,0,41,0,0,0,43,0,0,0], drums: 'k.......s.......',
+    streamUrl: 'https://mcp.progamestore.online/v1/music/clips/kpop-paper-stars.opus' }),
+  clip({ id: 'kpop-diamond-mode', title: 'Diamond Mode', moods: ['k-pop', 'trap', 'hip-hop', 'girl-crush', 'dance'], bpm: 140, bars: 2, wave: 'sawtooth',
+    melody: [74,74,77,0,76,74,72,0,70,74,77,0,76,0,74,0], bass: [38,0,0,38,0,0,41,0,34,0,0,34,0,0,37,0], drums: 'k.h.s.h.k.h.s.hh',
+    streamUrl: 'https://mcp.progamestore.online/v1/music/clips/kpop-diamond-mode.opus' }),
 ];
 export const getMusicClip = (id: unknown): MusicClip | null =>
   typeof id === 'string' ? musicCatalogue.find(c => c.id === id) ?? null : null;
@@ -98,31 +119,61 @@ export function createMusicStream(clipId: string, durationSeconds: number): { st
     stop: () => { try { gain.disconnect(); } catch { /* already gone */ } void audio.close().catch(() => {}); },
   };
 }
+// Rendered platform tracks are fetched/decoded once and looped as audio
+// buffers; until the platform route is deployed (or offline) playback falls
+// back to the clip's synth recipe so selection always makes sound.
+const bufferCache = new Map<string, Promise<AudioBuffer | null>>();
+let playToken = 0;
+let bufferSource: AudioBufferSourceNode | null = null;
+function loadBuffer(clip: MusicClip): Promise<AudioBuffer | null> {
+  if (!clip.streamUrl || !ctx) return Promise.resolve(null);
+  let pending = bufferCache.get(clip.id);
+  if (!pending) {
+    const audio = ctx;
+    pending = fetch(clip.streamUrl)
+      .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer(); })
+      .then(data => audio.decodeAudioData(data))
+      .catch(() => null);
+    bufferCache.set(clip.id, pending);
+  }
+  return pending;
+}
 export function playMusic(clipId: string): boolean {
   const found = getMusicClip(clipId);
   const AudioCtor = audioCtor();
   if (!found || !AudioCtor) return false;
   stopMusic();
+  const token = ++playToken;
   ctx ??= new AudioCtor();
   master = ctx.createGain(); master.gain.value = 1; master.connect(ctx.destination);
-  // iOS Safari starts the context suspended; resume inside the tap gesture.
   if (ctx.state === 'suspended') void ctx.resume();
   currentId = found.id;
-  const loopSeconds = clipDurationSeconds(found);
-  let next = ctx.currentTime + 0.06;
-  scheduleMusicClip(ctx, master, found, next, loopSeconds); next += loopSeconds;
-  timer = window.setInterval(() => {
-    if (!ctx || !master) return;
-    // After backgrounding/sleep, skip missed bars instead of bursting them.
-    if (next < ctx.currentTime) next = ctx.currentTime + 0.06;
-    while (next < ctx.currentTime + 0.4) { scheduleMusicClip(ctx, master, found, next, loopSeconds); next += loopSeconds; }
-  }, 200);
+  const startSynth = () => {
+    if (token !== playToken || !ctx || !master) return;
+    const loopSeconds = clipDurationSeconds(found);
+    let next = ctx.currentTime + 0.06;
+    scheduleMusicClip(ctx, master, found, next, loopSeconds); next += loopSeconds;
+    timer = window.setInterval(() => {
+      if (!ctx || !master) return;
+      if (next < ctx.currentTime) next = ctx.currentTime + 0.06;
+      while (next < ctx.currentTime + 0.4) { scheduleMusicClip(ctx, master, found, next, loopSeconds); next += loopSeconds; }
+    }, 200);
+  };
+  if (found.streamUrl) {
+    void loadBuffer(found).then(buffer => {
+      if (token !== playToken || !ctx || !master) return;
+      if (!buffer) { startSynth(); return; }
+      bufferSource = ctx.createBufferSource();
+      bufferSource.buffer = buffer; bufferSource.loop = true;
+      bufferSource.connect(master); bufferSource.start();
+    });
+  } else startSynth();
   return true;
 }
 export function stopMusic(): void {
+  playToken++;
   if (timer !== null) window.clearInterval(timer);
   timer = null; currentId = null;
-  // Disconnecting the master gain silences notes already scheduled ahead,
-  // so muting is instant instead of trailing off for a bar.
+  if (bufferSource) { try { bufferSource.stop(); } catch { /* already stopped */ } bufferSource = null; }
   if (master) { try { master.disconnect(); } catch { /* already gone */ } master = null; }
 }
