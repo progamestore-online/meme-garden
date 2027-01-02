@@ -12,10 +12,13 @@ import type { CharacterArtifact, CharacterSnapshot } from './characters';
 import registry from '../../content/kpop-registry.v1.json';
 import { Templates, TemplateScene } from './Templates';
 import type { TemplateRecipe } from './templates';
+import { celebrityArt } from './templates';
 import { MusicPicker } from './MusicPicker';
 import { playMusic, stopMusic } from './music';
 import { dailyChallenge, dailyDoneToday, getDailyState, markDailyDone, playStinger, setSoundEnabled, soundEnabled } from './fx';
 import { libraryRecords } from './kpopLibrary';
+import { ExportSheet, templateExportPayload } from './exporter';
+import type { ExportPayload } from './exporter';
 
 // Confetti / heart burst overlay. Pure CSS particles; hidden under
 // prefers-reduced-motion via the global animation kill-switch.
@@ -44,7 +47,7 @@ function Scene({ text, artId, preset, paused = false, character }: { text: strin
 }
 
 const TYPE_LABELS: Record<LibraryType, string> = { fact: 'Did you know', quiz: 'Quiz', trivia: 'Trivia', joke: 'Fan jokes' };
-function Library({ onPost, musicId, setMusicId }: { onPost: (record: LibraryRecord) => void; musicId: string | null; setMusicId: (id: string | null) => void }) {
+function Library({ onPost, onExport, musicId, setMusicId }: { onPost: (record: LibraryRecord) => void; onExport: (payload: ExportPayload) => void; musicId: string | null; setMusicId: (id: string | null) => void }) {
   const [type, setType] = useState<LibraryType | 'all'>('all');
   const [groupId, setGroupId] = useState('all');
   const [cardIndex, setCardIndex] = useState(0);
@@ -119,6 +122,19 @@ function Library({ onPost, musicId, setMusicId }: { onPost: (record: LibraryReco
         <button onClick={() => { setCardIndex(i => Math.max(0, i - 1)); setPicked(null); }} disabled={cardIndex === 0}>Previous card</button>
         <span>{Math.min(cardIndex + 1, cards.length)} / {cards.length}</span>
         <button onClick={() => { setCardIndex(i => Math.min(cards.length - 1, i + 1)); setPicked(null); }} disabled={cardIndex >= cards.length - 1}>Next card</button>
+        <button onClick={() => onExport({
+          title: `${TYPE_LABELS[card.type]} · ${groupName(card.groupId)}`,
+          subtitle: card.type === 'joke' ? 'Fictional fan joke' : 'Sourced K-pop library card',
+          caption: libraryCardText(card),
+          actors: [{ name: celebrityArt.find(a => a.id === card.artId)?.name ?? groupName(card.groupId), artId: card.artId }],
+          details: [
+            ...(card.choices?.length ? [card.choices.map((c, i) => `${'ABCD'[i]}. ${c}`).join('   ')] : []),
+            ...(shownPick !== null && card.explanation ? [card.explanation] : []),
+            ...(card.note ? [card.note] : []),
+            ...(card.sourceUrl ? [`Source: official page · reviewed ${card.reviewedAt}`] : []),
+          ],
+          musicClipId: musicId, filename: `meme-garden-library-${card.id}`,
+        })}>Export / share card</button>
         <button className="primary" onClick={() => onPost(card)}>Post this card</button>
       </div>
     </article> : <div className="characters-empty"><p>No cards for this filter yet.</p>
@@ -153,6 +169,7 @@ export default function MemeComposer() {
   const [soundOn, setSoundOn] = useState(soundEnabled);
   const [burst, setBurst] = useState(0);
   const [burstKind, setBurstKind] = useState<'confetti' | 'hearts'>('confetti');
+  const [exportPayload, setExportPayload] = useState<ExportPayload | null>(null);
   const celebrate = (kind: 'confetti' | 'hearts') => { setBurstKind(kind); setBurst(b => b + 1); };
   const touch = useRef<number | null>(null);
   const suppressTap = useRef(false);
@@ -202,7 +219,7 @@ export default function MemeComposer() {
   const nav = (currentView: string) => <nav className="bottom-nav" aria-label="Main navigation"><button aria-current={currentView === 'home' ? 'page' : undefined} onClick={() => navigate('home')}>⌂<small>Home</small></button><button aria-current={currentView === 'library' ? 'page' : undefined} onClick={() => navigate('library')}>✿<small>Library</small></button><button className="create-nav" onClick={() => navigate('create')}>＋<small>Create</small></button><button aria-current={currentView === 'characters' ? 'page' : undefined} onClick={() => navigate('characters')}>☺<small>Characters</small></button><button aria-current={currentView === 'mine' ? 'page' : undefined} onClick={() => navigate('mine')}>❀<small>My memes</small></button></nav>;
   return <main className="app">
     {error && <div className="error" role="alert">{error}<button onClick={() => setError('')} aria-label="Dismiss error">×</button></div>}
-    {view === 'templates' ? <><Templates musicPicker={<MusicPicker value={musicId} onChange={setMusicId}/>}  key={remix ? `remix-${remix.templateId}` : 'gallery'} myCharacters={myCharacters} initial={remix} onClose={() => navigate('home')} onDesignNew={() => navigate('characters')} onPost={recipe => perform(() => { addTemplatePost(recipe, 'pop', musicId); setRemix(null); setView('home'); setFilter('all'); setIndex(0); celebrate('confetti'); playStinger('sparkle'); setMusicId(null); })} />{nav('templates')}</> : view === 'characters' ? <><Characters posts={posts} onUse={artifact => { setSelectedCharacter(artifact); setPreset(artifact.recipe.animation as Preset); setView('create'); setStep(0); }} onShowPosts={artifact => { setCharacterFilter({ artifactId: artifact.artifactId, name: artifact.recipe.name }); setFilter('all'); setIndex(0); setView('home'); }} />{nav('characters')}</> : view === 'library' ? <><Library musicId={musicId} setMusicId={setMusicId} onPost={record => perform(() => { addLibraryPost(record.id, 'pop', musicId); setView('home'); setFilter('kpop'); setIndex(0); celebrate('confetti'); playStinger('sparkle'); setMusicId(null); })}/>{nav('library')}</> : view === 'create' ? <section className="wizard"><header><button onClick={() => navigate('home')} aria-label="Close create">×</button><div><small>YOUR LITTLE IDEA</small><h1>Make a meme</h1></div><span>{step + 1} / 4</span></header>
+    {view === 'templates' ? <><Templates musicId={musicId} musicPicker={<MusicPicker value={musicId} onChange={setMusicId}/>}  key={remix ? `remix-${remix.templateId}` : 'gallery'} myCharacters={myCharacters} initial={remix} onClose={() => navigate('home')} onDesignNew={() => navigate('characters')} onPost={recipe => perform(() => { addTemplatePost(recipe, 'pop', musicId); setRemix(null); setView('home'); setFilter('all'); setIndex(0); celebrate('confetti'); playStinger('sparkle'); setMusicId(null); })} />{nav('templates')}</> : view === 'characters' ? <><Characters posts={posts} onUse={artifact => { setSelectedCharacter(artifact); setPreset(artifact.recipe.animation as Preset); setView('create'); setStep(0); }} onShowPosts={artifact => { setCharacterFilter({ artifactId: artifact.artifactId, name: artifact.recipe.name }); setFilter('all'); setIndex(0); setView('home'); }} />{nav('characters')}</> : view === 'library' ? <><Library musicId={musicId} setMusicId={setMusicId} onExport={setExportPayload} onPost={record => perform(() => { addLibraryPost(record.id, 'pop', musicId); setView('home'); setFilter('kpop'); setIndex(0); celebrate('confetti'); playStinger('sparkle'); setMusicId(null); })}/>{nav('library')}</> : view === 'create' ? <section className="wizard"><header><button onClick={() => navigate('home')} aria-label="Close create">×</button><div><small>YOUR LITTLE IDEA</small><h1>Make a meme</h1></div><span>{step + 1} / 4</span></header>
       <div className="wizard-body">
       {step === 0 && <><h2>Start from a template</h2><p>Animated conversations and scenes — cast celebrities, pets or your own characters.</p><button className="primary" onClick={() => { setRemix(null); navigate('templates'); }}>Browse templates</button><h2>Or pick a topic</h2><p>What’s growing today?</p><div className="chips">{topics.map(t => <button key={t.id} aria-pressed={topicId === t.id} onClick={() => changeTopic(t.id)}>{t.label}</button>)}</div></>}
       {step === 1 && <><h2>Build your sentence</h2><div className="chips">{patterns.map((p, i) => <button key={p.id} aria-pressed={patternId === p.id} onClick={() => { setPatternId(p.id); setChoices({}); }}>Idea {i+1}: {p.template.replace(/\{([^}]+)\}/g, '___')}</button>)}</div>{pattern?.slots.map(slot => <div className="slot" key={slot.id}><h3>Choose {label(slot.id).toLowerCase()}</h3><div className="chips">{slot.choices.filter(choice => slot.id !== 'member' || !group || choice.groupId === group).map(choice => <button key={choice.id} aria-pressed={selected[slot.id] === choice.id} onClick={() => setChoices(c => ({ ...c, [slot.id]: choice.id, ...(slot.id === 'group' ? { member: '' } : {}) }))}>{choice.text}</button>)}</div></div>)}</>}
@@ -215,7 +232,14 @@ export default function MemeComposer() {
               }
               setChoices(c => ({ ...c, group: option.groupId!, member: option.id }));
             } }}><Art id={option.id}/>{option.name}</button>)}</div>{matchingArt.length === 0 && <p>No illustrations found.</p>}<h3>Animation</h3><div className="chips">{presets.map(p => <button key={p} aria-pressed={preset === p} onClick={() => setPreset(p)}>{label(p)}</button>)}</div><div className="preview-stage" aria-label="Animation preview"><Scene key={`${preset}-${artId}-${selectedCharacter?.artifactId ?? ''}`} text={preview ?? ''} artId={effectiveArt} preset={preset} paused={paused} character={selectedCharacter ? snapshotCharacter(selectedCharacter) : undefined}/></div></>}
-      {step === 3 && <><h2>Your preview</h2><div className="preview-stage"><Scene key={`${preset}-${artId}-${selectedCharacter?.artifactId ?? ''}`} text={preview ?? ''} artId={effectiveArt} preset={preset} paused={paused} character={selectedCharacter ? snapshotCharacter(selectedCharacter) : undefined}/></div><button className="motion-toggle" onClick={() => setPaused(!paused)}>{paused ? 'Play motion' : 'Pause motion'}</button><MusicPicker value={musicId} onChange={setMusicId}/></>}
+      {step === 3 && <><h2>Your preview</h2><div className="preview-stage"><Scene key={`${preset}-${artId}-${selectedCharacter?.artifactId ?? ''}`} text={preview ?? ''} artId={effectiveArt} preset={preset} paused={paused} character={selectedCharacter ? snapshotCharacter(selectedCharacter) : undefined}/></div><button className="motion-toggle" onClick={() => setPaused(!paused)}>{paused ? 'Play motion' : 'Pause motion'}</button>
+      <button className="motion-toggle" onClick={() => setExportPayload({
+        title: topic.label, subtitle: 'Meme Garden meme', caption: preview ?? '',
+        actors: [selectedCharacter
+          ? { name: selectedCharacter.recipe.name, character: selectedCharacter.recipe }
+          : { name: celebrityArt.find(a => a.id === effectiveArt)?.name ?? label(effectiveArt), artId: effectiveArt }],
+        musicClipId: musicId, filename: 'meme-garden-meme',
+      })}>Export / share preview</button><MusicPicker value={musicId} onChange={setMusicId}/></>}
       </div><footer>{step > 0 && <button onClick={() => setStep(step - 1)}>Back</button>}{step < 3 ? <button className="primary" onClick={() => setStep(step + 1)}>Next</button> : <button className="primary" disabled={!preview} onClick={() => perform(() => { addPost({ version: content.version, topicId, patternId, choices: selected, artId: effectiveArt, ...(selectedCharacter ? { character: snapshotCharacter(selectedCharacter) } : {}) }, preset, musicId); setView('home'); setFilter('all'); setIndex(0); celebrate('confetti'); playStinger('sparkle'); setMusicId(null); })}>Post to garden</button>}</footer></section> : <>
       {current ? <section className="feed-stage" aria-label={`Meme ${Math.min(index + 1, visible.length)} of ${visible.length}`} onTouchStart={e => { suppressTap.current = false; touch.current = (e.target as HTMLElement).closest('.stage-tap') ? e.touches[0].clientY : null; }} onTouchEnd={e => { if (touch.current !== null) { const d = touch.current - e.changedTouches[0].clientY; if (Math.abs(d) > 50) { suppressTap.current = true; move(d > 0 ? 1 : -1); } touch.current = null; } }} onWheel={e => { if (Math.abs(e.deltaY) > 20 && Date.now() - wheel.current > 600) { wheel.current = Date.now(); move(e.deltaY > 0 ? 1 : -1); } }}>
         <div className="stage-tap" onClick={() => { if (suppressTap.current) { suppressTap.current = false; return; }
@@ -231,7 +255,17 @@ export default function MemeComposer() {
             onClick={() => { if (removeArmed !== current.postId) { setRemoveArmed(current.postId); return; }
               setRemoveArmed(null); perform(() => { removeOwnPost(current.postId);
                 setIndex(i => Math.max(0, Math.min(i, visible.length - 2))); }); }}>
-            {removeArmed === current.postId ? '?' : '×'}<small>{removeArmed === current.postId ? 'Sure?' : 'Remove'}</small></button>}<button aria-label="Surprise me" disabled={visible.length < 2} onClick={() => {
+            {removeArmed === current.postId ? '?' : '×'}<small>{removeArmed === current.postId ? 'Sure?' : 'Remove'}</small></button>}<button aria-label="Export or share meme" onClick={() => setExportPayload(current.template
+            ? templateExportPayload(current.template, current.music?.clipId)
+            : {
+              title: current.libraryId ? 'K-pop library card' : label(current.topicId),
+              subtitle: current.seeded ? 'Garden inspiration' : 'Your meme',
+              caption: current.text,
+              actors: [current.character
+                ? { name: current.character.recipe.name, character: current.character.recipe }
+                : { name: celebrityArt.find(a => a.id === current.artId)?.name ?? label(current.artId), artId: current.artId }],
+              musicClipId: current.music?.clipId, filename: 'meme-garden-meme',
+            })}>↗<small>Share</small></button><button aria-label="Surprise me" disabled={visible.length < 2} onClick={() => {
             let next = index; while (next === index) next = Math.floor(Math.random() * visible.length);
             setIndex(next); setReplyOpen(false); playStinger('sparkle'); }}>🎲<small>Shuffle</small></button>
           <button aria-label="Next meme" disabled={index >= visible.length - 1} onClick={() => move(1)}>⌄<small>Next</small></button></div>
@@ -242,5 +276,6 @@ export default function MemeComposer() {
           && <p>All replies used — the garden has spoken! ✿</p>}<div className="chips">{content.replies.filter(r => !current.replies.some(reply => reply.reactionId === r.id)).map(r => <button key={r.id} onClick={() => perform(() => { addReply(current.postId, r.id); setReplyOpen(false); })}>{r.text}</button>)}</div></section></div>}
       {nav(view)}
     </>}
+    <ExportSheet payload={exportPayload} onClose={() => setExportPayload(null)} />
   </main>;
 }

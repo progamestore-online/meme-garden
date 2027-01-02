@@ -11,6 +11,7 @@ import {
 import type { TemplateSort } from './templates';
 import type { CastSnapshot, Template, TemplateRecipe } from './templates';
 import { getLibraryRecord } from './kpopLibrary';
+import { ExportSheet, templateExportPayload } from './exporter';
 
 function CastArt({ cast, animated = false }: { cast: CastSnapshot; animated?: boolean }) {
   return cast.kind === 'own'
@@ -70,13 +71,14 @@ export function TemplateScene({ recipe, paused = false, compact = false }: { rec
 
 type Source = 'celebrity' | 'pet' | 'own';
 const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase();
-export function Templates({ myCharacters, initial, onPost, onDesignNew, onClose, musicPicker }: {
+export function Templates({ myCharacters, initial, onPost, onDesignNew, onClose, musicPicker, musicId }: {
   myCharacters: CharacterArtifact[];
   initial?: TemplateRecipe | null;
   onPost: (recipe: TemplateRecipe) => void;
   onDesignNew: () => void;
   onClose: () => void;
   musicPicker?: ReactNode;
+  musicId?: string | null;
 }) {
   const [category, setCategory] = useState('all');
   const [subcategory, setSubcategory] = useState('all');
@@ -97,6 +99,7 @@ export function Templates({ myCharacters, initial, onPost, onDesignNew, onClose,
   const [group, setGroup] = useState('all');
   const [paused, setPaused] = useState(false);
   const [replay, setReplay] = useState(0);
+  const [exporting, setExporting] = useState(false);
   const groups = useMemo(() => [...new Set(celebrityArt.map(a => a.group))], []);
   const stars = celebrityArt.filter(a =>
     (group === 'all' || a.group === group)
@@ -164,6 +167,7 @@ export function Templates({ myCharacters, initial, onPost, onDesignNew, onClose,
     <div className="template-controls">
       <button onClick={() => setPaused(!paused)}>{paused ? 'Play scene' : 'Pause scene'}</button>
       <button onClick={() => { setReplay(r => r + 1); setPaused(false); }}>Replay</button>
+      <button onClick={() => setExporting(true)}>Export / share scene</button>
     </div>
     <h2>Cast the roles</h2>
     <div className="chips" aria-label="Cast slots">
@@ -225,5 +229,6 @@ export function Templates({ myCharacters, initial, onPost, onDesignNew, onClose,
         try { sessionStorage.removeItem('meme-garden-template-draft'); } catch { /* best effort */ }
         onPost(recipe); }}>Post template meme</button>
     </footer>
+    <ExportSheet payload={exporting ? templateExportPayload(recipe, musicId) : null} onClose={() => setExporting(false)} />
   </section>;
 }

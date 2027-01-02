@@ -176,3 +176,19 @@
 .char-aura{animation:char-aura-float 2.6s ease-in-out infinite alternate}
 @keyframes char-aura-float{from{transform:translateY(2px)}to{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){.char-aura{animation:none}}
+.export-backdrop{z-index:8}
+.export-sheet h2{margin:.2rem 0}
+.export-note{color:#637565;font-size:.9rem}
+.export-music{display:flex;gap:.6rem;align-items:center;background:#fff;border:1px solid #ccdccc;border-radius:.8rem;padding:.8rem;margin:.8rem 0;font-weight:700}
+.export-music input{width:1.4rem;height:1.4rem;accent-color:#3f7a3a}
+.export-options{display:grid;gap:.6rem}
+.export-options button{border:1px solid #ccdccc;background:white;color:#273c32;border-radius:1rem;padding:.9rem 1rem;min-height:56px;font-weight:800;text-align:left;display:grid;gap:.15rem}
+.export-options button small{font-weight:600;opacity:.75}
+.export-options button:disabled{opacity:.55}
+.export-options .primary{text-align:left}
+.export-progress{display:flex;gap:.6rem;align-items:center;margin-top:1rem}
+.export-progress [role=progressbar]{flex:1;height:1rem;background:#e3ecd9;border-radius:2rem;overflow:hidden}
+.export-progress [role=progressbar] span{display:block;height:100%;background:#639466;transition:width .2s}
+.export-progress button{border:1px solid #ccdccc;background:white;color:#344b3b;border-radius:.8rem;padding:.7rem;min-height:44px}
+.export-status{font-weight:700;color:#2c5a2e}
+.export-error{font-weight:700;color:#a33b32}

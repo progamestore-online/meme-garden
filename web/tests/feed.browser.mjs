@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 const browser = await chromium.launch({ headless: true });
 try {
   for (const width of [320, 390, 430]) {
-    const context = await browser.newContext({ viewport: { width, height: 844 }, hasTouch: true, isMobile: true });
+    const context = await browser.newContext({ viewport: { width, height: 844 }, hasTouch: true, isMobile: true, acceptDownloads: true });
     const page = await context.newPage();
     const writes = [];
     page.on('request', r => { if (!['GET', 'HEAD'].includes(r.method())) writes.push(r.url()); });
@@ -207,6 +207,37 @@ try {
     assert.equal(await page.getByLabel('Mute music').count(), 1, 'feed music toggle plays');
     await page.getByLabel('Mute music').tap();
     await page.getByLabel('Remove your meme').tap(); await page.getByLabel('Confirm remove your meme').tap();
+
+    // Export/share: feed image download, template video cancel, library and
+    // character card sheets. All client-side; downloads only, no writes.
+    await page.getByLabel('Export or share meme').tap();
+    assert.equal(await page.getByRole('heading', { name: 'Share this meme' }).count(), 1, 'export sheet opens');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'export sheet no overflow');
+    const [imageDownload] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('button', { name: /Export image/ }).tap(),
+    ]);
+    assert.match(imageDownload.suggestedFilename(), /\.png$/, 'image export downloads PNG');
+    await page.getByLabel('Close export').tap();
+    await page.getByText('Library', { exact: true }).tap();
+    await page.getByRole('button', { name: 'Export / share card' }).tap();
+    assert.equal(await page.getByRole('heading', { name: 'Share this meme' }).count(), 1, 'library export sheet');
+    await page.getByLabel('Close export').tap();
+    await page.getByText('Characters', { exact: true }).tap();
+    await page.locator('.character-menu-button').first().tap();
+    await page.getByRole('button', { name: 'Export / share card' }).tap();
+    assert.equal(await page.getByRole('heading', { name: 'Share this meme' }).count(), 1, 'character export sheet');
+    if (width === 390) {
+      const videoButton = page.getByRole('button', { name: /Export video/ });
+      if (await videoButton.isEnabled()) {
+        await videoButton.tap();
+        await page.getByRole('progressbar', { name: 'Video rendering progress' }).waitFor();
+        await page.getByRole('button', { name: 'Cancel export' }).tap();
+        assert.equal(await page.getByText('Export cancelled.').count(), 1, 'video export cancels');
+      }
+    }
+    await page.getByLabel('Close export').tap();
+    await page.getByText('Home', { exact: true }).tap();
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     assert.deepEqual(writes, []);
     await context.close();

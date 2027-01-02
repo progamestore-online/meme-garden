@@ -11,6 +11,8 @@ import {
 import type { CharacterArtifact, CharacterRecipe } from './characters';
 import { CharacterArt } from './CharacterArt';
 import type { Post } from './localStore';
+import { ExportSheet } from './exporter';
+import type { ExportPayload } from './exporter';
 
 const label = (id: string) => id.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 type Option = { id: string; label: string; swatch?: string };
@@ -64,6 +66,7 @@ export function Characters({ posts, onUse, onShowPosts }: {
   const [menuId, setMenuId] = useState<string | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [namePage, setNamePage] = useState(0);
+  const [exportPayload, setExportPayload] = useState<ExportPayload | null>(null);
   function refresh() {
     try { setCharacters(listCharacters()); setError(''); }
     catch (e) { setCharacters([]); setError(e instanceof Error ? e.message : 'Your characters could not be loaded.'); }
@@ -142,6 +145,13 @@ export function Characters({ posts, onUse, onShowPosts }: {
           {option.label}</button>)}</div></div>)}
       <div className="character-actions">
         <button onClick={() => { setDraft(null); setEditingId(null); }}>Cancel</button>
+        <button onClick={() => setExportPayload({
+          title: draft.name, subtitle: 'My character card',
+          caption: `${draft.name} · ${'★'.repeat(rarity!.stars)} ${rarity!.tier}`,
+          actors: [{ name: draft.name, character: draft }],
+          details: [characterStyleTags(draft).join(' · ')],
+          filename: `meme-garden-${draft.name}`,
+        })}>Export / share card</button>
         <button className="primary" onClick={save}>{editingId ? 'Save changes' : 'Save character'}</button>
       </div>
     </div> : characters === null ? <p role="status">Loading your characters…</p>
@@ -176,6 +186,13 @@ export function Characters({ posts, onUse, onShowPosts }: {
                 onClick={() => { setMenuId(menuId === artifact.artifactId ? null : artifact.artifactId); setConfirmDeleteId(null); }}>•••</button>
               {menuId === artifact.artifactId && <div className="character-menu">
                 <button onClick={() => onUse(artifact)}>Use in meme</button>
+                <button onClick={() => { setMenuId(null); setExportPayload({
+                  title: artifact.recipe.name, subtitle: 'My character card',
+                  caption: `${artifact.recipe.name} · ${'★'.repeat(r.stars)} ${r.tier}`,
+                  actors: [{ name: artifact.recipe.name, character: artifact.recipe }],
+                  details: [characterStyleTags(artifact.recipe).join(' · ')],
+                  filename: `meme-garden-${artifact.recipe.name}`,
+                }); }}>Export / share card</button>
                 <button onClick={() => onShowPosts(artifact)}>View their posts</button>
                 <button onClick={() => openDraft({ ...artifact.recipe, name: randomCharacterName() }, null)}>Copy look</button>
                 <button onClick={() => perform(() => duplicateCharacter(artifact.artifactId))}>Duplicate</button>
@@ -188,5 +205,6 @@ export function Characters({ posts, onUse, onShowPosts }: {
           })}
         </div>
       </>}
+    <ExportSheet payload={exportPayload} onClose={() => setExportPayload(null)} />
   </section>;
 }
