@@ -1,3 +1,4 @@
+import { Icon } from './Icon';
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Art } from './Art';
@@ -411,14 +412,14 @@ export function ExportSheet({ payload, onClose }: { payload: ExportPayload | nul
       </label>}
       <div className="export-options">
         <button className="primary" disabled={!!busy} onClick={() => void run('image')}>
-          🖼 Export image<small>PNG · 1080 × 1920</small></button>
+          <Icon name="image" size={20} /> Export image<small>PNG · 1080 × 1920</small></button>
         <button className="primary" disabled={!!busy || !mime} onClick={() => void run('video')}>
-          🎬 Export video<small>{mime
+          <Icon name="film" size={20} /> Export video<small>{mime
             ? `${videoExtension(mime).toUpperCase()} · animated${clip && includeMusic ? ' with music' : ''} · ${Math.round(exportDurationMs(payload) / 1000)}s`
             : 'Not supported in this browser — use image'}</small></button>
         <button disabled={!!busy} onClick={() => void copyExportLink().then(ok =>
           setStatus(ok ? 'Link copied! ✿' : 'Copy failed — the address bar link works too.'))}>
-          🔗 Copy link<small>Meme Garden app link</small></button>
+          <Icon name="link" size={20} /> Copy link<small>Meme Garden app link</small></button>
       </div>
       {busy === 'video' && <div className="export-progress">
         <div role="progressbar" aria-label="Video rendering progress"

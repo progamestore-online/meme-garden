@@ -1,3 +1,4 @@
+import { Icon } from './Icon';
 import { useEffect, useState } from 'react';
 import { musicCatalogue, playMusic, stopMusic } from './music';
 
@@ -31,7 +32,7 @@ export function MusicPicker({ value, onChange }: { value: string | null; onChang
     <button type="button" className="music-toggle" aria-expanded={open}
       aria-label={`Background music: ${selected ? selected.title : 'none selected'}. ${open ? 'Hide' : 'Choose'} music`}
       onClick={() => setOpen(o => !o)}>
-      <span>♪ Background music</span>
+      <span><Icon name="music" size={18} /> Background music</span>
       <strong>{selected ? selected.title : 'No music'}</strong>
       <span aria-hidden="true">{open ? '▴' : '▾'}</span>
     </button>
@@ -55,7 +56,7 @@ export function MusicPicker({ value, onChange }: { value: string | null; onChang
           <button type="button" className="music-preview"
             aria-label={`${previewing === clip.id ? 'Stop preview of' : 'Preview'} ${clip.title}`}
             aria-pressed={previewing === clip.id} onClick={() => preview(clip.id)}>
-            {previewing === clip.id ? '■' : '▶'}
+            <Icon name={previewing === clip.id ? 'pause' : 'play'} size={18} />
           </button>
         </span>)}
       </div>

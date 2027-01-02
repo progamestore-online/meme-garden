@@ -1,3 +1,4 @@
+import { Icon } from './Icon';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Art } from './Art';
@@ -40,7 +41,7 @@ export function QuizScene({ record, paused = false, onAnswered }: {
     <div className="scene-bg" />
     <div className="scene-sparkles" aria-hidden="true">✦ ✧ ✺ ✦ ✧</div>
     <div className="scene-art quiz-art"><Art id={record.artId} /></div>
-    <p className="quiz-kind">❓ Quiz · {groupName(record.groupId)} · tap an answer, earn 🪙</p>
+    <p className="quiz-kind"><Icon name="quiz" size={16} /> Quiz · {groupName(record.groupId)} · tap an answer, earn coins</p>
     <h2 className="scene-caption quiz-question">{record.question}</h2>
     {result?.correct && <div className="quiz-confetti" key={result.earned} aria-hidden="true">
       {Array.from({ length: 20 }, (_, i) => <span key={i} style={{
@@ -95,12 +96,12 @@ export function WalletSheet({ wallet, onClose, onChange }: {
   return <div className="sheet-backdrop wallet-backdrop" onClick={onClose}>
     <section className="sheet wallet-sheet" role="dialog" aria-modal="true" aria-label="Quiz wallet"
       onClick={e => e.stopPropagation()}>
-      <header><h2>🪙 Quiz wallet</h2>
+      <header><h2><Icon name="coin" /> Quiz wallet</h2>
         <button onClick={onClose} aria-label="Close wallet">×</button></header>
       <div className="wallet-stats">
-        <div><strong>{wallet.balance} 🪙</strong><small>balance</small></div>
+        <div><strong>{wallet.balance}</strong><small>balance</small></div>
         <div><strong>Level {level.level}</strong><small>{level.toNext} to next level</small></div>
-        <div><strong>🔥 {wallet.dayStreak}</strong><small>day streak</small></div>
+        <div><strong><Icon name="flame" size={18} /> {wallet.dayStreak}</strong><small>day streak</small></div>
         <div><strong>{wallet.correctCount}</strong><small>correct · combo ×{wallet.combo}</small></div>
       </div>
       <div className="wallet-level" role="progressbar" aria-label={`Level ${level.level} progress`}
@@ -164,9 +165,9 @@ export function QuizComposer({ musicPicker, onPost }: {
   const list = fresh.length ? fresh : pool;
   const record = list.length ? list[offset % list.length] : undefined;
   return <div className="quiz-composer">
-    <h2>❓ Make a quiz post</h2>
+    <h2><Icon name="quiz" /> Make a quiz post</h2>
     <p>Pick a group — we auto-pick a sourced question. Friends (you!) tap an
-      answer in the feed and earn coins. Balance: {wallet.balance} 🪙</p>
+      answer in the feed and earn coins. Balance: {wallet.balance} coins</p>
     <div className="chips chip-rail" aria-label="Quiz group">
       <button aria-pressed={groupId === 'all'} onClick={() => { setGroupId('all'); setOffset(0); }}>All groups</button>
       {libraryGroups.map(id => <button key={id} aria-pressed={groupId === id}
@@ -180,7 +181,7 @@ export function QuizComposer({ musicPicker, onPost }: {
           <small>{record.choices?.join(' · ')}</small></div>
       </div>
       <div className="quiz-composer-actions">
-        <button onClick={() => setOffset(o => o + 1)}>🎲 Another question</button>
+        <button onClick={() => setOffset(o => o + 1)}><Icon name="dice" size={18} /> Another question</button>
         <button className="primary" onClick={() => onPost(record)}>Post quiz to garden</button>
       </div>
     </> : <p>No quiz questions for this group yet.</p>}

@@ -76,12 +76,12 @@ describe('template casting and posts', () => {
   });
   it('preserves legacy seeded posts alongside template posts', () => {
     const before = getPosts();
-    expect(before).toHaveLength(61);
+    expect(before).toHaveLength(67);
     const t = getTemplate('pet-chat')!;
     addTemplatePost(makeTemplateRecipe(t, defaultCast(t), defaultLines(t)));
     const after = getPosts();
-    expect(after).toHaveLength(62);
-    expect(after.filter(p => p.seeded)).toHaveLength(61);
+    expect(after).toHaveLength(68);
+    expect(after.filter(p => p.seeded)).toHaveLength(67);
   });
   it('remix reopens the same scene with its cast and lines', () => {
     const t = getTemplate('fan-meet')!;

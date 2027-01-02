@@ -1,3 +1,4 @@
+import { Icon } from './Icon';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Art } from './Art';
@@ -123,7 +124,7 @@ export function Templates({ myCharacters, initial, onPost, onDesignNew, onClose,
         <div><small>ANIMATED SCENES • CAST YOUR FAVOURITES</small><h1>Templates</h1></div></header>
       <p className="templates-intro">Pick a scene, cast your favourites, post.</p>
       <div className="template-badge-shop" aria-label="Template badges">
-        <span>🪙 {wallet.balance}</span>
+        <span><Icon name="coin" size={18} /> {wallet.balance}</span>
         {['template-badge-star', 'template-badge-crown'].map(id => {
           const item = getUnlockable(id)!;
           const owned = wallet.unlocks.includes(id);
@@ -173,7 +174,7 @@ export function Templates({ myCharacters, initial, onPost, onDesignNew, onClose,
             <div className="template-card-preview"><TemplateScene recipe={preview} compact />
               {wallet.equipped['template-badge'] && <span className="template-badge owned-badge">{wallet.equipped['template-badge'] === 'template-badge-crown' ? '👑' : '⭐'}</span>}
               {t.isNew && <span className="template-badge new">NEW</span>}
-              {t.featured && <span className="template-badge hot">🔥 Hot</span>}
+              {t.featured && <span className="template-badge hot"><Icon name="flame" size={14} /> Hot</span>}
             </div>
             <h2>{t.title}</h2><p>{t.category} · {t.subcategory} · {t.slots.length} cast · {t.steps.length} beats</p>
             <button className="primary" onClick={() => open(t)}>Use template</button>

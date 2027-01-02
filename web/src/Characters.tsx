@@ -1,3 +1,4 @@
+import { Icon } from './Icon';
 import { useEffect, useState } from 'react';
 import {
   characterAccessories, characterAnimations, characterAuras, characterBlush, characterEars,
@@ -127,7 +128,7 @@ export function Characters({ posts, onUse, onShowPosts }: {
       <div className="designer-panel">
       <div className="designer-tools">
         <button onClick={() => change({ ...defaultCharacterRecipe, name: draft.name })}>Reset</button>
-        <button onClick={() => change({ ...draft, name: randomCharacterName() })}>🎲 New name</button>
+        <button onClick={() => change({ ...draft, name: randomCharacterName() })}><Icon name="dice" size={18} /> New name</button>
         <button onClick={() => setExportPayload({
           title: draft.name, subtitle: 'My character card',
           caption: `${draft.name} · ${'★'.repeat(rarity!.stars)} ${rarity!.tier}`,
@@ -181,16 +182,16 @@ export function Characters({ posts, onUse, onShowPosts }: {
     </div> : characters === null ? <p role="status">Loading your characters…</p>
       : characters.length === 0 ? <div className="characters-empty">
           <p>No characters yet. Create one and reuse it in your memes again and again.</p>
-          <button className="primary" onClick={startCreate}>＋ Create your first character</button>
+          <button className="primary" onClick={startCreate}>Create your first character</button>
         </div>
       : <>
         <div className="chips sort-chips chip-rail" aria-label="Sort characters">
-          {([['all', 'All'], ['favourites', '★ Favourites'], ['recent', 'Recent']] as const).map(([id, text]) =>
+          {([['all', 'All'], ['favourites', 'Favourites'], ['recent', 'Recent']] as const).map(([id, text]) =>
             <button key={id} aria-pressed={sort === id} onClick={() => setSort(id)}>{text}</button>)}
         </div>
-        {visible.length === 0 && <p>No favourite characters yet. Tap ☆ on a character to favourite it.</p>}
+        {visible.length === 0 && <p>No favourite characters yet. Tap the star on a character to favourite it.</p>}
         <div className="character-grid">
-          <button className="character-card create-card" onClick={startCreate}><span aria-hidden="true">＋</span><strong>New character</strong></button>
+          <button className="character-card create-card" onClick={startCreate}><span aria-hidden="true"><Icon name="plus" size={30} /></span><strong>New character</strong></button>
           {visible.map(artifact => {
             const postCount = posts.filter(p => p.character?.artifactId === artifact.artifactId
               || Object.values(p.template?.cast ?? {}).some(c => c.kind === 'own' && c.character.artifactId === artifact.artifactId)).length;
@@ -204,7 +205,7 @@ export function Characters({ posts, onUse, onShowPosts }: {
               </button>
               <button className="character-fav" aria-label={`${artifact.favourite ? 'Unfavourite' : 'Favourite'} ${artifact.recipe.name}`}
                 aria-pressed={!!artifact.favourite}
-                onClick={() => perform(() => toggleFavouriteCharacter(artifact.artifactId))}>{artifact.favourite ? '★' : '☆'}</button>
+                onClick={() => perform(() => toggleFavouriteCharacter(artifact.artifactId))}><Icon name="star" filled={!!artifact.favourite} /></button>
               <button className="character-menu-button" aria-label={`More actions for ${artifact.recipe.name}`}
                 aria-expanded={menuId === artifact.artifactId}
                 onClick={() => { setMenuId(menuId === artifact.artifactId ? null : artifact.artifactId); setConfirmDeleteId(null); }}>•••</button>

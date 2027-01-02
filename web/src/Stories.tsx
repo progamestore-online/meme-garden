@@ -115,7 +115,7 @@ export function StoryComposer({ myCharacters, musicPicker, onPost, onBack }: {
     }));
   return <section className="story-composer" aria-label="Story post">
     <header><button className="back-button" onClick={onBack} aria-label="Back to Create">‹ Create</button>
-      <h1>📖 Story post</h1></header>
+      <h1>Story post</h1></header>
     <p>Pick a funny anecdote, cast it, add music. Beats auto-play in the feed.</p>
     <div className="chips chip-rail" aria-label="Story scripts">
       {storyScripts.map(s => <button key={s.id} aria-pressed={script.id === s.id} onClick={() => pick(s)}>
