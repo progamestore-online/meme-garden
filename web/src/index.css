@@ -125,3 +125,31 @@
 .music-preview{flex:0 0 48px;border:1px solid #ccdccc;background:white;color:#344b3b;border-radius:.8rem;min-height:56px;font-size:1rem}
 .music-preview[aria-pressed=true]{background:#ffe783;border-color:#c9a227}
 @media(max-width:360px){.music-grid{grid-template-columns:1fr}}
+
+/* Template selectors + badges */
+.template-selectors{display:flex;gap:.6rem;align-items:end;margin:.6rem 0}
+.template-search{flex:1}
+.template-sort select{border:1px solid #ccdccc;border-radius:.8rem;padding:.65rem;background:white;color:#273c32;min-height:44px}
+.selector-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.3rem;scrollbar-width:none}
+.selector-chips button{white-space:nowrap;flex:0 0 auto}
+.template-count{color:#637565;font-weight:700;margin:.4rem 0}
+.template-card-preview{position:relative}
+.template-badge{position:absolute;z-index:3;top:.45rem;left:.45rem;background:#ffe783;color:#5c4a00;border-radius:2rem;padding:.15rem .55rem;font-size:.65rem;font-weight:900}
+.template-badge.hot{left:auto;right:.45rem;background:#ff9eb2;color:#5c1224}
+.chips button:disabled{opacity:.38}
+/* Excitement: bursts, daily, combo, progress, trending */
+.burst{position:absolute;z-index:6;inset:0;display:grid;place-items:center;pointer-events:none;overflow:hidden}
+.burst span{position:absolute;font-size:1.5rem;animation:burst-fly .95s ease-out forwards;text-shadow:0 2px 8px #0006}
+@keyframes burst-fly{0%{transform:translate(0,0) scale(.4);opacity:0}18%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.25) rotate(160deg);opacity:0}}
+.library-card{position:relative;overflow:hidden}
+.combo-meter{color:#c2512f;animation:pop .45s ease;display:inline-block}
+.library-progress{display:flex;align-items:center;gap:.6rem;margin:.5rem 0;color:#637565;font-weight:700}
+.progress-ring{width:2.6rem;height:2.6rem;transform:rotate(-90deg)}
+.progress-ring circle{fill:none;stroke-width:3.4}
+.ring-bg{stroke:#dbe4d2}.ring-fg{stroke:#639466;stroke-linecap:round;transition:stroke-dasharray .5s ease}
+.daily-card{display:grid;gap:.25rem;background:linear-gradient(135deg,#fff6d9,#ffe3ee);border:1px solid #ecd9a8;border-radius:1rem;padding:.8rem;margin:.6rem 0;color:#4a3b20}
+.daily-card button{justify-self:start;background:#b6e39e;color:#183a29;border:0;border-radius:.8rem;padding:.6rem .9rem;font-weight:800;min-height:44px}
+.hot-badge{color:#ffb3c2}
+.empty{display:grid;gap:.8rem;justify-items:center}
+.template-footer{position:sticky;bottom:0;background:#f6f8ed;padding:.7rem 0 calc(.7rem + env(safe-area-inset-bottom));z-index:2}
+@media(max-height:500px){.post-meta{right:13rem}.scene-caption{max-height:34%;overflow:hidden}.character-preview .art{width:6rem;height:6rem}.template-fictional{display:none}}

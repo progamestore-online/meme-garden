@@ -46,18 +46,20 @@ export function isCorrect(record: LibraryRecord, choiceIndex: number): boolean {
 
 // Local-only quiz score history.
 const SCORE_KEY = 'meme-garden-library-score-v1';
-export type LibraryScore = { answered: number; correct: number; seen: string[] };
+export type LibraryScore = { answered: number; correct: number; seen: string[]; choices: Record<string, number> };
 export function getLibraryScore(): LibraryScore {
   try {
     const raw = localStorage.getItem(SCORE_KEY);
-    if (!raw) return { answered: 0, correct: 0, seen: [] };
+    if (!raw) return { answered: 0, correct: 0, seen: [], choices: {} };
     const parsed = JSON.parse(raw) as Partial<LibraryScore>;
     return {
       answered: typeof parsed.answered === 'number' ? parsed.answered : 0,
       correct: typeof parsed.correct === 'number' ? parsed.correct : 0,
       seen: Array.isArray(parsed.seen) ? parsed.seen.filter((id): id is string => typeof id === 'string') : [],
+      choices: parsed.choices && typeof parsed.choices === 'object' && !Array.isArray(parsed.choices)
+        ? Object.fromEntries(Object.entries(parsed.choices).filter(([, v]) => typeof v === 'number')) : {},
     };
-  } catch { return { answered: 0, correct: 0, seen: [] }; }
+  } catch { return { answered: 0, correct: 0, seen: [], choices: {} }; }
 }
 export function recordLibraryAnswer(record: LibraryRecord, choiceIndex: number): LibraryScore {
   const score = getLibraryScore();
@@ -65,7 +67,10 @@ export function recordLibraryAnswer(record: LibraryRecord, choiceIndex: number):
     score.answered += 1;
     if (isCorrect(record, choiceIndex)) score.correct += 1;
     score.seen = [...score.seen, record.id].slice(-500);
+    score.choices = { ...score.choices, [record.id]: choiceIndex };
     try { localStorage.setItem(SCORE_KEY, JSON.stringify(score)); } catch { /* score is best-effort local state */ }
   }
   return score;
 }
+
+export const getLibraryChoice = (id: string): number | null => getLibraryScore().choices[id] ?? null;

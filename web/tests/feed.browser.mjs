@@ -62,7 +62,7 @@ try {
     await page.getByRole('button', { name: 'Post to garden' }).tap();
     assert.equal(await page.getByText('✿ Your meme').count(), 1);
     assert.equal(await page.locator('.preset-spotlight').count(), 1);
-    await page.getByLabel('Remove your meme').tap();
+    await page.getByLabel('Remove your meme').tap(); await page.getByLabel('Confirm remove your meme').tap();
     assert.equal(await page.getByText('✿ Your meme').count(), 0);
     await page.getByText('Create', { exact: true }).tap();
     await page.getByRole('button', { name: 'Next', exact: true }).tap();
@@ -77,7 +77,7 @@ try {
     await page.getByRole('button', { name: 'Post to garden' }).tap();
     await page.reload();
     assert.match(await page.locator('.scene-caption').innerText(), /FELIX.*Stray\s*Kids/);
-    await page.getByLabel('Remove your meme').tap();
+    await page.getByLabel('Remove your meme').tap(); await page.getByLabel('Confirm remove your meme').tap();
     // Character library (#5): create two, use one in a post, delete the
     // artifact and confirm the post snapshot still renders.
     await page.getByText('Characters', { exact: true }).tap();
@@ -109,14 +109,22 @@ try {
     assert.equal(await page.locator('.character-card .character-open').count(), 1, 'artifact deleted');
     await page.getByText('Home', { exact: true }).tap();
     assert.equal(await page.locator('.feed-stage .character-art').count(), 1, 'post snapshot survives delete');
-    await page.getByLabel('Remove your meme').tap();
+    await page.getByLabel('Remove your meme').tap(); await page.getByLabel('Confirm remove your meme').tap();
     // Templates: gallery, casting from celebrity + own character, lines,
     // preview pause, post, feed playback and remix.
     await page.getByText('Create', { exact: true }).tap();
     await page.getByRole('button', { name: 'Browse templates' }).tap();
-    assert.ok(await page.locator('.template-card').count() >= 8, 'template gallery');
-    await page.getByRole('button', { name: 'Chat', exact: true }).tap();
-    assert.equal(await page.locator('.template-card').count(), 2, 'category filter');
+    assert.ok(await page.locator('.template-card').count() >= 20, 'template gallery 20+');
+    await page.getByLabel('Search templates').fill('birthday');
+    assert.equal(await page.locator('.template-card').count(), 1, 'template search');
+    await page.getByLabel('Search templates').fill('');
+    await page.getByLabel('Sort templates').selectOption('az');
+    assert.match(await page.locator('.template-card h2').first().innerText(), /Award Win/, 'A-Z sort');
+    await page.getByLabel('Sort templates').selectOption('featured');
+    await page.getByRole('button', { name: /^Conversations \(4\)$/ }).tap();
+    assert.equal(await page.locator('.template-card').count(), 4, 'category filter');
+    await page.getByRole('button', { name: 'Group chat', exact: true }).tap();
+    assert.equal(await page.locator('.template-card').count(), 1, 'subcategory filter');
     await page.locator('.template-card').filter({ hasText: 'Group Chat Chaos' }).getByRole('button', { name: 'Use template' }).tap();
     await page.getByLabel('Search celebrities').fill('Lisa');
     await page.locator('.template-cast-choices').getByRole('button', { name: /Lisa/ }).first().tap();
@@ -136,7 +144,20 @@ try {
     assert.equal(await page.getByText('Group Chat Chaos').count() >= 1, true, 'remix reopens scene');
     await page.getByLabel('Back to templates').tap();
     await page.getByLabel('Close templates').tap();
-    await page.getByLabel('Remove your meme').tap();
+    await page.getByLabel('Remove your meme').tap(); await page.getByLabel('Confirm remove your meme').tap();
+
+    // Excitement: shuffle jumps, daily challenge plays.
+    await page.getByLabel('Surprise me').tap();
+    assert.equal(await page.locator('.feed-stage').count(), 1, 'shuffle keeps feed');
+    await page.getByText('Library', { exact: true }).tap();
+    assert.equal(await page.getByText("Today's challenge").count(), 1, 'daily challenge card');
+    const dailyButton = page.getByRole('button', { name: "Play today's quiz" });
+    if (await dailyButton.count()) {
+      await dailyButton.tap();
+      await page.locator('.library-choices button').first().tap();
+      assert.equal(await page.locator('.library-reveal').count(), 1, 'daily quiz answers');
+    }
+    await page.getByText('Home', { exact: true }).tap();
 
     // Music selection regression: every entry point must be tappable and show selection.
     await page.getByText('Library', { exact: true }).tap();
@@ -166,7 +187,7 @@ try {
     await page.getByLabel('Play music').tap();
     assert.equal(await page.getByLabel('Mute music').count(), 1, 'feed music toggle plays');
     await page.getByLabel('Mute music').tap();
-    await page.getByLabel('Remove your meme').tap();
+    await page.getByLabel('Remove your meme').tap(); await page.getByLabel('Confirm remove your meme').tap();
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     assert.deepEqual(writes, []);
     await context.close();

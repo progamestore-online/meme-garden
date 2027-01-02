@@ -51,6 +51,7 @@ export const clipDurationSeconds = (c: MusicClip) => (c.bars * 4 * 60) / c.bpm;
 
 // --- Player: synthesized loop playback, started only from a user gesture. ---
 let ctx: AudioContext | null = null;
+let master: GainNode | null = null;
 let timer: number | null = null;
 let currentId: string | null = null;
 export const playingClipId = () => currentId;
@@ -60,7 +61,7 @@ function note(freq: number, time: number, dur: number, wave: OscillatorType, gai
   osc.type = wave; osc.frequency.value = freq;
   gain.gain.setValueAtTime(gainValue, time);
   gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
-  osc.connect(gain).connect(ctx.destination);
+  osc.connect(gain).connect(master ?? ctx.destination);
   osc.start(time); osc.stop(time + dur + 0.02);
 }
 function drum(kind: string, time: number) {
@@ -75,6 +76,7 @@ export function playMusic(clipId: string): boolean {
   if (!found || !AudioCtor) return false;
   stopMusic();
   ctx ??= new AudioCtor();
+  master = ctx.createGain(); master.gain.value = 1; master.connect(ctx.destination);
   // iOS Safari starts the context suspended; resume inside the tap gesture.
   if (ctx.state === 'suspended') void ctx.resume();
   currentId = found.id;
@@ -88,6 +90,8 @@ export function playMusic(clipId: string): boolean {
   scheduleBar(next); next += step * found.melody.length;
   timer = window.setInterval(() => {
     if (!ctx) return;
+    // After backgrounding/sleep, skip missed bars instead of bursting them.
+    if (next < ctx.currentTime) next = ctx.currentTime + 0.06;
     while (next < ctx.currentTime + 0.4) { scheduleBar(next); next += step * found.melody.length; }
   }, 200);
   return true;
@@ -95,4 +99,7 @@ export function playMusic(clipId: string): boolean {
 export function stopMusic(): void {
   if (timer !== null) window.clearInterval(timer);
   timer = null; currentId = null;
+  // Disconnecting the master gain silences notes already scheduled ahead,
+  // so muting is instant instead of trailing off for a bar.
+  if (master) { try { master.disconnect(); } catch { /* already gone */ } master = null; }
 }

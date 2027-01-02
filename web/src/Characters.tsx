@@ -45,7 +45,10 @@ export function Characters({ posts, onUse, onShowPosts }: {
     setEditingId(null);
     setDraft({ ...defaultCharacterRecipe, name: characterNames[Math.floor(Math.random() * characterNames.length)] });
   }
-  function startEdit(artifact: CharacterArtifact) { setEditingId(artifact.artifactId); setDraft({ ...artifact.recipe }); setMenuId(null); }
+  function startEdit(artifact: CharacterArtifact) {
+    setEditingId(artifact.artifactId); setDraft({ ...artifact.recipe }); setMenuId(null);
+    setNamePage(Math.max(0, Math.floor(characterNames.indexOf(artifact.recipe.name) / 8)));
+  }
   function save() {
     if (!draft) return;
     perform(() => {
@@ -80,7 +83,8 @@ export function Characters({ posts, onUse, onShowPosts }: {
         <div className="character-grid">
           <button className="character-card create-card" onClick={startCreate}><span aria-hidden="true">＋</span><strong>New character</strong></button>
           {characters.map(artifact => {
-            const postCount = posts.filter(p => p.character?.artifactId === artifact.artifactId).length;
+            const postCount = posts.filter(p => p.character?.artifactId === artifact.artifactId
+              || Object.values(p.template?.cast ?? {}).some(c => c.kind === 'own' && c.character.artifactId === artifact.artifactId)).length;
             return <article className="character-card" key={artifact.artifactId}>
               <button className="character-open" onClick={() => startEdit(artifact)} aria-label={`Edit ${artifact.recipe.name}`}>
                 <CharacterArt recipe={artifact.recipe} /><strong>{artifact.recipe.name}</strong>
