@@ -6,7 +6,7 @@ import { musicCatalogue, playMusic, stopMusic } from './music';
 export function MusicPicker({ value, onChange }: { value: string | null; onChange: (clipId: string | null) => void }) {
   const [previewing, setPreviewing] = useState<string | null>(null);
   const [mood, setMood] = useState<string>('all');
-  const moods = ['all', 'k-pop', 'dance', 'cute', 'chill', 'romantic', 'funny', 'epic'];
+  const moods = ['all', 'k-pop', 'aggressive', 'dance', 'cute', 'chill', 'romantic', 'funny', 'epic'];
   const shown = mood === 'all' ? musicCatalogue : musicCatalogue.filter(c => c.moods.includes(mood));
   useEffect(() => () => stopMusic(), []);
   function preview(id: string) {

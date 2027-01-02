@@ -5,7 +5,7 @@ describe('PGS Music Library seed catalogue', () => {
     expect(musicCatalogue.length).toBeGreaterThanOrEqual(8);
     expect(new Set(musicCatalogue.map(c => c.id)).size).toBe(musicCatalogue.length);
     const moods = new Set(musicCatalogue.flatMap(c => c.moods));
-    for (const m of ['k-pop','cute','chill','dramatic','quiz','romantic','funny','epic']) expect(moods.has(m)).toBe(true);
+    for (const m of ['k-pop','aggressive','cute','chill','dramatic','quiz','romantic','funny','epic']) expect(moods.has(m)).toBe(true);
   });
   it('every clip is a well-formed loop with licence and credit', () => {
     for (const c of musicCatalogue) {
@@ -17,16 +17,18 @@ describe('PGS Music Library seed catalogue', () => {
       expect(clipDurationSeconds(c)).toBeLessThan(20);
     }
   });
-  it('includes the six rendered K-pop tracks streaming from the platform library', () => {
+  it('includes the eleven rendered K-pop tracks streaming from the platform library', () => {
     const streamed = musicCatalogue.filter(c => c.streamUrl);
     expect(streamed.map(c => c.id)).toEqual([
       'kpop-soda-pop-heart', 'kpop-neon-crown', 'kpop-moonlight-drive',
       'kpop-mirrorball-funk', 'kpop-paper-stars', 'kpop-diamond-mode',
+      'kpop-venom-heels', 'kpop-blackout-drill', 'kpop-bassline-riot',
+      'kpop-midnight-overdrive', 'kpop-chrome-rebellion',
     ]);
     for (const c of streamed) {
       expect(c.streamUrl).toBe(`https://mcp.progamestore.online/v1/music/clips/${c.id}.opus`);
       expect(c.moods).toContain('k-pop');
-      expect(c.source).toBe('pgs-music-library-kpop-v2');
+      expect(['pgs-music-library-kpop-v2','pgs-music-library-kpop-v3']).toContain(c.source);
     }
     // Legacy seed IDs keep working for existing posts.
     expect(getMusicClip('kpop-sparkle-beat')?.streamUrl).toBeUndefined();

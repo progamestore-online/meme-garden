@@ -24,7 +24,7 @@ export interface MusicClip {
    * the synth recipe below is the offline/pre-deploy fallback. */
   streamUrl?: string;
 }
-const clip = (c: Omit<MusicClip, 'licence' | 'credit' | 'source'>): MusicClip => ({
+const clip = (c: Omit<MusicClip, 'licence' | 'credit' | 'source'> & { source?: string }): MusicClip => ({
   source: c.streamUrl ? 'pgs-music-library-kpop-v2' : 'pgs-music-library-seed-v1',
   ...c,
   licence: 'Original work for ProGameStore — free for all PGS games',
@@ -65,6 +65,21 @@ export const musicCatalogue: MusicClip[] = [
   clip({ id: 'kpop-diamond-mode', title: 'Diamond Mode', moods: ['k-pop', 'trap', 'hip-hop', 'girl-crush', 'dance'], bpm: 140, bars: 2, wave: 'sawtooth',
     melody: [74,74,77,0,76,74,72,0,70,74,77,0,76,0,74,0], bass: [38,0,0,38,0,0,41,0,34,0,0,34,0,0,37,0], drums: 'k.h.s.h.k.h.s.hh',
     streamUrl: 'https://mcp.progamestore.online/v1/music/clips/kpop-diamond-mode.opus' }),
+  clip({ id: 'kpop-venom-heels', title: 'Venom Heels', moods: ['k-pop', 'aggressive', 'hard', 'girl-crush', 'edm', 'comeback', 'dance'], bpm: 130, bars: 2, wave: 'sawtooth',
+    melody: [78, 78, 81, 80, 78, 76, 74, 0, 74, 78, 81, 0, 83, 81, 80, 0], bass: [42, 0, 42, 0, 38, 0, 38, 0, 40, 0, 40, 0, 37, 0, 37, 0], drums: 'khskhskhskhskhsk', source: 'pgs-music-library-kpop-v3',
+    streamUrl: 'https://mcp.progamestore.online/v1/music/clips/kpop-venom-heels.opus' }),
+  clip({ id: 'kpop-blackout-drill', title: 'Blackout Drill', moods: ['k-pop', 'aggressive', 'hard', 'trap', 'drill', 'hip-hop', 'girl-crush'], bpm: 142, bars: 2, wave: 'sawtooth',
+    melody: [74, 72, 74, 0, 77, 76, 74, 0, 70, 72, 74, 0, 72, 0, 69, 0], bass: [38, 0, 0, 41, 0, 0, 38, 0, 34, 0, 0, 37, 0, 0, 33, 0], drums: 'k.h.h.h.s.h.h.hh', source: 'pgs-music-library-kpop-v3',
+    streamUrl: 'https://mcp.progamestore.online/v1/music/clips/kpop-blackout-drill.opus' }),
+  clip({ id: 'kpop-bassline-riot', title: 'Bassline Riot', moods: ['k-pop', 'aggressive', 'hard', 'dubstep', 'edm', 'drop', 'dance'], bpm: 140, bars: 2, wave: 'sawtooth',
+    melody: [79, 77, 75, 0, 74, 75, 77, 0, 79, 82, 81, 0, 79, 77, 75, 0], bass: [43, 0, 0, 0, 39, 0, 0, 0, 41, 0, 0, 0, 38, 0, 0, 0], drums: 'k.h.h.h.s.h.k.hh', source: 'pgs-music-library-kpop-v3',
+    streamUrl: 'https://mcp.progamestore.online/v1/music/clips/kpop-bassline-riot.opus' }),
+  clip({ id: 'kpop-midnight-overdrive', title: 'Midnight Overdrive', moods: ['k-pop', 'aggressive', 'hard', 'dnb', 'drum-and-bass', 'dance', 'comeback'], bpm: 174, bars: 2, wave: 'sawtooth',
+    melody: [81, 79, 76, 0, 74, 76, 79, 0, 81, 84, 83, 0, 81, 79, 76, 0], bass: [33, 0, 33, 0, 29, 0, 29, 0, 31, 0, 31, 0, 28, 0, 28, 0], drums: 'khshkhshkhshkhsh', source: 'pgs-music-library-kpop-v3',
+    streamUrl: 'https://mcp.progamestore.online/v1/music/clips/kpop-midnight-overdrive.opus' }),
+  clip({ id: 'kpop-chrome-rebellion', title: 'Chrome Rebellion', moods: ['k-pop', 'aggressive', 'hard', 'rock', 'guitar', 'comeback', 'dance'], bpm: 150, bars: 2, wave: 'sawtooth',
+    melody: [76, 79, 83, 0, 81, 79, 76, 0, 74, 76, 79, 0, 78, 76, 74, 0], bass: [40, 40, 40, 40, 36, 36, 36, 36, 38, 38, 38, 38, 35, 35, 35, 35], drums: 'khskhskhskhskhsk', source: 'pgs-music-library-kpop-v3',
+    streamUrl: 'https://mcp.progamestore.online/v1/music/clips/kpop-chrome-rebellion.opus' }),
 ];
 export const getMusicClip = (id: unknown): MusicClip | null =>
   typeof id === 'string' ? musicCatalogue.find(c => c.id === id) ?? null : null;
