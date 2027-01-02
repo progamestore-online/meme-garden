@@ -12,7 +12,8 @@ import {
 import type { TemplateSort } from './templates';
 import type { CastSnapshot, Template, TemplateRecipe } from './templates';
 import { getLibraryRecord } from './kpopLibrary';
-import { ExportSheet, templateExportPayload } from './exporter';
+import { ExportSheet } from './ExportSheetLazy';
+import { templateExportPayload } from './templates';
 import { useArtContrast } from './contrast';
 import { buyUnlock, equipUnlock, getUnlockable, getWallet } from './rewards';
 

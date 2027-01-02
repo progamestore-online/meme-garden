@@ -885,3 +885,5 @@ img,svg{max-width:100%}
 .template-bubble p,.template-bubble span{color:#eef4ea}
 .sheet{max-height:88dvh}
 .comments-sheet .comment-list{overflow-y:auto}
+
+.lazy-loading{display:grid;place-items:center;min-height:60dvh;color:var(--muted,#9fb3c8);background:#0d141d}

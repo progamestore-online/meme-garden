@@ -4,8 +4,6 @@ import { createRoot } from 'react-dom/client';
 import { Art } from './Art';
 import { CharacterArt } from './CharacterArt';
 import type { CharacterRecipe } from './characters';
-import { castName, getTemplate, stepText } from './templates';
-import type { TemplateRecipe } from './templates';
 import { createMusicStream, getMusicClip } from './music';
 
 // Client-side export/share: memes render to a 1080x1920 canvas entirely on
@@ -41,28 +39,7 @@ export function wrapText(text: string, maxChars: number): string[] {
   return lines.length ? lines : [''];
 }
 
-export function templateExportPayload(recipe: TemplateRecipe, musicClipId?: string | null): ExportPayload {
-  const template = getTemplate(recipe.templateId)!;
-  const slotIndex = new Map(template.slots.map((s, i) => [s.id, i]));
-  return {
-    title: template.title,
-    subtitle: `${template.category} · ${template.subcategory} template`,
-    caption: template.steps.map(s => stepText(template, recipe, s)).join(' '),
-    actors: template.slots.map(slot => {
-      const cast = recipe.cast[slot.id];
-      return cast.kind === 'own'
-        ? { name: castName(cast), character: cast.character.recipe }
-        : { name: castName(cast), artId: cast.artId };
-    }),
-    steps: template.steps.map(step => ({
-      text: stepText(template, recipe, step),
-      speaker: step.slotId ? castName(recipe.cast[step.slotId]) : undefined,
-      actorIndex: step.slotId ? slotIndex.get(step.slotId) ?? null : null,
-      effect: step.effect, durationMs: template.beatMs * step.beats,
-    })),
-    musicClipId, filename: `meme-garden-${template.id}`, theme: template.theme,
-  };
-}
+export { templateExportPayload } from './templates';
 
 // --- Image loading -----------------------------------------------------------
 const KPOP_ART = /^(?:(?:bp|illit|bm|bts|skz|ive|lsf|aes|aespa|kat|kse|cor|crt|cortis|iu|ch|cha|chungha)-[a-z0-9-]+|iu|chungha)$/;

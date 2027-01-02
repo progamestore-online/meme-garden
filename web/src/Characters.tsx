@@ -12,7 +12,7 @@ import {
 import type { CharacterArtifact, CharacterRecipe } from './characters';
 import { CharacterArt } from './CharacterArt';
 import type { Post } from './localStore';
-import { ExportSheet } from './exporter';
+import { ExportSheet } from './ExportSheetLazy';
 import { buyUnlock, getWallet, unlockForOption } from './rewards';
 import type { Wallet } from './rewards';
 import type { ExportPayload } from './exporter';

@@ -6,6 +6,7 @@ import registry from '../../content/kpop-registry.v1.json';
 import { mascotPresets, validateCharacterSnapshot } from './characters';
 import type { CharacterSnapshot } from './characters';
 import { getLibraryRecord } from './kpopLibrary';
+import type { ExportPayload } from './exporter';
 
 export type SlotKind = 'celebrity' | 'pet' | 'own' | 'any';
 export type CastSnapshot =
@@ -367,4 +368,27 @@ export function stepText(_template: Template, recipe: TemplateRecipe, step: Temp
   const line = step.lines.find(l => l.id === chosen) ?? step.lines[0];
   const speaker = step.slotId ? castName(recipe.cast[step.slotId]) : '';
   return line.text.replaceAll('{name}', speaker);
+}
+
+export function templateExportPayload(recipe: TemplateRecipe, musicClipId?: string | null): ExportPayload {
+  const template = getTemplate(recipe.templateId)!;
+  const slotIndex = new Map(template.slots.map((s, i) => [s.id, i]));
+  return {
+    title: template.title,
+    subtitle: `${template.category} · ${template.subcategory} template`,
+    caption: template.steps.map(s => stepText(template, recipe, s)).join(' '),
+    actors: template.slots.map(slot => {
+      const cast = recipe.cast[slot.id];
+      return cast.kind === 'own'
+        ? { name: castName(cast), character: cast.character.recipe }
+        : { name: castName(cast), artId: cast.artId };
+    }),
+    steps: template.steps.map(step => ({
+      text: stepText(template, recipe, step),
+      speaker: step.slotId ? castName(recipe.cast[step.slotId]) : undefined,
+      actorIndex: step.slotId ? slotIndex.get(step.slotId) ?? null : null,
+      effect: step.effect, durationMs: template.beatMs * step.beats,
+    })),
+    musicClipId, filename: `meme-garden-${template.id}`, theme: template.theme,
+  };
 }

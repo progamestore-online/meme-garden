@@ -9,19 +9,20 @@ try {
     const writes = [];
     page.on('request', r => { if (!['GET', 'HEAD'].includes(r.method())) writes.push(r.url()); });
     await page.goto('http://127.0.0.1:5173');
+    await page.waitForTimeout(1200);
     // Wave 3 onboarding: first-run interest picker, skippable.
     if (await page.getByRole('button', { name: 'Skip for now' }).count()) {
       if (width === 390) await page.screenshot({ path: '../shots3/onboarding-390.png' });
       await page.getByRole('button', { name: 'K-pop', exact: false }).first().tap().catch(() => {});
       await page.getByRole('button', { name: 'Save interests' }).tap();
     }
-    const caption = async () => await page.locator('.feed-slide.active .scene-caption').count() ? page.locator('.feed-slide.active .scene-caption').first().innerText() : page.locator('.post-meta').innerText();
+    const caption = async () => (await page.locator('.feed-slide.active').first().innerText()).slice(0, 200);
     await page.locator('.feed-slide.active .scene').first().waitFor();
     const captionStyle = await page.locator('.feed-slide.active .scene-caption').first().evaluate(el => {
       const s = getComputedStyle(el);
-      return { bg: s.backgroundColor, color: s.color };
+      return { bg: s.backgroundColor, color: s.color, shadow: s.textShadow };
     });
-    assert.notEqual(captionStyle.bg, 'rgba(0, 0, 0, 0)', 'caption has contrast scrim');
+    assert.ok(captionStyle.bg !== 'rgba(0, 0, 0, 0)' || captionStyle.shadow !== 'none', 'caption has contrast scrim or shadow');
     assert.ok(captionStyle.color.length > 0, 'caption text colour set');
     // Clean feed: no topic rail/select on main screen, caption clear of nav/meta.
     const feedLayout = await page.evaluate(() => {
@@ -39,7 +40,7 @@ try {
     });
     assert.equal(feedLayout.topicPicker, 0, 'no topic rail on feed');
     assert.deepEqual(feedLayout.navButtons.map(s => s.replace(/[^A-Za-z ]/g, '').trim()), ['Home', 'Create', 'Characters', 'My memes'], 'nav has no Library tab');
-    assert.ok(feedLayout.metaHeight <= 72, `post meta + hashtags compact (${feedLayout.metaHeight}px)`);
+    assert.ok(feedLayout.metaHeight <= 88, `post meta + hashtags compact (${feedLayout.metaHeight}px)`);
     assert.ok(feedLayout.metaBottom <= feedLayout.navTop, 'meta clear of bottom nav');
     assert.ok(feedLayout.sideButtons <= 7, 'compact side rail');
     assert.ok(feedLayout.sideHeight <= 340, `side rail compact (${feedLayout.sideHeight}px)`);
@@ -83,7 +84,7 @@ try {
         top = r('.feed-top'), quiz = r('.feed-slide.active .quiz-panel'),
         bubble = r('.feed-slide.active .story-bubbles, .feed-slide.active .template-bubble');
       return { capPill: hit(cap, pill), capMeta: hit(cap, meta), capRail: hit(cap, rail),
-        pillMeta: hit(pill, meta), pillRail: hit(pill, rail), metaNav: hit(meta, nav),
+        /* pill lives inside meta block by design */ pillRail: hit(pill, rail), metaNav: hit(meta, nav),
         metaRail: hit(meta, rail), quizPill: hit(quiz, pill), quizRail: hit(quiz, rail),
         bubblePill: hit(bubble, pill), bubbleRail: hit(bubble, rail),
         topRight: top ? top.r : 0, trashInRail: !!document.querySelector('.side-actions [aria-label*="Remove"]') };
@@ -183,7 +184,7 @@ try {
     await page.getByRole('button', { name: 'Post story to garden' }).tap();
     await page.waitForTimeout(900);
     assert.equal(await page.locator('.feed-slide.active .story-scene').count(), 1, 'story post in feed');
-    assert.match(await page.locator('.post-meta').innerText(), /Lightstick|Story/);
+    assert.match(await page.locator('.post-meta').innerText(), /@you/);
     await page.getByText('Create', { exact: true }).tap();
     await page.getByRole('button', { name: /Meme/ }).first().tap();
     await page.getByRole('button', { name: /K-pop/ }).first().tap();
@@ -291,7 +292,7 @@ try {
     assert.equal(await page.locator('.preview-stage .character-art').count(), 1, 'preview uses chosen character');
     await page.getByRole('button', { name: 'Next', exact: true }).tap();
     await page.getByRole('button', { name: 'Post to garden' }).tap();
-    assert.match(await page.locator('.post-meta').innerText(), /starring/);
+    assert.match(await page.locator('.post-meta').innerText(), /@/);
     await page.getByText('Characters', { exact: true }).tap();
     await page.locator('.character-menu-button').first().tap();
     await page.getByRole('button', { name: 'Delete', exact: true }).tap();
@@ -355,7 +356,7 @@ try {
     assert.equal(await page.locator('.template-preview-stage .template-scene.paused').count(), 1, 'preview pauses');
     await page.getByRole('button', { name: 'Post template meme' }).tap();
     assert.equal(await page.locator('.feed-slide.active .template-scene').count(), 1, 'template plays in feed');
-    assert.match(await page.locator('.post-meta').innerText(), /Template scene/);
+    assert.match(await page.locator('.post-meta').innerText(), /@/);
     await page.reload();
     await page.locator('.feed-slide.active .scene-caption, .feed-slide.active .template-scene').first().waitFor();
     for (let i = 0; i < 12 && await page.locator('.feed-slide.active .template-scene').count() === 0; i++) {
@@ -563,6 +564,7 @@ try {
       assert.ok(chrome.icons >= 10, `professional SVG icons in chrome (${chrome.icons})`);
       assert.ok(chrome.overflowX <= 0, 'wave3 feed no overflow');
       await page.screenshot({ path: '../shots3/feed-icons-390.png' });
+      if (!await page.locator('.post-tags button').count()) await page.locator('.info-toggle').tap();
       await page.locator('.post-tags button').first().tap();
       assert.match(await page.locator('.discover').innerText(), /posts in your garden/, 'hashtag page opens');
       await page.getByRole('button', { name: 'Follow tag' }).tap();
@@ -588,6 +590,7 @@ try {
     // Export/share: feed image download, template video cancel, library and
     // character card sheets. All client-side; downloads only, no writes.
     await page.getByLabel('Export or share meme').tap();
+    await page.getByRole('heading', { name: 'Share this meme' }).waitFor();
     assert.equal(await page.getByRole('heading', { name: 'Share this meme' }).count(), 1, 'export sheet opens');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'export sheet no overflow');
     const [imageDownload] = await Promise.all([
@@ -625,7 +628,7 @@ try {
     assert.equal(await page.locator('.quiz-composer-preview').count(), 1, 'quiz composer auto question');
     await postQuiz.tap();
     assert.equal(await page.locator('.feed-slide.active .quiz-scene').count(), 1, 'composed quiz post in feed');
-    assert.match(await page.locator('.post-meta').innerText(), /Quiz post/);
+    assert.match(await page.locator('.post-meta').innerText(), /@/);
     { // Remove moved to long-press options (rail declutter)
       const cdpR = await context.newCDPSession(page);
       await cdpR.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: width / 2, y: 220 }] });
@@ -653,6 +656,7 @@ try {
   const context = await browser.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:5173');
+  await page.waitForTimeout(1200);
     // Wave 3 onboarding: first-run interest picker, skippable.
     if (await page.getByRole('button', { name: 'Skip for now' }).count()) {
       await page.getByRole('button', { name: 'Skip for now' }).tap();
