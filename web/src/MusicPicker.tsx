@@ -11,7 +11,7 @@ export function MusicPicker({ value, onChange }: { value: string | null; onChang
   const [previewing, setPreviewing] = useState<string | null>(null);
   const [mood, setMood] = useState<string>('all');
   const [open, setOpen] = useState(false);
-  const moods = ['all', 'k-pop', 'aggressive', 'edm', 'dance', 'cute', 'chill', 'romantic', 'funny', 'epic'];
+  const moods = ['all', 'k-pop', 'aggressive', 'edm', 'dance', 'cute', 'chill', 'romantic', 'funny', 'epic', 'trot', 'cheer', 'waltz', 'phonk', 'afrobeat'];
   const shown = mood === 'all' ? musicCatalogue : musicCatalogue.filter(c => c.moods.includes(mood));
   useEffect(() => () => stopMusic(), []);
   function preview(id: string) {
