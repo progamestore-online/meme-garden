@@ -55,24 +55,52 @@ let master: GainNode | null = null;
 let timer: number | null = null;
 let currentId: string | null = null;
 export const playingClipId = () => currentId;
-function note(freq: number, time: number, dur: number, wave: OscillatorType, gainValue: number) {
-  if (!ctx) return;
-  const osc = ctx.createOscillator(); const gain = ctx.createGain();
+const audioCtor = () => typeof AudioContext !== 'undefined' ? AudioContext
+  : (globalThis as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+function noteInto(audio: BaseAudioContext, destination: AudioNode, freq: number, time: number, dur: number, wave: OscillatorType, gainValue: number) {
+  const osc = audio.createOscillator(); const gain = audio.createGain();
   osc.type = wave; osc.frequency.value = freq;
   gain.gain.setValueAtTime(gainValue, time);
   gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
-  osc.connect(gain).connect(master ?? ctx.destination);
+  osc.connect(gain).connect(destination);
   osc.start(time); osc.stop(time + dur + 0.02);
 }
-function drum(kind: string, time: number) {
-  if (!ctx || kind === '.') return;
-  if (kind === 'h') { note(6000, time, 0.03, 'square', 0.015); return; }
-  note(kind === 'k' ? 120 : 220, time, kind === 'k' ? 0.16 : 0.09, 'sine', kind === 'k' ? 0.22 : 0.1);
+function drumInto(audio: BaseAudioContext, destination: AudioNode, kind: string, time: number) {
+  if (kind === '.') return;
+  if (kind === 'h') { noteInto(audio, destination, 6000, time, 0.03, 'square', 0.015); return; }
+  noteInto(audio, destination, kind === 'k' ? 120 : 220, time, kind === 'k' ? 0.16 : 0.09, 'sine', kind === 'k' ? 0.22 : 0.1);
+}
+/** Schedule a clip loop into any WebAudio destination (speakers or a
+ * MediaStreamDestination for video export) for a bounded duration. */
+export function scheduleMusicClip(audio: BaseAudioContext, destination: AudioNode, clip: MusicClip, startAt: number, durationSeconds: number): void {
+  const step = 60 / clip.bpm / 2;
+  const loopSeconds = step * clip.melody.length;
+  for (let loopStart = startAt; loopStart < startAt + durationSeconds; loopStart += loopSeconds) {
+    clip.melody.forEach((m, i) => { if (m) noteInto(audio, destination, 440 * 2 ** ((m - 69) / 12), loopStart + i * step, step * 0.95, clip.wave, 0.07); });
+    clip.bass.forEach((m, i) => { if (m) noteInto(audio, destination, 440 * 2 ** ((m - 69) / 12), loopStart + i * step, step * 0.95, 'triangle', 0.12); });
+    [...clip.drums].forEach((d, i) => drumInto(audio, destination, d, loopStart + i * step));
+  }
+}
+/** Render a clip into a MediaStream track for MediaRecorder video export.
+ * The stream is silent on the speakers; stop() releases the context. */
+export function createMusicStream(clipId: string, durationSeconds: number): { stream: MediaStream; stop: () => void } | null {
+  const clip = getMusicClip(clipId);
+  const AudioCtor = audioCtor();
+  if (!clip || !AudioCtor) return null;
+  const audio = new AudioCtor();
+  if (typeof audio.createMediaStreamDestination !== 'function') { void audio.close().catch(() => {}); return null; }
+  const destination = audio.createMediaStreamDestination();
+  const gain = audio.createGain(); gain.gain.value = 0.95; gain.connect(destination);
+  if (audio.state === 'suspended') void audio.resume();
+  scheduleMusicClip(audio, gain, clip, audio.currentTime + 0.05, durationSeconds + 0.2);
+  return {
+    stream: destination.stream,
+    stop: () => { try { gain.disconnect(); } catch { /* already gone */ } void audio.close().catch(() => {}); },
+  };
 }
 export function playMusic(clipId: string): boolean {
   const found = getMusicClip(clipId);
-  const AudioCtor = typeof AudioContext !== 'undefined' ? AudioContext
-    : (globalThis as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  const AudioCtor = audioCtor();
   if (!found || !AudioCtor) return false;
   stopMusic();
   ctx ??= new AudioCtor();
@@ -80,19 +108,14 @@ export function playMusic(clipId: string): boolean {
   // iOS Safari starts the context suspended; resume inside the tap gesture.
   if (ctx.state === 'suspended') void ctx.resume();
   currentId = found.id;
-  const step = 60 / found.bpm / 2;
-  const scheduleBar = (start: number) => {
-    found.melody.forEach((m, i) => { if (m) note(440 * 2 ** ((m - 69) / 12), start + i * step, step * 0.95, found.wave, 0.07); });
-    found.bass.forEach((m, i) => { if (m) note(440 * 2 ** ((m - 69) / 12), start + i * step, step * 0.95, 'triangle', 0.12); });
-    [...found.drums].forEach((d, i) => drum(d, start + i * step));
-  };
+  const loopSeconds = clipDurationSeconds(found);
   let next = ctx.currentTime + 0.06;
-  scheduleBar(next); next += step * found.melody.length;
+  scheduleMusicClip(ctx, master, found, next, loopSeconds); next += loopSeconds;
   timer = window.setInterval(() => {
-    if (!ctx) return;
+    if (!ctx || !master) return;
     // After backgrounding/sleep, skip missed bars instead of bursting them.
     if (next < ctx.currentTime) next = ctx.currentTime + 0.06;
-    while (next < ctx.currentTime + 0.4) { scheduleBar(next); next += step * found.melody.length; }
+    while (next < ctx.currentTime + 0.4) { scheduleMusicClip(ctx, master, found, next, loopSeconds); next += loopSeconds; }
   }, 200);
   return true;
 }
