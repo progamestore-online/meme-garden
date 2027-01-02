@@ -770,3 +770,118 @@ input,select{color-scheme:dark}
 .duet-half .scene-caption{right:1rem}
 .template-badge-shop{flex-wrap:nowrap}
 .template-badge-shop button{font-size:.78rem;padding:.35rem .55rem}
+
+/* Bottom simplification (Serge 2027-01-02): ONE info block, no panels.
+   Caption is plain text; handle+sound+more in a single block above nav;
+   details/hashtags only when expanded; chrome auto-hides when idle.
+   rem-based so large system fonts grow the stack upward, vw caps keep
+   top bar/nav labels fitting at 320px with 150% text. */
+.post-meta{bottom:calc(3.55rem + env(safe-area-inset-bottom));left:1rem;right:4.6rem;
+  display:grid;gap:.1rem;background:none;padding:0;font-size:min(1rem,5vw);line-height:1.25}
+.post-info-row{display:flex;align-items:center;gap:.6rem;min-height:2rem}
+.post-meta .creator-link{font-weight:900;font-size:min(1.05rem,5.2vw);color:#fff;background:none;border:0;padding:0;min-height:2rem;text-shadow:0 1px 6px #000}
+.info-toggle{background:none;border:0;color:#cfe3c8;font-weight:700;font-size:min(.9rem,4.5vw);padding:.2rem .3rem;min-height:2rem;text-shadow:0 1px 6px #000}
+.post-meta .sound-pill{position:static;display:flex;align-items:center;gap:.45rem;background:none;border:0;
+  border-radius:0;backdrop-filter:none;padding:0;min-height:2rem;max-width:100%;color:#fff;
+  font-weight:700;font-size:min(.95rem,4.8vw);text-align:left;text-shadow:0 1px 6px #000}
+.post-meta .sound-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.post-meta .sound-pill small{color:#c8d8c2;font-weight:600;white-space:nowrap}
+.post-meta .post-detail{display:block;font-size:min(.9rem,4.5vw);color:#e8f0e4}
+.post-meta .post-tags{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.15rem}
+.scene-caption{bottom:calc(7.9rem + env(safe-area-inset-bottom));left:1rem;right:4.6rem;
+  background:transparent!important;padding:0;border-radius:0;
+  font-size:clamp(1.15rem,5.6vw,1.7rem);line-height:1.18;-webkit-line-clamp:2;max-height:2.9em;
+  text-shadow:0 2px 4px #000,0 3px 16px #000d}
+.preview-stage .scene-caption{bottom:9%;left:7%;right:7%;font-size:1.15rem}
+.feed-stage:has(.post-meta.expanded) .scene-caption{opacity:.12}
+.side-actions{bottom:calc(3.7rem + env(safe-area-inset-bottom))}
+.story-bubbles{bottom:calc(8.6rem + env(safe-area-inset-bottom))}
+.story-progress{bottom:calc(7.95rem + env(safe-area-inset-bottom))}
+.template-bubble{bottom:calc(8.6rem + env(safe-area-inset-bottom))}
+.quiz-scene{padding-bottom:calc(8.2rem + env(safe-area-inset-bottom))}
+/* Auto-hide chrome after idle: handle only remains */
+.scene-caption,.post-meta .sound-pill,.info-toggle,.side-actions{transition:opacity .45s ease}
+.chrome-idle .scene-caption,.chrome-idle .post-meta .sound-pill,
+.chrome-idle .info-toggle,.chrome-idle .side-actions{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){
+  .scene-caption,.post-meta .sound-pill,.info-toggle,.side-actions{transition:none}}
+/* Large-font fit: cap chrome text growth, keep tap targets */
+.feed-tabs button{font-size:min(.95rem,4.6vw)}
+.feed-top-actions button{min-width:2.5rem}
+.wallet-feed-chip{font-size:min(.9rem,4.4vw)}
+.bottom-nav small{font-size:min(.68rem,3.4vw);white-space:nowrap}
+.side-actions small{font-size:min(.75rem,3.8vw)}
+@media(max-height:500px){
+  .post-meta{bottom:calc(3.35rem + env(safe-area-inset-bottom))}
+  .scene-caption{bottom:calc(7.2rem + env(safe-area-inset-bottom));font-size:1.1rem}
+  .story-bubbles,.template-bubble{bottom:calc(7.9rem + env(safe-area-inset-bottom))}
+  .story-progress{bottom:calc(7.3rem + env(safe-area-inset-bottom))}
+  .side-actions{bottom:calc(3.5rem + env(safe-area-inset-bottom))}
+}
+.feed-top{left:.5rem;right:.5rem;gap:.2rem}
+.feed-tabs{gap:.55rem}
+.feed-tabs button{font-size:min(.92rem,4.3vw);padding:.2rem 0}
+.feed-top-actions{gap:.15rem}
+.feed-top-actions button{min-width:2.2rem;min-height:2.6rem;padding:.3rem}
+.wallet-feed-chip{padding:.3rem .4rem!important;gap:.2rem}
+/* Quiz fits large fonts: art shrinks, choices cap growth */
+.quiz-scene .quiz-art{height:clamp(3.5rem,15dvh,8.5rem);min-height:0;flex:0 1 auto}
+.quiz-scene .quiz-question{font-size:clamp(1.15rem,5.6vw,1.8rem)}
+.quiz-choices button{font-size:min(1rem,4.9vw);min-height:3rem}
+.quiz-kind{font-size:min(.85rem,4.2vw)}
+
+/* Full-surface audit fixes (Serge "fix more" 2027-01-02) */
+/* Feed: taller info targets, fixed rail clearance, top bar fits large fonts */
+.post-info-row{min-height:2.5rem}
+.post-meta .creator-link,.info-toggle{min-height:2.5rem}
+.post-meta .sound-pill{min-height:2.5rem}
+.post-meta{right:76px}
+.scene-caption{right:76px;bottom:calc(8.9rem + env(safe-area-inset-bottom))}
+.story-bubbles{right:76px;bottom:calc(9.6rem + env(safe-area-inset-bottom))}
+.story-progress{right:76px;bottom:calc(8.95rem + env(safe-area-inset-bottom))}
+.template-bubble{bottom:calc(9.6rem + env(safe-area-inset-bottom))}
+.quiz-scene{padding-bottom:calc(9.2rem + env(safe-area-inset-bottom))}
+.quiz-scene .quiz-panel,.quiz-scene .quiz-question{margin-right:64px}
+.quiz-scene .quiz-question{-webkit-line-clamp:3;font-size:clamp(1.1rem,5.4vw,1.7rem)}
+.quiz-kind{white-space:normal}
+.feed-top-actions button{min-width:min(2.6rem,42px);min-height:min(2.8rem,46px);padding:6px}
+.feed-tabs button{min-height:min(2.8rem,46px)}
+.post-tags button{min-height:2.2rem;padding:.3rem .2rem}
+.sheet header button{min-width:44px;min-height:44px}
+/* Dark chat bubbles to match dark app */
+.story-bubble{background:rgba(27,40,54,.96);color:#eef4ea}
+.story-bubble.side-right{background:#2e4a34;color:#eaf5df}
+.template-bubble{background:rgba(27,40,54,.94)!important;color:#eef4ea!important}
+/* Create hub cards never clip at large fonts */
+.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hub-card{min-width:0;overflow-wrap:anywhere}
+.hub-card strong{font-size:min(1.15rem,5.4vw)}
+.hub-card small{font-size:min(.95rem,4.6vw);line-height:1.35}
+/* Designer tabs/actions fit large fonts */
+.designer-tabs{display:flex;flex-wrap:nowrap;gap:.3rem}
+.designer-tabs button{flex:1 1 0;min-width:0;padding:.55rem .15rem;font-size:min(.95rem,4.3vw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.character-actions{display:flex;flex-wrap:wrap;gap:.45rem}
+.character-actions button{flex:1 1 30%;min-width:0;font-size:min(1rem,4.6vw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.designer-tools{display:flex;flex-wrap:wrap;gap:.45rem}
+.designer-tools button{flex:1 1 40%;min-width:0;font-size:min(1rem,4.6vw)}
+/* Generic large-font guards */
+.chips button{font-size:min(1rem,4.8vw)}
+.bottom-nav button{min-width:0}
+.create-hub,.create-sub,.characters-page{overflow-x:hidden}
+img,svg{max-width:100%}
+@media(max-height:500px){
+  .scene-caption{bottom:calc(8rem + env(safe-area-inset-bottom))}
+  .story-bubbles,.template-bubble{bottom:calc(8.7rem + env(safe-area-inset-bottom))}
+  .story-progress{bottom:calc(8.05rem + env(safe-area-inset-bottom))}
+}
+/* Templates gallery fits large fonts: wrap, don't clip */
+.templates header small{white-space:normal}
+.templates h1{font-size:min(1.6rem,7vw)}
+.template-badge-shop{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.template-badge-shop button{font-size:min(.85rem,4.3vw)}
+.template-selectors{flex-wrap:nowrap}
+.template-selectors select{flex:1 1 7rem;font-size:min(.95rem,4.6vw)}
+.template-selectors input[type=search]{flex:1 1 5.5rem}
+.template-bubble p,.template-bubble span{color:#eef4ea}
+.sheet{max-height:88dvh}
+.comments-sheet .comment-list{overflow-y:auto}
