@@ -232,3 +232,38 @@ input,select{font-size:16px}
   .designer-open .character-editor>h2{display:none}
   .designer-open .style-tags{display:none}
 }
+
+/* More animations (designer + scene presets) and speeds */
+@keyframes char-bounce{0%,100%{transform:translateY(0)}30%{transform:translateY(-16px)}55%{transform:translateY(2px)}75%{transform:translateY(-8px)}}
+@keyframes char-spin{to{transform:rotate(360deg)}}
+@keyframes char-wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+@keyframes char-dance{0%,100%{transform:translate(0,0) rotate(-4deg)}25%{transform:translate(8px,-10px) rotate(4deg)}50%{transform:translate(0,-16px)}75%{transform:translate(-8px,-10px) rotate(-4deg)}}
+@keyframes char-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes char-wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(4deg)}}
+@keyframes char-jump{0%,100%{transform:translateY(0) scale(1,1)}35%{transform:translateY(-26px) scale(.96,1.05)}55%{transform:translateY(0) scale(1.06,.92)}}
+@keyframes char-sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes char-heartbeat{0%,100%{transform:scale(1)}18%{transform:scale(1.12)}36%{transform:scale(1)}54%{transform:scale(1.09)}}
+@keyframes char-sparkle{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.07);filter:brightness(1.25) drop-shadow(0 0 14px #ffe783)}}
+.char-anim-bounce svg,.preset-bounce .scene-art{animation:char-bounce 1.6s ease-in-out infinite}
+.char-anim-spin svg,.preset-spin .scene-art{animation:char-spin 3.2s linear infinite}
+.char-anim-wave svg,.preset-wave .scene-art{animation:char-wave 1.8s ease-in-out infinite;transform-origin:50% 85%}
+.char-anim-dance svg,.preset-dance .scene-art{animation:char-dance 1.5s ease-in-out infinite}
+.char-anim-float svg,.preset-float .scene-art{animation:char-float 3s ease-in-out infinite}
+.char-anim-wiggle svg,.preset-wiggle .scene-art{animation:char-wiggle 1.2s ease-in-out infinite}
+.char-anim-jump svg,.preset-jump .scene-art{animation:char-jump 1.7s ease-in-out infinite}
+.char-anim-sway svg,.preset-sway .scene-art{animation:char-sway 2.6s ease-in-out infinite;transform-origin:50% 90%}
+.char-anim-heartbeat svg,.preset-heartbeat .scene-art{animation:char-heartbeat 1.6s ease-in-out infinite}
+.char-anim-sparkle svg,.preset-sparkle .scene-art{animation:char-sparkle 2s ease-in-out infinite}
+.char-speed-slow svg{animation-duration:5.2s}
+.char-speed-fast svg{animation-duration:1.1s}
+/* Caption/name text styles */
+.scene-caption{padding:.45rem .8rem;border-radius:1.1rem}
+.text-style-bold{font-weight:1000;letter-spacing:.01em}
+.text-style-outline{-webkit-text-stroke:2px currentColor;paint-order:stroke fill}
+.text-style-glow{text-shadow:0 0 12px #ffe783,0 0 26px #f15bb5,0 3px 0 rgba(10,16,26,.7)!important}
+.text-style-sticker{background:#fffdf5!important;color:#263444!important;border:3px solid #263444;box-shadow:0 4px 0 #263444;text-shadow:none!important;padding:.15rem .6rem;border-radius:2rem;display:inline-block}
+.text-style-gradient{background:linear-gradient(92deg,#f15bb5,#f4d35e,#4cc9f0)!important;-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important}
+.text-style-serif{font-family:Georgia,'Times New Roman',serif}
+.text-style-rounded{font-family:'Trebuchet MS','Comic Sans MS',system-ui,sans-serif;letter-spacing:.02em}
+.post-meta{background:rgba(10,16,26,.55);border-radius:.9rem;padding:.45rem .7rem;color:#fff}
+.template-actor figcaption{background:rgba(10,16,26,.82)}

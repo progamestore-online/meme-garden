@@ -1,6 +1,6 @@
 import { content, resolvePattern, resolveRecipe } from '../../src/content.mjs';
 import { getLibraryRecord, libraryCardText } from './kpopLibrary';
-import { validateCharacterSnapshot } from './characters';
+import { characterTextStyles, validateCharacterSnapshot } from './characters';
 import type { CharacterSnapshot } from './characters';
 import { validateTemplateRecipe } from './templates';
 import type { TemplateRecipe } from './templates';
@@ -11,9 +11,9 @@ type BranchRecipe = { version: string; topicId: string; branchId: string; artId:
 type LibraryRecipe = { version: string; topicId: string; libraryId: string; artId: string };
 type CharacterPostRecipe = PatternRecipe & { character: CharacterSnapshot };
 type Recipe = PatternRecipe | BranchRecipe | LibraryRecipe | CharacterPostRecipe | TemplateRecipe;
-export const presets = ['zoom', 'slide', 'pop', 'type-on', 'party', 'spotlight'] as const;
+export const presets = ['zoom', 'slide', 'pop', 'type-on', 'party', 'spotlight', 'bounce', 'spin', 'wave', 'dance', 'float', 'wiggle', 'jump', 'sway', 'heartbeat', 'sparkle'] as const;
 export type Preset = typeof presets[number];
-type StoredPost = { postId: string; recipe: Recipe; createdAt: number; seeded: boolean; animation?: { version: 1; preset: Preset }; music?: { version: 1; clipId: string } };
+type StoredPost = { postId: string; recipe: Recipe; createdAt: number; seeded: boolean; animation?: { version: 1; preset: Preset; textStyle?: string }; music?: { version: 1; clipId: string } };
 type State = { posts: StoredPost[]; likes: string[]; replies: Record<string, string[]> };
 export type Post = StoredPost & { topicId: string; artId: string; patternId?: string; branchId?: string; libraryId?: string; character?: CharacterSnapshot; template?: TemplateRecipe; musicTitle?: string; text: string; liked: boolean; likeCount: number; replies: { reactionId: string; text: string }[] };
 const KEY = 'meme-garden-prototype-v1';
@@ -69,7 +69,7 @@ function read(): State {
       if (typeof p.postId !== 'string' || !/^(seed-[a-z0-9-]+|[0-9a-f-]{36})$/.test(p.postId) || ids.has(p.postId) || typeof p.createdAt !== 'number' || !Number.isFinite(p.createdAt) || typeof p.seeded !== 'boolean' || !resolved) continue;
       if (p.seeded && !seeds().posts.some(seed => seed.postId === p.postId && JSON.stringify(seed.recipe) === JSON.stringify(resolved.recipe))) continue;
       const animation = p.animation && typeof p.animation === 'object' && !Array.isArray(p.animation) ? p.animation as Record<string, unknown> : null;
-      const validAnimation = animation?.version === 1 && typeof animation.preset === 'string' && presets.includes(animation.preset as Preset) ? { version: 1 as const, preset: animation.preset as Preset } : undefined;
+      const validAnimation = animation?.version === 1 && typeof animation.preset === 'string' && presets.includes(animation.preset as Preset) ? { version: 1 as const, preset: animation.preset as Preset, ...(typeof animation.textStyle === 'string' && (characterTextStyles as readonly string[]).includes(animation.textStyle) ? { textStyle: animation.textStyle } : {}) } : undefined;
       const music = p.music && typeof p.music === 'object' && !Array.isArray(p.music) ? p.music as Record<string, unknown> : null;
       const validMusic = music?.version === 1 && getMusicClip(music.clipId) ? { version: 1 as const, clipId: music.clipId as string } : undefined;
       ids.add(p.postId); posts.push({ postId: p.postId, recipe: resolved.recipe, createdAt: p.createdAt, seeded: p.seeded, ...(validAnimation ? { animation: validAnimation } : {}), ...(validMusic ? { music: validMusic } : {}) });
@@ -90,17 +90,17 @@ export function getPosts(): Post[] {
   return state.posts.map(p => ({ ...p, ...p.recipe, ...('templateId' in p.recipe ? { template: p.recipe as TemplateRecipe } : {}), text: resolve(p.recipe)!.text, ...(p.music ? { musicTitle: getMusicClip(p.music.clipId)?.title } : {}), liked: state.likes.includes(p.postId), likeCount: Number(state.likes.includes(p.postId)), replies: (state.replies[p.postId] ?? []).map(id => ({ reactionId: id, text: replyText.get(id)! })) }));
 }
 const musicField = (clipId?: string | null) => clipId && getMusicClip(clipId) ? { music: { version: 1 as const, clipId } } : {};
-export function addPost(recipe: PatternRecipe & { character?: CharacterSnapshot }, preset: Preset = 'zoom', musicClipId?: string | null): string {
+export function addPost(recipe: PatternRecipe & { character?: CharacterSnapshot }, preset: Preset = 'zoom', musicClipId?: string | null, textStyle?: string | null): string {
   if (!presets.includes(preset)) throw new Error('Choose an approved animation.');
   const resolved = resolve(recipe);
   if (!resolved || !('patternId' in resolved.recipe)) throw new Error('Choose an approved sentence and illustration.');
   const state = read();
   const postId = crypto.randomUUID();
-  state.posts.push({ postId, recipe: resolved.recipe, createdAt: Date.now(), seeded: false, animation: { version: 1, preset }, ...musicField(musicClipId) });
+  state.posts.push({ postId, recipe: resolved.recipe, createdAt: Date.now(), seeded: false, animation: { version: 1, preset, ...(textStyle && (characterTextStyles as readonly string[]).includes(textStyle) ? { textStyle } : {}) }, ...musicField(musicClipId) });
   write(state);
   return postId;
 }
-export function addLibraryPost(libraryId: string, preset: Preset = 'pop', musicClipId?: string | null): string {
+export function addLibraryPost(libraryId: string, preset: Preset = 'pop', musicClipId?: string | null, textStyle?: string | null): string {
   if (!presets.includes(preset)) throw new Error('Choose an approved animation.');
   const record = getLibraryRecord(libraryId);
   if (!record) throw new Error('Choose an approved library card.');
@@ -108,11 +108,11 @@ export function addLibraryPost(libraryId: string, preset: Preset = 'pop', musicC
   if (!resolve(recipe)) throw new Error('Choose an approved library card.');
   const state = read();
   const postId = crypto.randomUUID();
-  state.posts.push({ postId, recipe, createdAt: Date.now(), seeded: false, animation: { version: 1, preset }, ...musicField(musicClipId) });
+  state.posts.push({ postId, recipe, createdAt: Date.now(), seeded: false, animation: { version: 1, preset, ...(textStyle && (characterTextStyles as readonly string[]).includes(textStyle) ? { textStyle } : {}) }, ...musicField(musicClipId) });
   write(state);
   return postId;
 }
-export function addTemplatePost(recipe: TemplateRecipe, preset: Preset = 'pop', musicClipId?: string | null): string {
+export function addTemplatePost(recipe: TemplateRecipe, preset: Preset = 'pop', musicClipId?: string | null, textStyle?: string | null): string {
   if (!presets.includes(preset)) throw new Error('Choose an approved animation.');
   const resolved = validateTemplateRecipe(recipe);
   if (!resolved) throw new Error('Choose an approved template, cast and lines.');
@@ -120,7 +120,7 @@ export function addTemplatePost(recipe: TemplateRecipe, preset: Preset = 'pop', 
   const postId = crypto.randomUUID();
   // Immutable snapshot: cast (incl. own-character recipes) and lines are
   // deep-copied by validation, so later edits/deletes never change the post.
-  state.posts.push({ postId, recipe: resolved.recipe, createdAt: Date.now(), seeded: false, animation: { version: 1, preset }, ...musicField(musicClipId) });
+  state.posts.push({ postId, recipe: resolved.recipe, createdAt: Date.now(), seeded: false, animation: { version: 1, preset, ...(textStyle && (characterTextStyles as readonly string[]).includes(textStyle) ? { textStyle } : {}) }, ...musicField(musicClipId) });
   write(state);
   return postId;
 }

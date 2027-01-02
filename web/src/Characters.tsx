@@ -4,7 +4,7 @@ import {
   characterExpressions, characterEyes, characterFrames, characterHair, characterHairColors,
   characterMouths, characterNames, characterOutfits, characterPalettes, characterPoses,
   characterProps, characterRarity, characterScenes, characterShoes, characterSkinTones,
-  characterStyleTags, characterTails, characterTypes, createCharacter, defaultCharacterRecipe,
+  characterSpeeds, characterStyleTags, characterTails, characterTextStyles, characterTypes, createCharacter, defaultCharacterRecipe,
   deleteCharacter, duplicateCharacter, listCharacters, randomCharacterName, randomCharacterRecipe,
   toggleFavouriteCharacter, updateCharacter,
 } from './characters';
@@ -48,6 +48,8 @@ const tabs: { id: string; title: string; dimensions: Dimension[] }[] = [
     { key: 'aura', title: 'Aura', options: plain(characterAuras) },
     { key: 'pose', title: 'Pose', options: plain(characterPoses) },
     { key: 'animation', title: 'Animation', options: plain(characterAnimations) },
+    { key: 'speed', title: 'Animation speed', options: plain(characterSpeeds) },
+    { key: 'textStyle', title: 'Name text style', options: plain(characterTextStyles) },
   ] },
 ];
 
@@ -109,7 +111,7 @@ export function Characters({ posts, onUse, onShowPosts }: {
     {draft ? <div className="character-editor">
       <div className="character-preview">
         <CharacterArt recipe={draft} animated />
-        <strong>{draft.name}</strong>
+        <strong className={`text-style-${draft.textStyle}`}>{draft.name}</strong>
         <span className={`rarity rarity-${rarity!.tier.toLowerCase()}`}>{'★'.repeat(rarity!.stars)} {rarity!.tier}</span>
         <span className="style-tags">{characterStyleTags(draft).map(t => <em key={t}>{t}</em>)}</span>
       </div>
@@ -176,7 +178,7 @@ export function Characters({ posts, onUse, onShowPosts }: {
             const r = characterRarity(artifact.recipe);
             return <article className="character-card" key={artifact.artifactId}>
               <button className="character-open" onClick={() => openDraft({ ...artifact.recipe }, artifact.artifactId)} aria-label={`Edit ${artifact.recipe.name}`}>
-                <CharacterArt recipe={artifact.recipe} /><strong>{artifact.recipe.name}</strong>
+                <CharacterArt recipe={artifact.recipe} /><strong className={`text-style-${artifact.recipe.textStyle}`}>{artifact.recipe.name}</strong>
                 <span className={`rarity rarity-${r.tier.toLowerCase()}`}>{'★'.repeat(r.stars)} {r.tier}</span>
                 <span className="style-tags">{characterStyleTags(artifact.recipe).map(t => <em key={t}>{t}</em>)}</span>
                 <small>{postCount} {postCount === 1 ? 'post' : 'posts'}</small>

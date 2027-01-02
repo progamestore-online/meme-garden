@@ -233,7 +233,7 @@ export function CharacterArt({ recipe, animated = false }: { recipe: CharacterRe
     : recipe.outfit === 'dress'
       ? <path d="M72 126 L128 126 L146 184 L54 184 Z" fill={outfit.color} />
       : <path d="M64 184 L68 128 Q100 116 132 128 L136 184 Z" fill={outfit.color} />;
-  return <div className={`art character-art frame-${recipe.frame}${animated ? ` char-anim-${recipe.animation}` : ''}`} role="img" aria-label={`${recipe.name}, your character`}>
+  return <div className={`art character-art frame-${recipe.frame}${animated ? ` char-anim-${recipe.animation} char-speed-${recipe.speed ?? 'normal'}` : ''}`} role="img" aria-label={`${recipe.name}, your character`}>
     <svg viewBox="0 0 200 200" aria-hidden="true">
       {sceneBg}
       <g transform={poseTransform}>

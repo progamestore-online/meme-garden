@@ -11,6 +11,12 @@ try {
     await page.goto('http://127.0.0.1:5173');
     const caption = () => page.locator('.scene-caption').innerText();
     await page.locator('.scene-caption').waitFor();
+    const captionStyle = await page.locator('.scene-caption').evaluate(el => {
+      const s = getComputedStyle(el);
+      return { bg: s.backgroundColor, color: s.color };
+    });
+    assert.notEqual(captionStyle.bg, 'rgba(0, 0, 0, 0)', 'caption has contrast scrim');
+    assert.ok(captionStyle.color.length > 0, 'caption text colour set');
     await page.getByLabel('Search topics and artists').fill('Yunah');
     assert.equal(await page.getByRole('button', { name: 'Yunah', exact: true }).count(), 1);
     await page.getByRole('button', { name: 'Yunah', exact: true }).tap();

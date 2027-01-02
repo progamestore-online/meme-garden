@@ -224,6 +224,9 @@ export function drawExportFrame(ctx: CanvasRenderingContext2D, payload: ExportPa
   lines.forEach((line, i) =>
     text(ctx, line, width / 2, bubbleY + (step?.speaker ? 112 : 84) * u + i * 62 * u, 48 * u, '#273c32', 750));
 
+  // Dark scrim so details/credit/label stay readable over any theme/art.
+  ctx.fillStyle = 'rgba(10,16,26,.55)';
+  roundRect(ctx, 40 * u, bubbleY + bubbleH + 16 * u, width - 80 * u, height - (bubbleY + bubbleH + 16 * u) - 24 * u, 36 * u); ctx.fill();
   let detailY = bubbleY + bubbleH + 52 * u;
   (payload.details ?? []).slice(0, 3).forEach(detail => {
     wrapText(detail, 44).slice(0, 2).forEach(line => { text(ctx, line, width / 2, detailY, 34 * u, 'rgba(255,255,255,.95)', 600); detailY += 46 * u; });

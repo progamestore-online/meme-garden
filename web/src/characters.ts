@@ -12,7 +12,9 @@ export const characterExpressions = ['happy', 'wink', 'starry', 'surprised', 'sl
 export const characterHair = ['tuft', 'bob', 'spiky', 'long', 'bun', 'none', 'twin-tails', 'ponytail', 'curly', 'side-sweep'] as const;
 export const characterAccessories = ['none', 'bow', 'glasses', 'headphones', 'scarf', 'flower', 'crown', 'star-clip', 'earmuffs', 'beret'] as const;
 export const characterPoses = ['wave', 'dance', 'jump', 'sit', 'heart', 'peace', 'twirl'] as const;
-export const characterAnimations = ['zoom', 'slide', 'pop', 'type-on', 'party', 'spotlight'] as const;
+export const characterAnimations = ['zoom', 'slide', 'pop', 'type-on', 'party', 'spotlight', 'bounce', 'spin', 'wave', 'dance', 'float', 'wiggle', 'jump', 'sway', 'heartbeat', 'sparkle'] as const;
+export const characterSpeeds = ['slow', 'normal', 'fast'] as const;
+export const characterTextStyles = ['classic', 'bold', 'outline', 'glow', 'sticker', 'gradient', 'serif', 'rounded'] as const;
 export const characterEyes = ['classic', 'shine', 'heart', 'star', 'dot', 'lashes'] as const;
 export const characterMouths = ['classic', 'open-smile', 'cat', 'grin', 'pout', 'ooh'] as const;
 export const characterBlush = ['pink', 'none', 'peach', 'sparkle', 'freckles'] as const;
@@ -83,7 +85,7 @@ export type CharacterRecipe = {
   palette: string; outfit: string; accessory: string; pose: string; animation: string;
   skin: string; hairColor: string; eyes: string; mouth: string; blush: string;
   ears: string; tail: string; shoes: string; prop: string; scene: string;
-  frame: string; aura: string;
+  frame: string; aura: string; speed: string; textStyle: string;
 };
 // Generic versioned artifact envelope: future kinds (background, prop) can
 // join `kind` without changing the storage shape.
@@ -98,7 +100,7 @@ export const defaultCharacterRecipe: CharacterRecipe = {
   palette: 'peach', outfit: 'hoodie', accessory: 'bow', pose: 'wave', animation: 'pop',
   skin: 'palette', hairColor: 'palette', eyes: 'classic', mouth: 'classic', blush: 'pink',
   ears: 'auto', tail: 'none', shoes: 'none', prop: 'none', scene: 'palette',
-  frame: 'none', aura: 'none',
+  frame: 'none', aura: 'none', speed: 'normal', textStyle: 'classic',
 };
 
 // --- Original Meme Garden mascots -------------------------------------------
@@ -152,6 +154,7 @@ export const MAX_CHARACTERS = 50;
 const KEY = 'meme-garden-artifacts-v1';
 const v1Keys = 'accessory,animation,expression,hair,name,outfit,palette,pose,type,version';
 const v2Keys = 'accessory,animation,aura,blush,ears,expression,eyes,frame,hair,hairColor,mouth,name,outfit,palette,pose,prop,scene,shoes,skin,tail,type,version';
+const v2KeysNew = 'accessory,animation,aura,blush,ears,expression,eyes,frame,hair,hairColor,mouth,name,outfit,palette,pose,prop,scene,shoes,skin,speed,tail,textStyle,type,version';
 
 const inList = (list: readonly string[], item: unknown) => typeof item === 'string' && list.includes(item);
 function validBase(v: Record<string, unknown>): boolean {
@@ -174,12 +177,13 @@ export function validateCharacterRecipe(value: unknown): CharacterRecipe | null 
       accessory: v.accessory as string, pose: v.pose as string, animation: v.animation as string,
     };
   }
-  if (v.version !== 2 || keys !== v2Keys || !validBase(v)) return null;
+  if (v.version !== 2 || (keys !== v2Keys && keys !== v2KeysNew) || !validBase(v)) return null;
   if (!characterSkinTones.some(s => s.id === v.skin) || !characterHairColors.some(c => c.id === v.hairColor)
     || !inList(characterEyes, v.eyes) || !inList(characterMouths, v.mouth) || !inList(characterBlush, v.blush)
     || !inList(characterEars, v.ears) || !inList(characterTails, v.tail) || !inList(characterShoes, v.shoes)
     || !inList(characterProps, v.prop) || !inList(characterScenes, v.scene) || !inList(characterFrames, v.frame)
-    || !inList(characterAuras, v.aura)) return null;
+    || !inList(characterAuras, v.aura)
+    || (keys === v2KeysNew && (!inList(characterSpeeds, v.speed) || !inList(characterTextStyles, v.textStyle)))) return null;
   return {
     version: 2, name: v.name as string, type: v.type as string, expression: v.expression as string,
     hair: v.hair as string, palette: v.palette as string, outfit: v.outfit as string,
@@ -188,6 +192,8 @@ export function validateCharacterRecipe(value: unknown): CharacterRecipe | null 
     mouth: v.mouth as string, blush: v.blush as string, ears: v.ears as string,
     tail: v.tail as string, shoes: v.shoes as string, prop: v.prop as string,
     scene: v.scene as string, frame: v.frame as string, aura: v.aura as string,
+    speed: keys === v2KeysNew ? v.speed as string : 'normal',
+    textStyle: keys === v2KeysNew ? v.textStyle as string : 'classic',
   };
 }
 export function validateCharacterSnapshot(value: unknown): CharacterSnapshot | null {
@@ -293,6 +299,7 @@ export function randomCharacterRecipe(rng: () => number = Math.random, keepName?
     ears: pick(characterEars, rng), tail: pick(characterTails, rng), shoes: pick(characterShoes, rng),
     prop: pick(characterProps, rng), scene: pick(characterScenes, rng),
     frame: pick(characterFrames, rng), aura: pick(characterAuras, rng),
+    speed: pick(characterSpeeds, rng), textStyle: pick(characterTextStyles, rng),
   };
 }
 export function randomCharacterName(rng: () => number = Math.random): string { return pick(characterNames, rng); }
@@ -317,4 +324,5 @@ export const characterCombinationCount =
   * characterOutfits.length * characterAccessories.length * characterPoses.length * characterAnimations.length
   * characterSkinTones.length * characterHairColors.length * characterEyes.length * characterMouths.length
   * characterBlush.length * characterEars.length * characterTails.length * characterShoes.length
-  * characterProps.length * characterScenes.length * characterFrames.length * characterAuras.length;
+  * characterProps.length * characterScenes.length * characterFrames.length * characterAuras.length
+  * characterSpeeds.length * characterTextStyles.length;

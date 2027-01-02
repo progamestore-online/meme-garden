@@ -12,6 +12,7 @@ import type { TemplateSort } from './templates';
 import type { CastSnapshot, Template, TemplateRecipe } from './templates';
 import { getLibraryRecord } from './kpopLibrary';
 import { ExportSheet, templateExportPayload } from './exporter';
+import { useArtContrast } from './contrast';
 
 function CastArt({ cast, animated = false }: { cast: CastSnapshot; animated?: boolean }) {
   return cast.kind === 'own'
@@ -38,6 +39,8 @@ export function TemplateScene({ recipe, paused = false, compact = false }: { rec
     return () => clearTimeout(timer);
   }, [stepIndex, paused, reduced, template, inView]);
   const shown = reduced && compact ? template.steps.length - 1 : stepIndex % template.steps.length;
+  const contrastArt = Object.values(recipe.cast).find(c => c.kind === 'celebrity');
+  const contrast = useArtContrast(contrastArt && contrastArt.kind === 'celebrity' ? contrastArt.artId : undefined);
   const step = template.steps[shown];
   const history = template.steps.slice(0, shown).filter(s => s.layout === 'chat' || step.layout === 'chat');
   return <div ref={rootRef} className={`scene template-scene theme-${template.theme}${paused || !inView ? ' paused' : ''}${compact ? ' compact' : ''}`}
@@ -58,7 +61,8 @@ export function TemplateScene({ recipe, paused = false, compact = false }: { rec
     {history.length > 0 && <div className="template-chat-history" aria-hidden="true">
       {history.slice(-2).map(s => <p key={s.id}>{s.slotId ? `${castName(recipe.cast[s.slotId])}: ` : ''}{stepText(template, recipe, s)}</p>)}
     </div>}
-    <div className={`template-bubble layout-${step.layout}`} key={`${step.id}-${recipe.lines[step.id]}`} role={compact ? undefined : 'status'}>
+    <div className={`template-bubble layout-${step.layout}`} key={`${step.id}-${recipe.lines[step.id]}`} role={compact ? undefined : 'status'}
+      style={{ background: contrast.mode === 'dark-text' ? 'rgba(255,253,245,.96)' : '#fffdf5', color: '#263444' }}>
       {step.slotId && <small>{castName(recipe.cast[step.slotId])}</small>}
       <p>{stepText(template, recipe, step)}</p>
     </div>

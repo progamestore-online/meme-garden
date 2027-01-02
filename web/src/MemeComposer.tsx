@@ -7,7 +7,8 @@ import type { Post, Preset } from './localStore';
 import { Art } from './Art';
 import { Characters } from './Characters';
 import { CharacterArt } from './CharacterArt';
-import { listCharacters, mascotPresets, snapshotCharacter } from './characters';
+import { characterTextStyles, listCharacters, mascotPresets, snapshotCharacter } from './characters';
+import { useArtContrast } from './contrast';
 import type { CharacterArtifact, CharacterSnapshot } from './characters';
 import registry from '../../content/kpop-registry.v1.json';
 import { Templates, TemplateScene } from './Templates';
@@ -42,8 +43,10 @@ function Burst({ seed, kind }: { seed: number; kind: 'confetti' | 'hearts' }) {
 
 const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase();
 const label = (id: string) => id.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-function Scene({ text, artId, preset, paused = false, character }: { text: string; artId: string; preset: Preset; paused?: boolean; character?: CharacterSnapshot }) {
-  return <div className={`scene preset-${preset}${paused ? ' paused' : ''}`}><div className="scene-bg"/><div className="scene-sparkles" aria-hidden="true">✦ ✧ ✺ ✦ ✧</div><div className="scene-art">{character ? <CharacterArt recipe={character.recipe} animated /> : <Art id={artId}/>}</div><p className="scene-caption">{text.split(' ').map((word, i) => <span key={i} style={{ animationDelay: `${i * 0.06}s` }}>{word} </span>)}</p></div>;
+function Scene({ text, artId, preset, paused = false, character, textStyle }: { text: string; artId: string; preset: Preset; paused?: boolean; character?: CharacterSnapshot; textStyle?: string }) {
+  const contrast = useArtContrast(character ? undefined : artId);
+  const style = textStyle ?? character?.recipe.textStyle ?? 'classic';
+  return <div className={`scene preset-${preset}${paused ? ' paused' : ''}`}><div className="scene-bg"/><div className="scene-sparkles" aria-hidden="true">✦ ✧ ✺ ✦ ✧</div><div className="scene-art">{character ? <CharacterArt recipe={character.recipe} animated /> : <Art id={artId}/>}</div><p className={`scene-caption text-style-${style}`} style={{ color: contrast.color, background: contrast.scrim, textShadow: contrast.shadow }}>{text.split(' ').map((word, i) => <span key={i} style={{ animationDelay: `${i * 0.06}s` }}>{word} </span>)}</p></div>;
 }
 
 const TYPE_LABELS: Record<LibraryType, string> = { fact: 'Did you know', quiz: 'Quiz', trivia: 'Trivia', joke: 'Fan jokes' };
@@ -166,6 +169,7 @@ export default function MemeComposer() {
   const [step, setStep] = useState(0);
   const [remix, setRemix] = useState<TemplateRecipe | null>(null);
   const [musicId, setMusicId] = useState<string | null>(null);
+  const [captionStyle, setCaptionStyle] = useState<string>('classic');
   const [soundOn, setSoundOn] = useState(soundEnabled);
   const [burst, setBurst] = useState(0);
   const [burstKind, setBurstKind] = useState<'confetti' | 'hearts'>('confetti');
@@ -237,8 +241,8 @@ export default function MemeComposer() {
                 if (host) setPatternId(host.id);
               }
               setChoices(c => ({ ...c, group: option.groupId!, member: option.id }));
-            } }}><Art id={option.id}/>{option.name}</button>)}</div>{matchingArt.length === 0 && <p>No illustrations found.</p>}<h3>Animation</h3><div className="chips">{presets.map(p => <button key={p} aria-pressed={preset === p} onClick={() => setPreset(p)}>{label(p)}</button>)}</div><div className="preview-stage" aria-label="Animation preview"><Scene key={`${preset}-${artId}-${selectedCharacter?.artifactId ?? ''}`} text={preview ?? ''} artId={effectiveArt} preset={preset} paused={paused} character={selectedCharacter ? snapshotCharacter(selectedCharacter) : undefined}/></div></>}
-      {step === 3 && <><h2>Your preview</h2><div className="preview-stage"><Scene key={`${preset}-${artId}-${selectedCharacter?.artifactId ?? ''}`} text={preview ?? ''} artId={effectiveArt} preset={preset} paused={paused} character={selectedCharacter ? snapshotCharacter(selectedCharacter) : undefined}/></div><button className="motion-toggle" onClick={() => setPaused(!paused)}>{paused ? 'Play motion' : 'Pause motion'}</button>
+            } }}><Art id={option.id}/>{option.name}</button>)}</div>{matchingArt.length === 0 && <p>No illustrations found.</p>}<h3>Caption text style</h3><div className="chips">{characterTextStyles.map(s => <button key={s} aria-pressed={captionStyle === s} onClick={() => setCaptionStyle(s)}><span className={`text-style-${s}`}>{label(s)}</span></button>)}</div><h3>Animation</h3><div className="chips">{presets.map(p => <button key={p} aria-pressed={preset === p} onClick={() => setPreset(p)}>{label(p)}</button>)}</div><div className="preview-stage" aria-label="Animation preview"><Scene key={`${preset}-${artId}-${selectedCharacter?.artifactId ?? ''}`} text={preview ?? ''} artId={effectiveArt} preset={preset} paused={paused} character={selectedCharacter ? snapshotCharacter(selectedCharacter) : undefined} textStyle={captionStyle}/></div></>}
+      {step === 3 && <><h2>Your preview</h2><div className="preview-stage"><Scene key={`${preset}-${artId}-${selectedCharacter?.artifactId ?? ''}`} text={preview ?? ''} artId={effectiveArt} preset={preset} paused={paused} character={selectedCharacter ? snapshotCharacter(selectedCharacter) : undefined} textStyle={captionStyle}/></div><button className="motion-toggle" onClick={() => setPaused(!paused)}>{paused ? 'Play motion' : 'Pause motion'}</button>
       <button className="motion-toggle" onClick={() => setExportPayload({
         title: topic.label, subtitle: 'Meme Garden meme', caption: preview ?? '',
         actors: [selectedCharacter
@@ -246,10 +250,10 @@ export default function MemeComposer() {
           : { name: celebrityArt.find(a => a.id === effectiveArt)?.name ?? label(effectiveArt), artId: effectiveArt }],
         musicClipId: musicId, filename: 'meme-garden-meme',
       })}>Export / share preview</button><MusicPicker value={musicId} onChange={setMusicId}/></>}
-      </div><footer>{step > 0 && <button onClick={() => setStep(step - 1)}>Back</button>}{step < 3 ? <button className="primary" onClick={() => setStep(step + 1)}>Next</button> : <button className="primary" disabled={!preview} onClick={() => perform(() => { addPost({ version: content.version, topicId, patternId, choices: selected, artId: effectiveArt, ...(selectedCharacter ? { character: snapshotCharacter(selectedCharacter) } : {}) }, preset, musicId); setView('home'); setFilter('all'); setIndex(0); celebrate('confetti'); playStinger('sparkle'); setMusicId(null); })}>Post to garden</button>}</footer></section> : <>
+      </div><footer>{step > 0 && <button onClick={() => setStep(step - 1)}>Back</button>}{step < 3 ? <button className="primary" onClick={() => setStep(step + 1)}>Next</button> : <button className="primary" disabled={!preview} onClick={() => perform(() => { addPost({ version: content.version, topicId, patternId, choices: selected, artId: effectiveArt, ...(selectedCharacter ? { character: snapshotCharacter(selectedCharacter) } : {}) }, preset, musicId, captionStyle); setView('home'); setFilter('all'); setIndex(0); celebrate('confetti'); playStinger('sparkle'); setMusicId(null); })}>Post to garden</button>}</footer></section> : <>
       {current ? <section className="feed-stage" aria-label={`Meme ${Math.min(index + 1, visible.length)} of ${visible.length}`} onTouchStart={e => { suppressTap.current = false; touch.current = (e.target as HTMLElement).closest('.stage-tap') ? e.touches[0].clientY : null; }} onTouchEnd={e => { if (touch.current !== null) { const d = touch.current - e.changedTouches[0].clientY; if (Math.abs(d) > 50) { suppressTap.current = true; move(d > 0 ? 1 : -1); } touch.current = null; } }} onWheel={e => { if (Math.abs(e.deltaY) > 20 && Date.now() - wheel.current > 600) { wheel.current = Date.now(); move(e.deltaY > 0 ? 1 : -1); } }}>
         <div className="stage-tap" onClick={() => { if (suppressTap.current) { suppressTap.current = false; return; }
-          if (index >= visible.length - 1) { setIndex(0); setReplyOpen(false); } else move(1); }} >{current.template ? <TemplateScene key={current.postId} recipe={current.template} paused={paused || replyOpen}/> : <Scene key={current.postId} text={current.text} artId={current.artId} preset={current.animation?.preset ?? 'zoom'} paused={paused || replyOpen} character={current.character}/>}</div>
+          if (index >= visible.length - 1) { setIndex(0); setReplyOpen(false); } else move(1); }} >{current.template ? <TemplateScene key={current.postId} recipe={current.template} paused={paused || replyOpen}/> : <Scene key={current.postId} text={current.text} artId={current.artId} preset={current.animation?.preset ?? 'zoom'} paused={paused || replyOpen} character={current.character} textStyle={current.animation?.textStyle}/>}</div>
         <Burst seed={burst} kind={burstKind} />
         <header className="feed-top"><strong>✿ <span>Meme Garden</span></strong><label><span className="sr-only">Filter by topic</span><select value={filter} onChange={e => { setFilter(e.target.value); setArtistFilter(null); setIndex(0); }}><option value="all">All topics</option>{topics.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}</select></label><button onClick={() => { const next = !soundOn; setSoundOn(next); setSoundEnabled(next); if (next) playStinger('pop'); }}
           aria-label={soundOn ? 'Mute music' : 'Play music'} aria-pressed={soundOn}>{soundOn ? '♪' : '♪̸'}</button><button onClick={() => setPaused(!paused)} aria-label={paused ? 'Play animation' : 'Pause animation'}>{paused ? '▶' : 'Ⅱ'}</button></header>
