@@ -653,6 +653,121 @@ try {
     await context.close();
     console.log(`${width}px touch regression passed`);
   }
+  // Live-style events + publish-ready export: calendar in Discover,
+  // notifications entry, room poll/chat/quiz/badge, honest publish sheet,
+  // 320/390/430 widths and 150% large font, no network writes.
+  for (const width of [320, 390, 430]) {
+    const context = await browser.newContext({ viewport: { width, height: 844 }, hasTouch: true, isMobile: true, acceptDownloads: true });
+    const page = await context.newPage();
+    const writes = [];
+    page.on('request', r => { if (!['GET', 'HEAD'].includes(r.method())) writes.push(r.url()); });
+    await page.goto('http://127.0.0.1:5173');
+    await page.waitForTimeout(1000);
+    if (await page.getByRole('button', { name: 'Skip for now' }).count()) {
+      await page.getByRole('button', { name: 'Skip for now' }).tap();
+    }
+    await page.locator('.feed-slide.active .scene').first().waitFor();
+    if (width === 390) {
+      // Notifications entry opens the event calendar.
+      await page.getByRole('button', { name: /Notifications/ }).tap();
+      assert.match(await page.locator('.discover').innerText(), /Comeback Countdown Live is joinable now/, 'event notification entry');
+      await page.getByRole('button', { name: /Comeback Countdown Live is joinable now/ }).tap();
+    } else {
+      await page.getByRole('button', { name: 'Discover and search' }).tap();
+    }
+    await page.locator('.events').waitFor();
+    const calendar = await page.locator('.events').innerText();
+    assert.match(calendar, /Live events/, `event calendar in Discover ${width}px`);
+    assert.match(calendar, /Comeback Countdown Live/, 'comeback event listed');
+    assert.match(calendar, /Quiz Battle Live/, 'quiz battle listed');
+    assert.match(calendar, /Story Premiere/, 'story premiere listed');
+    assert.match(calendar, /Joinable now \(demo\)/, 'one event joinable now');
+    assert.match(calendar, /Starts in/, 'upcoming countdowns shown');
+    assert.match(calendar, /local only/, 'simulation labelled local');
+    assert.equal(await page.locator('.event-card').count(), 4, 'four calendar entries');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `events calendar no overflow ${width}px`);
+    if (width === 390) await page.screenshot({ path: '../shots-events/calendar-390.png' });
+    await page.getByRole('button', { name: /Join live room/ }).tap();
+    await page.locator('.event-room').waitFor();
+    const room = await page.locator('.event-room').innerText();
+    assert.match(room, /LIVE-STYLE DEMO/, 'room labelled demo');
+    assert.match(room, /Audience chat · fictional/, 'chat labelled fictional');
+    assert.match(room, /Audience poll · fictional crowd/, 'poll labelled fictional');
+    assert.match(room, /Live Garden Guest/, 'participation badge shown');
+    assert.equal(await page.locator('.event-stage-art .art').count(), 1, 'stage group art');
+    assert.equal(await page.locator('.event-stage-mascot .art').count(), 1, 'stage mascot art');
+    assert.ok(await page.locator('.event-chat p').count() >= 4, 'curated chat feed');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `event room no overflow ${width}px`);
+    if (width === 390) {
+      await page.screenshot({ path: '../shots-events/room-390.png' });
+      // Poll: tap vote, animated results, one vote only.
+      await page.getByRole('button', { name: 'Vote for Bubble tea' }).scrollIntoViewIfNeeded();
+      await page.getByRole('button', { name: 'Vote for Bubble tea' }).tap();
+      assert.match(await page.locator('.event-poll').innerText(), /Bubble tea · your vote/, 'poll vote marked');
+      assert.match(await page.locator('.event-poll').innerText(), /\d+%/, 'poll percentages shown');
+      assert.equal(await page.locator('.event-poll-bar span').count(), 4, 'poll result bars');
+      // Curated reaction joins the fictional chat.
+      await page.getByRole('button', { name: 'Encore!', exact: true }).tap();
+      assert.match(await page.locator('.event-chat').innerText(), /@you Encore!/, 'reaction in chat');
+      // Quiz round: sourced, coins once.
+      const quiz = page.locator('.event-quiz').first();
+      await quiz.scrollIntoViewIfNeeded();
+      assert.match(await quiz.innerText(), /How many members are in BTS\?/, 'event quiz question');
+      await quiz.getByRole('button', { name: 'Seven', exact: true }).tap();
+      assert.match(await quiz.innerText(), /Correct!/, 'event quiz correct');
+      assert.match(await quiz.innerText(), /Source:/, 'event quiz sourced');
+      await page.screenshot({ path: '../shots-events/room-quiz-390.png' });
+      // Large font 150%: calendar + room stay inside the viewport.
+      await page.evaluate(() => { document.documentElement.style.fontSize = '24px'; });
+      await page.waitForTimeout(300);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'event room 150% font no overflow');
+      await page.getByLabel('Back to Discover').tap();
+      await page.locator('.events').waitFor();
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'event calendar 150% font no overflow');
+      await page.screenshot({ path: '../shots-events/calendar-largefont-390.png' });
+      await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
+      // Publish-ready export on an own post: honest gate + recipe JSON.
+      await page.evaluate(() => {
+        const key = 'meme-garden-prototype-v1';
+        const state = JSON.parse(localStorage.getItem(key));
+        state.posts.push({
+          postId: '123e4567-e89b-12d3-a456-426614174000',
+          recipe: { version: '1', topicId: 'pets', patternId: 'pet-pattern-1', choices: { animal: 'cat', mood: 'napping' }, artId: 'cat' },
+          createdAt: Date.now(), seeded: false, animation: { version: 1, preset: 'pop' },
+        });
+        localStorage.setItem(key, JSON.stringify(state));
+      });
+      await page.reload();
+      await page.locator('.feed-slide.active .scene').first().waitFor();
+      await page.getByText('My memes', { exact: true }).tap();
+      await page.waitForTimeout(600);
+      const cdpP = await context.newCDPSession(page);
+      await cdpP.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: width / 2, y: 220 }] });
+      await page.waitForTimeout(750);
+      await cdpP.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await page.getByRole('button', { name: 'Publish to Community' }).tap();
+      const sheet = page.getByRole('dialog', { name: 'Publish to Community' });
+      await sheet.waitFor();
+      const sheetText = await sheet.innerText();
+      assert.match(sheetText, /not yet enabled/, 'publish honestly not enabled');
+      assert.match(sheetText, /platform auth and moderation are pending/, 'platform gate explained');
+      assert.match(sheetText, /Publish-ready/, 'eligible recipe marked ready');
+      assert.match(sheetText, /"version": 1/, 'recipe JSON version');
+      assert.match(sheetText, /"patternId": "pet-pattern-1"/, 'recipe JSON pattern');
+      assert.match(sheetText, /"animationId": "pop"/, 'recipe JSON animation');
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'publish sheet no overflow');
+      await page.screenshot({ path: '../shots-events/publish-390.png' });
+      const [recipeDownload] = await Promise.all([
+        page.waitForEvent('download'),
+        page.getByRole('button', { name: /Download recipe JSON/ }).tap(),
+      ]);
+      assert.match(recipeDownload.suggestedFilename(), /community-recipe\.json$/, 'recipe JSON downloads');
+      await page.getByLabel('Close publish').tap();
+    }
+    assert.deepEqual(writes, [], `events/publish made no network writes ${width}px`);
+    await context.close();
+    console.log(`${width}px events/publish regression passed`);
+  }
   const context = await browser.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:5173');

@@ -258,6 +258,43 @@ export const storyScripts: StoryScript[] = [
       b('b', 'We also brought jelly beans and poor decisions.', '🍬'),
       b('a', 'Fine. For the jelly beans, I fly.', '🏅', 'flash'),
     ] },
+  // --- Group-content expansion: fictional fan-POV anecdotes, existing art. ---
+  { id: 'bts-playlist-panic', title: 'The BTS Playlist Panic', topic: 'kpop', topicLabel: 'K-pop fan life',
+    roles: [{ id: 'a', label: 'Fan', defaultArtId: 'bts-group' }, { id: 'b', label: 'Bestie', defaultArtId: 'cat' }],
+    beats: [
+      b('a', 'Road trip playlist is ready. It is just Dynamite, Butter, repeat.', '🧨', 'flash'),
+      b('b', 'That is two songs for a four-hour drive.', '🤔'),
+      b('a', 'Permission to Dance makes three. I planned for traffic.', '💃', 'zoom'),
+      b('b', 'The cat has already learned the fan chant.', '🐱'),
+      b('a', 'Then the cat drives the encore. I navigate the snacks.', '✨'),
+    ] },
+  { id: 'skz-energy-check', title: 'The Stray Kids Energy Check', topic: 'kpop', topicLabel: 'K-pop fan life',
+    roles: [{ id: 'a', label: 'Fan', defaultArtId: 'skz-group' }, { id: 'b', label: 'Neighbour', defaultArtId: 'dog' }],
+    beats: [
+      b('a', 'MANIAC came on and my homework started dancing.', '🎧', 'flash'),
+      b('b', 'Your pencil just did a spin move.', '✏️'),
+      b('a', 'S-Class energy is not compatible with sitting still.', '✦', 'zoom'),
+      b('b', 'Fine. Dance break, then maths. In that order.', '😂'),
+      b('a', 'Deal. The garden stage is officially open.', '🏆'),
+    ] },
+  { id: 'ive-counting-game', title: 'The IVE Counting Game', topic: 'kpop', topicLabel: 'K-pop fan life',
+    roles: [{ id: 'a', label: 'Fan', defaultArtId: 'ive-group' }, { id: 'b', label: 'Bestie', defaultArtId: 'pancake' }],
+    beats: [
+      b('a', 'ELEVEN, LOVE DIVE, After LIKE. I can count in IVE now.', '🔢'),
+      b('b', 'That is not how counting works, but continue.', '🤨', 'slide'),
+      b('a', 'Then I AM. That is the bonus level.', '✨', 'zoom'),
+      b('b', 'You have turned a playlist into a maths lesson.', '📚'),
+      b('a', 'Full marks. The pancakes are my diploma.', '🥞', 'flash'),
+    ] },
+  { id: 'solo-spotlight-duet', title: 'The Solo Spotlight Duet', topic: 'kpop', topicLabel: 'K-pop fan life',
+    roles: [{ id: 'a', label: 'Solo star', defaultArtId: 'iu-iu' }, { id: 'b', label: 'Solo star', defaultArtId: 'ch-chungha' }],
+    beats: [
+      b('a', 'One spotlight, two solo stars. This is a fictional duet.', '✦', 'flash'),
+      b('b', 'Then we share it. Half sparkle each.', '✿'),
+      b('a', 'The garden flowers are doing the backing vocals.', '🌸', 'zoom'),
+      b('b', 'And the cat is our very serious choreographer.', '🐱'),
+      b('a', 'Encore? The spotlight says yes.', '♥'),
+    ] },
 ];
 export const getStory = (id: string) => storyScripts.find(s => s.id === id);
 export const storyTopics = [...new Set(storyScripts.map(s => s.topicLabel))];

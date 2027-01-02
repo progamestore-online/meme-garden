@@ -58,10 +58,10 @@ describe('notifications', () => {
     badges: [{ id: 'first', title: 'First Bloom', icon: '✿', day: '2027-01-01' },
       { id: 'locked', title: 'Locked', icon: '🔒' }],
     balance: 120, lifetimeEarned: 260, level: 2, suggestions: [{ handle: '@nibbles' }] };
-  it('builds daily, streak, badge, milestone and suggestion notices', () => {
+  it('builds event, daily, streak, badge, milestone and suggestion notices', () => {
     const notifs = buildNotifications(base);
     expect(notifs.map(n => n.id)).toEqual(
-      ['daily-2027-01-02', 'streak-2027-01-02-3', 'badge-first', 'coins-100', 'coins-250', 'suggest-2027-01-02']);
+      ['event-live-2027-01-02', 'daily-2027-01-02', 'streak-2027-01-02-3', 'badge-first', 'coins-100', 'coins-250', 'suggest-2027-01-02']);
     expect(buildNotifications({ ...base, dailyDone: true }).some(n => n.id.startsWith('daily'))).toBe(false);
   });
   it('unread count respects read state', () => {

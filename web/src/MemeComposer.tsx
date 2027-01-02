@@ -30,6 +30,7 @@ import { StoryComposer, StoryScene } from './Stories';
 import { getStory } from './stories';
 import { answerQuiz, getWallet, grantCommentReward, levelInfo, badges } from './rewards';
 const DiscoverPage = lazy(() => import('./Discover').then(m => ({ default: m.DiscoverPage })));
+const PublishSheet = lazy(() => import('./PublishSheet').then(m => ({ default: m.PublishSheet })));
 import { Icon } from './Icon';
 import type { DiscoverTarget } from './Discover';
 import { buildNotifications, getDiscover, hashtagsFor, markNotifsRead, saveInterests, unreadCount } from './discover';
@@ -86,7 +87,8 @@ function Library({ onPost, onExport, musicId, setMusicId, wallet, onWallet, onBa
   const card = cards[Math.min(cardIndex, Math.max(0, cards.length - 1))];
   const storedPick = card ? getLibraryChoice(card.id) : null;
   const shownPick = picked ?? storedPick;
-  const groupName = (id: string) => registry.groups.find(g => g.id === id)?.name ?? id.toUpperCase();
+  const groupName = (id: string) => registry.groups.find(g => g.id === id)?.name
+    ?? registry.solos.find(s => s.id === id)?.name ?? id.toUpperCase();
   function choose(nextType: LibraryType | 'all', nextGroup: string) { setType(nextType); setGroupId(nextGroup); setCardIndex(0); setPicked(null); }
   function answer(choiceIndex: number) {
     if (!card || shownPick !== null) return;
@@ -203,6 +205,7 @@ export default function MemeComposer() {
   const [burst, setBurst] = useState(0);
   const [burstKind, setBurstKind] = useState<'confetti' | 'hearts'>('confetti');
   const [exportPayload, setExportPayload] = useState<ExportPayload | null>(null);
+  const [publishPost, setPublishPost] = useState<Post | null>(null);
   const [wallet, setWallet] = useState<Wallet>(() => getWallet());
   const [walletOpen, setWalletOpen] = useState(false);
   const [affinity, setAffinity] = useState<Affinity>(getAffinity);
@@ -280,7 +283,7 @@ export default function MemeComposer() {
   const visible = pinnedId && ranked.some(p => p.postId === pinnedId)
     ? [ranked.find(p => p.postId === pinnedId)!, ...ranked.filter(p => p.postId !== pinnedId)] : ranked;
   const current = visible[Math.min(index, Math.max(0, visible.length - 1))];
-  const anySheetOpen = replyOpen || filterOpen || walletOpen || optionsOpen || duetOpen || !!discoverTarget || !!profileId || !!exportPayload;
+  const anySheetOpen = replyOpen || filterOpen || walletOpen || optionsOpen || duetOpen || !!discoverTarget || !!profileId || !!exportPayload || !!publishPost;
   const wakeChrome = () => { setChromeIdle(false);
     if (idleTimer.current) window.clearTimeout(idleTimer.current);
     idleTimer.current = window.setTimeout(() => setChromeIdle(true), 3000); };
@@ -320,7 +323,7 @@ export default function MemeComposer() {
   useEffect(() => { function key(e: KeyboardEvent) { if ((view !== 'home' && view !== 'mine') || replyOpen || e.target instanceof HTMLSelectElement || e.target instanceof HTMLInputElement) return; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); move(e.key === 'ArrowDown' ? 1 : -1); } } window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key); });
   function changeTopic(id: string) { const next = topics.find(t => t.id === id)!; setTopicId(id); setPatternId(next.patterns[0].id); setChoices({}); setArtId(next.art[0]); }
   const currentClip = current ? clipForPost(current) : null;
-  const sheetOpen = replyOpen || filterOpen || walletOpen || optionsOpen || soundSheetOpen || duetOpen || !!profileId || !!exportPayload || !!discoverTarget;
+  const sheetOpen = replyOpen || filterOpen || walletOpen || optionsOpen || soundSheetOpen || duetOpen || !!profileId || !!exportPayload || !!discoverTarget || !!publishPost;
   useEffect(() => {
     const onVis = () => setDocHidden(document.hidden);
     document.addEventListener('visibilitychange', onVis);
@@ -484,11 +487,12 @@ export default function MemeComposer() {
       onOpenSound={clipId => setDiscoverTarget({ kind: 'sound', clipId })}
       onOpenTopics={() => { setDiscoverTarget(null); setFilterOpen(true); }}
       onOpenPostTag={tag => setDiscoverTarget({ kind: 'tag', tag })}
-      onSaveInterests={applyInterests}
+      onSaveInterests={applyInterests} onWallet={setWallet}
       onNotifAction={n => { setDiscoverState(markNotifsRead([n.id])); setDiscoverTarget(null);
         if (n.action === 'daily') { setView('create'); setCreateMode('knowledge'); }
         else if (n.action === 'wallet') setWalletOpen(true);
         else if (n.action === 'profile') setProfileId('you');
+        else if (n.action === 'events') setDiscoverTarget({ kind: 'events' });
         else setDiscoverTarget({ kind: 'discover' }); }} /></Suspense>{nav(view)}</> : view === 'templates' ? <><Templates musicId={musicId} musicPicker={<MusicPicker value={musicId} onChange={setMusicId}/>}  key={remix ? `remix-${remix.templateId}` : 'gallery'} myCharacters={myCharacters} initial={remix} onClose={() => navigate('home')} onDesignNew={() => navigate('characters')} onPost={recipe => perform(() => { setPinnedId(addTemplatePost(recipe, 'pop', musicId, null, remixAttr)); setRemix(null); setRemixAttr(null); setView('home'); setFilter('all'); setIndex(0); celebrate('confetti'); playStinger('sparkle'); setMusicId(null); })} />{nav('templates')}</> : view === 'characters' ? <><Suspense fallback={<div className="lazy-loading" role="status">Loading…</div>}><Characters posts={posts} onUse={artifact => { setSelectedCharacter(artifact); setPreset(artifact.recipe.animation as Preset); setView('create'); setCreateMode('meme'); setStep(0); }} onShowPosts={artifact => { setCharacterFilter({ artifactId: artifact.artifactId, name: artifact.recipe.name }); setFilter('all'); setIndex(0); setView('home'); }} /></Suspense>{nav('characters')}</> : view === 'create' && createMode === 'hub' ? <><section className="create-hub" aria-label="Create"><header><small>MAKE SOMETHING</small><h1>Create</h1><p>Pick a starting point — everything stays on this device.</p></header><div className="hub-grid"><button className="hub-card" onClick={() => { setCreateMode('meme'); setStep(0); }}><span><Icon name="palette" size={30} /></span><strong>Meme</strong><small>Sentence + art + music</small></button><button className="hub-card" onClick={() => { setRemix(null); navigate('templates'); }}><span><Icon name="film" size={30} /></span><strong>Template</strong><small>Animated scenes to cast</small></button><button className="hub-card" onClick={() => setCreateMode('story')}><span><Icon name="book" size={30} /></span><strong>Story</strong><small>Animated funny anecdotes</small></button><button className="hub-card" onClick={() => setCreateMode('quiz')}><span><Icon name="quiz" size={30} /></span><strong>Quiz post</strong><small>Followers answer, earn coins</small></button><button className="hub-card" onClick={() => setCreateMode('knowledge')}><span><Icon name="book" size={30} /></span><strong>Browse knowledge</strong><small>{libraryCounts.fact + libraryCounts.quiz + libraryCounts.trivia + libraryCounts.joke} sourced K-pop cards</small></button></div><button className="wallet-chip" onClick={() => setWalletOpen(true)} aria-label={`Open quiz wallet, ${wallet.balance} coins`}><Icon name="coin" size={18} /> {wallet.balance} · <Icon name="flame" size={18} /> {wallet.dayStreak} day streak</button></section>{nav('create')}</> : view === 'create' && createMode === 'story' ? <><StoryComposer myCharacters={myCharacters} musicPicker={<MusicPicker value={musicId} onChange={setMusicId}/>} onBack={() => setCreateMode('hub')} onPost={(script, cast) => perform(() => { setPinnedId(addStoryPost(script.id, cast, musicId)); setView('home'); setFeedMode('foryou'); setFilter('all'); setIndex(0); celebrate('confetti'); playStinger('sparkle'); setMusicId(null); })} />{nav('create')}</> : view === 'create' && createMode === 'quiz' ? <><section className="create-sub" aria-label="Quiz post"><header><button className="back-button" onClick={() => setCreateMode('hub')} aria-label="Back to Create">‹ Create</button><h1>Quiz post</h1></header><QuizComposer musicPicker={<MusicPicker value={musicId} onChange={setMusicId}/>} onPost={record => perform(() => { setPinnedId(addQuizPost(record.id, 'pop', musicId)); setView('home'); setFilter('quiz'); setIndex(0); celebrate('confetti'); playStinger('sparkle'); setMusicId(null); })} /><button className="primary" onClick={() => setCreateMode('knowledge')}>Browse all knowledge cards</button></section>{nav('create')}</> : view === 'create' && createMode === 'knowledge' ? <><Library musicId={musicId} setMusicId={setMusicId} wallet={wallet} onWallet={() => setWalletOpen(true)} onBack={() => setCreateMode('hub')} onExport={setExportPayload} onPost={record => perform(() => { setPinnedId(record.type === 'quiz' || record.type === 'trivia' ? addQuizPost(record.id, 'pop', musicId) : addLibraryPost(record.id, 'pop', musicId)); setView('home'); setFilter(record.type === 'quiz' || record.type === 'trivia' ? 'quiz' : 'kpop'); setIndex(0); celebrate('confetti'); playStinger('sparkle'); setMusicId(null); })}/>{nav('create')}</> : view === 'create' ? <section className="wizard"><header><button onClick={() => setCreateMode('hub')} aria-label="Back to Create">‹</button><div><small>YOUR LITTLE IDEA</small><h1>Make a meme</h1></div><span>{step + 1} / 4</span></header>
       <div className="wizard-body">
       {step === 0 && <><h2>Pick a topic</h2><p>What’s growing today?</p>{(topic as { musicMood?: string }).musicMood && <p className="music-note">Suggested music mood for {topic.label}: {(topic as { musicMood?: string }).musicMood}</p>}<div className="chips chip-rail" aria-label="Topic">{topics.map(t => <button key={t.id} aria-pressed={topicId === t.id} onClick={() => changeTopic(t.id)}>{t.label.replace(/[^\p{L}\p{N} -]/gu, '').trim()}</button>)}</div></>}
@@ -581,6 +585,7 @@ export default function MemeComposer() {
           <button onClick={() => { setOptionsOpen(false); setDuetOpen(true); }}><Icon name="duet" size={20} /> Duet with your character</button>
           {current.template && <button onClick={() => { const c = creatorForPost(current); setRemixAttr(current.seeded ? { version: 1, sourcePostId: current.postId, creatorId: c.id, creatorHandle: c.handle } : null); setOptionsOpen(false); setRemix(current.template!); refresh(); setView('templates'); }}><Icon name="remix" size={20} /> Remix this template</button>}
           <button onClick={() => { setOptionsOpen(false); exportCurrent(); }}><Icon name="share" size={20} /> Share / export</button>
+          {!current.seeded && <button onClick={() => { setOptionsOpen(false); setPublishPost(current); }}><Icon name="users" size={20} /> Publish to Community</button>}
           <button aria-pressed={affinity.saved.includes(current.postId)} onClick={() => { const next = toggleSaved(affinity, current.postId); affinityRef.current = next; setAffinity(next); saveAffinity(next); }}><Icon name="bookmark" size={20} filled={affinity.saved.includes(current.postId)} /> {affinity.saved.includes(current.postId) ? 'Saved' : 'Save post'}</button>
           {currentClip && <button onClick={() => { setOptionsOpen(false); setMusicId(currentClip.id); setView('create'); setCreateMode('hub'); }}><Icon name="music" size={20} /> Use this sound — {currentClip.title}</button>}
           {!current.seeded && <button onClick={() => { if (removeArmed !== current.postId) { setRemoveArmed(current.postId); return; }
@@ -657,5 +662,6 @@ export default function MemeComposer() {
     </>}
     {walletOpen && <WalletSheet wallet={wallet} onClose={() => setWalletOpen(false)} onChange={next => { setWallet(next); refresh(); }} />}
     <ExportSheet payload={exportPayload} onClose={() => setExportPayload(null)} />
+    {publishPost && <Suspense fallback={null}><PublishSheet post={publishPost} onClose={() => setPublishPost(null)} /></Suspense>}
   </main>;
 }

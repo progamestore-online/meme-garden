@@ -171,6 +171,6 @@ describe('quiz posts in the local store', () => {
     expect(posts.filter(p => p.quizId)).toHaveLength(8);
     expect(posts.find(p => p.postId === state.posts[0].postId))
       .toMatchObject({ liked: true, replies: [{ text: 'That made me smile!' }] });
-    expect(posts).toHaveLength(75);
+    expect(posts).toHaveLength(79);
   });
 });

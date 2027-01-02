@@ -4188,6 +4188,246 @@
    "explanation": "Gnarly is on BEAUTIFUL CHAOS.",
    "sourceUrl": "https://shop.katseye.world/collections/music/products/beautiful-chaos-digital-ep",
    "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-bts-member-count",
+   "type": "quiz",
+   "format": "fact-recall",
+   "groupId": "bts",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bts-group",
+   "question": "How many members are in BTS?",
+   "choices": [
+    "Five",
+    "Six",
+    "Seven",
+    "Eight"
+   ],
+   "answerIndex": 2,
+   "explanation": "BTS has seven members: RM, Jin, SUGA, j-hope, Jimin, V and Jung Kook.",
+   "sourceUrl": "https://ibighit.com/en/bts",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-bts-sheeran-song",
+   "type": "trivia",
+   "format": "fact-recall",
+   "groupId": "bts",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "permission-to-dance",
+   "artId": "bts-group",
+   "question": "Ed Sheeran has a songwriting credit on which BTS song?",
+   "choices": [
+    "Dynamite",
+    "Permission to Dance",
+    "Butter",
+    "Magnetic"
+   ],
+   "answerIndex": 1,
+   "explanation": "Ed Sheeran co-wrote Permission to Dance.",
+   "sourceUrl": "https://ibighit.com/legacy/bts/butter-2-en.html",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-skz-member-count",
+   "type": "quiz",
+   "format": "fact-recall",
+   "groupId": "skz",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "skz-group",
+   "question": "How many members are in Stray Kids?",
+   "choices": [
+    "Six",
+    "Seven",
+    "Eight",
+    "Nine"
+   ],
+   "answerIndex": 2,
+   "explanation": "Stray Kids has eight members.",
+   "sourceUrl": "https://straykids.jype.com/profile?Idx=6",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-ive-third-single",
+   "type": "trivia",
+   "format": "fact-recall",
+   "groupId": "ive",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "ive-group",
+   "question": "Which IVE single came third, after ELEVEN and LOVE DIVE?",
+   "choices": [
+    "I AM",
+    "After LIKE",
+    "ELEVEN",
+    "LOVE DIVE"
+   ],
+   "answerIndex": 1,
+   "explanation": "The order was ELEVEN, LOVE DIVE, then After LIKE.",
+   "sourceUrl": "https://www.starship-ent.com/musician/ive?page=1&tab=2",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-lsf-perfect-night-writer",
+   "type": "quiz",
+   "format": "fact-recall",
+   "groupId": "lsf",
+   "memberIds": [
+    "HUH YUNJIN"
+   ],
+   "releaseId": null,
+   "songId": "perfect-night",
+   "artId": "lsf-yunjin",
+   "question": "Which LE SSERAFIM member co-wrote Perfect Night?",
+   "choices": [
+    "KIM CHAEWON",
+    "SAKURA",
+    "HUH YUNJIN",
+    "KAZUHA"
+   ],
+   "answerIndex": 2,
+   "explanation": "Huh Yunjin co-wrote Perfect Night.",
+   "sourceUrl": "https://sourcemusic.com/en/lesserafim/discography/view/?album=perfect-night",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-lsf-unforgiven-run",
+   "type": "trivia",
+   "format": "fact-recall",
+   "groupId": "lsf",
+   "memberIds": [],
+   "releaseId": "unforgiven",
+   "songId": null,
+   "artId": "lsf-group",
+   "question": "LE SSERAFIM’s UNFORGIVEN followed which two early title tracks?",
+   "choices": [
+    "FEARLESS and ANTIFRAGILE",
+    "ELEVEN and LOVE DIVE",
+    "Dynamite and Butter",
+    "Touch and Gnarly"
+   ],
+   "answerIndex": 0,
+   "explanation": "UNFORGIVEN followed FEARLESS and ANTIFRAGILE.",
+   "sourceUrl": "https://sourcemusic.com/en/lesserafim/discography/view/?album=unforgiven",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-aes-whiplash-mini",
+   "type": "quiz",
+   "format": "fact-recall",
+   "groupId": "aes",
+   "memberIds": [],
+   "releaseId": "whiplash",
+   "songId": null,
+   "artId": "aes-group",
+   "question": "Whiplash is aespa’s which mini album?",
+   "choices": [
+    "Third",
+    "Fourth",
+    "Fifth",
+    "Sixth"
+   ],
+   "answerIndex": 2,
+   "explanation": "Whiplash is aespa’s fifth mini album.",
+   "sourceUrl": "https://global.shop.smtown.com/products/the-5th-mini-album-whiplash-lp-ver",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-kse-chaos-mean-girls",
+   "type": "trivia",
+   "format": "fact-recall",
+   "groupId": "kse",
+   "memberIds": [],
+   "releaseId": "beautiful-chaos",
+   "songId": null,
+   "artId": "kse-group",
+   "question": "Which of these songs is on KATSEYE’s BEAUTIFUL CHAOS EP?",
+   "choices": [
+    "Touch",
+    "Mean Girls",
+    "Magnetic",
+    "SHEESH"
+   ],
+   "answerIndex": 1,
+   "explanation": "Mean Girls is on BEAUTIFUL CHAOS, alongside Gnarly, Gabriela, Gameboy and M.I.A.",
+   "sourceUrl": "https://shop.katseye.world/collections/music/products/beautiful-chaos-digital-ep",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-crt-lullaby-credits",
+   "type": "quiz",
+   "format": "fact-recall",
+   "groupId": "crt",
+   "memberIds": [],
+   "releaseId": "color-outside-the-lines",
+   "songId": null,
+   "artId": "crt-group",
+   "question": "Which CORTIS members contributed to Lullaby?",
+   "choices": [
+    "Martin, James and Seonghyeon",
+    "Keonho and Juhoon only",
+    "All five members",
+    "James only"
+   ],
+   "answerIndex": 0,
+   "explanation": "Martin, James and Seonghyeon contributed to Lullaby.",
+   "sourceUrl": "https://ibighit.com/en/cortis/discography/detail/color-outside-the-lines",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-crt-all-five-credits",
+   "type": "trivia",
+   "format": "fact-recall",
+   "groupId": "crt",
+   "memberIds": [],
+   "releaseId": "color-outside-the-lines",
+   "songId": null,
+   "artId": "crt-group",
+   "question": "All five CORTIS members contributed to which two songs?",
+   "choices": [
+    "GO! and JoyRide",
+    "Lullaby and What You Want",
+    "GO! and Lullaby",
+    "JoyRide and What You Want"
+   ],
+   "answerIndex": 0,
+   "explanation": "All five members contributed to GO! and JoyRide.",
+   "sourceUrl": "https://ibighit.com/en/cortis/discography/detail/color-outside-the-lines",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-iu-solo-spotlight",
+   "type": "fact",
+   "groupId": "iu",
+   "memberIds": [
+    "IU"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "iu-iu",
+   "text": "Did you know? IU is featured as a solo artist in Meme Garden’s K-pop spotlight.",
+   "sourceUrl": "https://www.edam-ent.com/eng/sub03/sub03_0301_view",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "fact-ch-solo-spotlight",
+   "type": "fact",
+   "groupId": "ch",
+   "memberIds": [
+    "CHUNG HA"
+   ],
+   "releaseId": null,
+   "songId": null,
+   "artId": "ch-chungha",
+   "text": "Did you know? CHUNG HA is featured as a solo artist in Meme Garden’s K-pop spotlight.",
+   "sourceUrl": "https://www.youtube.com/@CHUNGHA__Official",
+   "reviewedAt": "2027-01-02"
   }
  ]
 }

@@ -76,7 +76,7 @@ export const markNotifsRead = (ids: string[]) => {
 };
 
 // --- Notifications (derived, local only) ------------------------------------
-export type GardenNotif = { id: string; icon: string; title: string; body: string; action: 'daily' | 'wallet' | 'profile' | 'discover' };
+export type GardenNotif = { id: string; icon: string; title: string; body: string; action: 'daily' | 'wallet' | 'profile' | 'discover' | 'events' };
 export interface NotifInputs {
   today: string; dailyDone: boolean; streak: number;
   badges: { id: string; title: string; icon: string; day?: string }[];
@@ -86,6 +86,9 @@ export interface NotifInputs {
 /** Deterministic inbox from current state; ids stable so read-state sticks. */
 export function buildNotifications(i: NotifInputs): GardenNotif[] {
   const out: GardenNotif[] = [];
+  out.push({ id: `event-live-${i.today}`, icon: '✦', title: 'Comeback Countdown Live is joinable now',
+    body: 'In-app event demo: polls, fictional chat and a sourced quiz round. Earn the Live Garden Guest badge.',
+    action: 'events' });
   if (!i.dailyDone) out.push({ id: `daily-${i.today}`, icon: '⭐', title: "Today's quiz is ready",
     body: 'Answer it to earn bonus coins and keep your streak alive.', action: 'daily' });
   if (i.streak >= 2) out.push({ id: `streak-${i.today}-${i.streak}`, icon: '🔥',

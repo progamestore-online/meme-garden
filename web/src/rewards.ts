@@ -67,6 +67,7 @@ export const badges: Badge[] = [
   { id: 'daily-3', title: 'Daily Devotee', icon: '⭐', criteria: 'Play quizzes 3 calendar days in a row' },
   { id: 'collector', title: 'Collector', icon: '🛍️', criteria: 'Unlock your first cosmetic' },
   { id: 'collector-3', title: 'Style Icon', icon: '✨', criteria: 'Unlock 3 cosmetics' },
+  { id: 'event-guest', title: 'Live Garden Guest', icon: '✦', criteria: 'Join a live-style garden event' },
 ];
 
 export type AnsweredRecord = { choice: number; correct: boolean; day: string; earned: number };
@@ -332,4 +333,14 @@ export function grantCommentReward(postId: string, now = new Date()): { earned: 
   wallet.lifetimeEarned += COMMENT_REWARD;
   persist(wallet);
   return { earned: COMMENT_REWARD, wallet };
+}
+
+/** Participation badge for joining a live-style event. Badge only, no
+ * coins, and granted once ever so it cannot be farmed by rejoining. */
+export function grantEventBadge(now = new Date()): { earned: boolean; wallet: Wallet } {
+  const wallet = getWallet(now);
+  if (wallet.badgeDays['event-guest']) return { earned: false, wallet };
+  wallet.badgeDays = { ...wallet.badgeDays, 'event-guest': dayKeyOf(now) };
+  persist(wallet);
+  return { earned: true, wallet };
 }

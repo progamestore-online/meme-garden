@@ -40,6 +40,12 @@ const PATHS: Record<string, string[]> = {
   link: ['M10 14a4 4 0 0 0 6 0l3-3a4 4 0 1 0-5.7-5.7L12 6.6', 'M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 1 0 5.7 5.7L12 17.4'],
   trash: ['M5 7h14', 'M9 7V4h6v3', 'M7 7l1 13h8l1-13'],
   settings: ['M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z', 'M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2.1 2.1M15.9 15.9L18 18M18 6l-2.1 2.1M8.1 15.9L6 18'],
+  calendar: ['M5 6h14v14H5z', 'M5 10h14', 'M8.5 3.5V7', 'M15.5 3.5V7', 'M8.5 14h.01', 'M12 14h.01', 'M15.5 14h.01'],
+  broadcast: ['M12 12h.01', 'M9 9a4.2 4.2 0 0 0 0 6', 'M15 9a4.2 4.2 0 0 1 0 6', 'M6.5 6.5a8 8 0 0 0 0 11', 'M17.5 6.5a8 8 0 0 1 0 11'],
+  poll: ['M5 20V10', 'M12 20V4', 'M19 20v-7', 'M3.5 20h17'],
+  copy: ['M9 9h11v11H9z', 'M5 15H4V4h11v1'],
+  download: ['M12 4v11', 'M6.5 10.5L12 16l5.5-5.5', 'M5 20h14'],
+  users: ['M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z', 'M3 20c.9-3.2 3.2-5 6-5s5.1 1.8 6 5', 'M16 8.5a3.5 3.5 0 0 1 0 6', 'M18.5 15.4c1.4.8 2.3 2.3 2.7 4.6'],
 };
 export type IconName = keyof typeof PATHS;
 export function Icon({ name, size = 24, filled = false }: { name: IconName; size?: number; filled?: boolean }) {

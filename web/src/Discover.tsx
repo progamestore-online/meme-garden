@@ -13,10 +13,14 @@ import { storyScripts } from './stories';
 import { addRecentSearch, clearRecentSearches, hashtagsFor, matches,
   postsWithSound, postsWithTag, toggleFavSound, toggleFollowTag, trendingTags } from './discover';
 import type { DiscoverState, GardenNotif } from './discover';
+import { EventCalendar, EventRoom } from './Events';
+import type { EventInstance } from './events';
+import type { Wallet } from './rewards';
 
 export type DiscoverTarget =
   | { kind: 'discover' } | { kind: 'sound'; clipId: string }
-  | { kind: 'tag'; tag: string } | { kind: 'notifs' } | { kind: 'interests' };
+  | { kind: 'tag'; tag: string } | { kind: 'notifs' } | { kind: 'interests' }
+  | { kind: 'events' };
 
 const kindLabel = (p: Post) => p.quiz ? 'Quiz' : p.duet ? 'Duet' : p.story ? 'Story' : p.template ? 'Template' : 'Meme';
 export function PostGrid({ posts, onOpen }: { posts: Post[]; onOpen: (p: Post) => void }) {
@@ -38,12 +42,16 @@ type Props = {
   onOpenKnowledge: () => void; onNotifAction: (n: GardenNotif) => void;
   onSaveInterests: (interests: string[]) => void; soundOn: boolean;
   onOpenSound: (clipId: string) => void; onOpenPostTag: (tag: string) => void; onOpenTopics: () => void;
+  onWallet: (w: Wallet) => void;
 };
 export function DiscoverPage(props: Props) {
   const { target, posts, state, onState } = props;
   const [query, setQuery] = useState('');
+  const [room, setRoom] = useState<EventInstance | null>(null);
   const [playing, setPlaying] = useState<string | null>(null);
   const [picked, setPicked] = useState<string[]>(state.interests ?? []);
+  // Hooks must run before every early return below (room/sound/tag/...).
+  const trending = useMemo(() => [...posts].sort((a, b) => b.likeCount - a.likeCount).slice(0, 9), [posts]);
   const q = query.trim();
   const preview = (clipId: string) => {
     if (playing === clipId) { stopMusic(); setPlaying(null); }
@@ -53,6 +61,13 @@ export function DiscoverPage(props: Props) {
     <button className="back-button" onClick={props.onClose} aria-label="Back to feed">‹ Feed</button>
     <h1>{title}</h1>{sub && <p>{sub}</p>}</header>;
 
+  if (room) return <EventRoom instance={room} onBack={() => setRoom(null)} onWallet={props.onWallet} />;
+  if (target.kind === 'events') {
+    return <section className="create-hub discover" aria-label="Live events">
+      {head('Live events', 'Rolling local schedule — one event is always joinable now as a demo')}
+      <EventCalendar onJoin={setRoom} />
+    </section>;
+  }
   if (target.kind === 'sound') {
     const clip = musicCatalogue.find(c => c.id === target.clipId) ?? musicCatalogue[0];
     const using = postsWithSound(posts, clip.id);
@@ -119,7 +134,6 @@ export function DiscoverPage(props: Props) {
   const foundTemplates = q ? templates.filter(t => matches(q, t.title, t.category, t.subcategory)).slice(0, 6) : [];
   const foundQuiz = q ? libraryRecords.filter(r => (r.type === 'quiz' || r.type === 'trivia')
     && matches(q, libraryCardText(r), r.groupId)).slice(0, 6) : [];
-  const trending = useMemo(() => [...posts].sort((a, b) => b.likeCount - a.likeCount).slice(0, 9), [posts]);
   const stories = posts.filter(p => p.story).slice(0, 6);
   const quizzes = posts.filter(p => p.quiz).slice(0, 6);
   const search = (term: string) => { setQuery(term); if (term.trim()) onState(addRecentSearch(term)); };
@@ -131,6 +145,7 @@ export function DiscoverPage(props: Props) {
         placeholder="Search posts, creators, sounds, #tags…"
         value={query} onChange={e => setQuery(e.target.value)}
         onKeyDown={e => { if (e.key === 'Enter') search(query); }} /></label>
+    {!q && <EventCalendar onJoin={setRoom} />}
     {!q && state.recentSearches.length > 0 && <>
       <h3 className="profile-grid-title">Recent searches</h3>
       <div className="chips">{state.recentSearches.map(r =>
