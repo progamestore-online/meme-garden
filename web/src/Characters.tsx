@@ -1,23 +1,52 @@
 import { useEffect, useState } from 'react';
 import {
-  characterAccessories, characterAnimations, characterExpressions, characterHair, characterNames,
-  characterOutfits, characterPalettes, characterPoses, characterTypes, createCharacter,
-  defaultCharacterRecipe, deleteCharacter, duplicateCharacter, listCharacters, updateCharacter,
+  characterAccessories, characterAnimations, characterAuras, characterBlush, characterEars,
+  characterExpressions, characterEyes, characterFrames, characterHair, characterHairColors,
+  characterMouths, characterNames, characterOutfits, characterPalettes, characterPoses,
+  characterProps, characterRarity, characterScenes, characterShoes, characterSkinTones,
+  characterStyleTags, characterTails, characterTypes, createCharacter, defaultCharacterRecipe,
+  deleteCharacter, duplicateCharacter, listCharacters, randomCharacterName, randomCharacterRecipe,
+  toggleFavouriteCharacter, updateCharacter,
 } from './characters';
 import type { CharacterArtifact, CharacterRecipe } from './characters';
 import { CharacterArt } from './CharacterArt';
 import type { Post } from './localStore';
 
 const label = (id: string) => id.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-const dimensions: { key: keyof CharacterRecipe; title: string; options: { id: string; label: string }[] }[] = [
-  { key: 'type', title: 'Character type', options: characterTypes.map(id => ({ id, label: label(id) })) },
-  { key: 'expression', title: 'Face', options: characterExpressions.map(id => ({ id, label: label(id) })) },
-  { key: 'hair', title: 'Hair', options: characterHair.map(id => ({ id, label: label(id) })) },
-  { key: 'palette', title: 'Colours', options: characterPalettes.map(p => ({ id: p.id, label: p.label })) },
-  { key: 'outfit', title: 'Outfit', options: characterOutfits.map(o => ({ id: o.id, label: o.label })) },
-  { key: 'accessory', title: 'Accessory', options: characterAccessories.map(id => ({ id, label: label(id) })) },
-  { key: 'pose', title: 'Pose', options: characterPoses.map(id => ({ id, label: label(id) })) },
-  { key: 'animation', title: 'Animation', options: characterAnimations.map(id => ({ id, label: label(id) })) },
+type Option = { id: string; label: string; swatch?: string };
+type Dimension = { key: keyof CharacterRecipe; title: string; options: Option[] };
+const plain = (list: readonly string[]): Option[] => list.map(id => ({ id, label: label(id) }));
+const tabs: { id: string; title: string; dimensions: Dimension[] }[] = [
+  { id: 'character', title: 'Character', dimensions: [
+    { key: 'type', title: 'Character type', options: plain(characterTypes) },
+  ] },
+  { id: 'face', title: 'Face', dimensions: [
+    { key: 'expression', title: 'Expression', options: plain(characterExpressions) },
+    { key: 'eyes', title: 'Eyes', options: plain(characterEyes) },
+    { key: 'mouth', title: 'Mouth', options: plain(characterMouths) },
+    { key: 'blush', title: 'Blush', options: plain(characterBlush) },
+    { key: 'skin', title: 'Skin / fur colour', options: characterSkinTones.map(s => ({ id: s.id, label: s.label, swatch: s.color || undefined })) },
+  ] },
+  { id: 'hair', title: 'Hair', dimensions: [
+    { key: 'hair', title: 'Hair style', options: plain(characterHair) },
+    { key: 'hairColor', title: 'Hair colour', options: characterHairColors.map(c => ({ id: c.id, label: c.label, swatch: c.color || undefined })) },
+    { key: 'ears', title: 'Ears & extras', options: plain(characterEars) },
+    { key: 'tail', title: 'Tail', options: plain(characterTails) },
+  ] },
+  { id: 'outfit', title: 'Outfit', dimensions: [
+    { key: 'outfit', title: 'Outfit', options: characterOutfits.map(o => ({ id: o.id, label: o.label, swatch: o.color })) },
+    { key: 'shoes', title: 'Shoes', options: plain(characterShoes) },
+    { key: 'accessory', title: 'Accessory', options: plain(characterAccessories) },
+    { key: 'prop', title: 'Held prop', options: plain(characterProps) },
+  ] },
+  { id: 'scene', title: 'Scene', dimensions: [
+    { key: 'palette', title: 'Colours', options: characterPalettes.map(p => ({ id: p.id, label: p.label, swatch: p.bg })) },
+    { key: 'scene', title: 'Background scene', options: plain(characterScenes) },
+    { key: 'frame', title: 'Card frame', options: plain(characterFrames) },
+    { key: 'aura', title: 'Aura', options: plain(characterAuras) },
+    { key: 'pose', title: 'Pose', options: plain(characterPoses) },
+    { key: 'animation', title: 'Animation', options: plain(characterAnimations) },
+  ] },
 ];
 
 export function Characters({ posts, onUse, onShowPosts }: {
@@ -28,6 +57,9 @@ export function Characters({ posts, onUse, onShowPosts }: {
   const [characters, setCharacters] = useState<CharacterArtifact[] | null>(null);
   const [error, setError] = useState('');
   const [draft, setDraft] = useState<CharacterRecipe | null>(null);
+  const [history, setHistory] = useState<CharacterRecipe[]>([]);
+  const [tab, setTab] = useState('character');
+  const [sort, setSort] = useState<'all' | 'favourites' | 'recent'>('all');
   const [editingId, setEditingId] = useState<string | null>(null);
   const [menuId, setMenuId] = useState<string | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
@@ -41,13 +73,17 @@ export function Characters({ posts, onUse, onShowPosts }: {
     try { action(); refresh(); setMenuId(null); setConfirmDeleteId(null); }
     catch (e) { setError(e instanceof Error ? e.message : 'Something went wrong.'); }
   }
-  function startCreate() {
-    setEditingId(null);
-    setDraft({ ...defaultCharacterRecipe, name: characterNames[Math.floor(Math.random() * characterNames.length)] });
+  function openDraft(recipe: CharacterRecipe, editId: string | null) {
+    setEditingId(editId); setDraft(recipe); setHistory([]); setTab('character'); setMenuId(null);
+    setNamePage(Math.max(0, Math.floor(characterNames.indexOf(recipe.name) / 8)));
   }
-  function startEdit(artifact: CharacterArtifact) {
-    setEditingId(artifact.artifactId); setDraft({ ...artifact.recipe }); setMenuId(null);
-    setNamePage(Math.max(0, Math.floor(characterNames.indexOf(artifact.recipe.name) / 8)));
+  function startCreate() {
+    openDraft({ ...defaultCharacterRecipe, name: randomCharacterName() }, null);
+  }
+  function change(next: CharacterRecipe) {
+    if (!draft) return;
+    setHistory(h => [...h.slice(-29), draft]);
+    setDraft(next);
   }
   function save() {
     if (!draft) return;
@@ -57,19 +93,53 @@ export function Characters({ posts, onUse, onShowPosts }: {
     });
   }
   const nameOptions = characterNames.slice(namePage * 8, namePage * 8 + 8);
+  const visible = (characters ?? [])
+    .filter(c => sort !== 'favourites' || c.favourite)
+    .slice()
+    .sort((a, b) => sort === 'recent' ? b.updatedAt - a.updatedAt
+      : sort === 'all' ? Number(b.favourite ?? false) - Number(a.favourite ?? false) : 0);
+  const rarity = draft ? characterRarity(draft) : null;
   return <section className="characters" aria-label="My characters">
     <header><small>PRIVATE • SAVED LOCALLY ON THIS DEVICE</small><h1>My characters</h1>
       <p>Your collectible characters for recurring memes. They live only in this browser or installed app on this device.</p></header>
     {error && <div className="error inline" role="alert">{error}<button onClick={() => setError('')} aria-label="Dismiss error">×</button></div>}
     {draft ? <div className="character-editor">
-      <div className="character-preview"><CharacterArt recipe={draft} animated /><strong>{draft.name}</strong></div>
+      <div className="character-preview">
+        <CharacterArt recipe={draft} animated />
+        <strong>{draft.name}</strong>
+        <span className={`rarity rarity-${rarity!.tier.toLowerCase()}`}>{'★'.repeat(rarity!.stars)} {rarity!.tier}</span>
+        <span className="style-tags">{characterStyleTags(draft).map(t => <em key={t}>{t}</em>)}</span>
+      </div>
       <h2>{editingId ? 'Edit character' : 'Create a character'}</h2>
-      <h3>Name</h3>
-      <div className="chips">{nameOptions.map(name => <button key={name} aria-pressed={draft.name === name} onClick={() => setDraft({ ...draft, name })}>{name}</button>)}
-        <button onClick={() => setNamePage(p => (p + 1) % Math.ceil(characterNames.length / 8))}>More names</button></div>
-      {dimensions.map(dim => <div key={dim.key}><h3>{dim.title}</h3>
-        <div className="chips">{dim.options.map(option => <button key={option.id} aria-pressed={draft[dim.key] === option.id}
-          onClick={() => setDraft({ ...draft, [dim.key]: option.id })}>{option.label}</button>)}</div></div>)}
+      <div className="designer-tools">
+        <button onClick={() => change(randomCharacterRecipe(Math.random, draft.name))}>🎲 Randomise</button>
+        <button disabled={history.length === 0} onClick={() => {
+          setDraft(history[history.length - 1]); setHistory(history.slice(0, -1));
+        }}>↩ Undo</button>
+        <button onClick={() => change({ ...defaultCharacterRecipe, name: draft.name })}>Reset</button>
+        <button onClick={() => change({ ...draft, name: randomCharacterName() })}>🎲 New name</button>
+      </div>
+      {characters && characters.length > 0 && <div>
+        <h3>Copy a look</h3>
+        <div className="chips">{characters.map(c => <button key={c.artifactId}
+          aria-label={`Copy look of ${c.recipe.name}`}
+          onClick={() => change({ ...c.recipe, name: draft.name })}>{c.recipe.name}</button>)}</div>
+      </div>}
+      <div className="designer-tabs" role="tablist" aria-label="Designer sections">
+        {tabs.map(t => <button key={t.id} role="tab" aria-selected={tab === t.id}
+          aria-pressed={tab === t.id} onClick={() => setTab(t.id)}>{t.title}</button>)}
+      </div>
+      {tab === 'character' && <>
+        <h3>Name</h3>
+        <div className="chips">{nameOptions.map(name => <button key={name} aria-pressed={draft.name === name} onClick={() => change({ ...draft, name })}>{name}</button>)}
+          <button onClick={() => setNamePage(p => (p + 1) % Math.ceil(characterNames.length / 8))}>More names</button></div>
+      </>}
+      {tabs.find(t => t.id === tab)!.dimensions.map(dim => <div key={dim.key}><h3>{dim.title}</h3>
+        <div className="chips option-grid">{dim.options.map(option => <button key={option.id}
+          aria-label={`${dim.title}: ${option.label}`} aria-pressed={draft[dim.key] === option.id}
+          onClick={() => change({ ...draft, [dim.key]: option.id })}>
+          {option.swatch && <span className="swatch" style={{ background: option.swatch }} aria-hidden="true" />}
+          {option.label}</button>)}</div></div>)}
       <div className="character-actions">
         <button onClick={() => { setDraft(null); setEditingId(null); }}>Cancel</button>
         <button className="primary" onClick={save}>{editingId ? 'Save changes' : 'Save character'}</button>
@@ -80,22 +150,34 @@ export function Characters({ posts, onUse, onShowPosts }: {
           <button className="primary" onClick={startCreate}>＋ Create your first character</button>
         </div>
       : <>
+        <div className="chips sort-chips" aria-label="Sort characters">
+          {([['all', 'All'], ['favourites', '★ Favourites'], ['recent', 'Recent']] as const).map(([id, text]) =>
+            <button key={id} aria-pressed={sort === id} onClick={() => setSort(id)}>{text}</button>)}
+        </div>
+        {visible.length === 0 && <p>No favourite characters yet. Tap ☆ on a character to favourite it.</p>}
         <div className="character-grid">
           <button className="character-card create-card" onClick={startCreate}><span aria-hidden="true">＋</span><strong>New character</strong></button>
-          {characters.map(artifact => {
+          {visible.map(artifact => {
             const postCount = posts.filter(p => p.character?.artifactId === artifact.artifactId
               || Object.values(p.template?.cast ?? {}).some(c => c.kind === 'own' && c.character.artifactId === artifact.artifactId)).length;
+            const r = characterRarity(artifact.recipe);
             return <article className="character-card" key={artifact.artifactId}>
-              <button className="character-open" onClick={() => startEdit(artifact)} aria-label={`Edit ${artifact.recipe.name}`}>
+              <button className="character-open" onClick={() => openDraft({ ...artifact.recipe }, artifact.artifactId)} aria-label={`Edit ${artifact.recipe.name}`}>
                 <CharacterArt recipe={artifact.recipe} /><strong>{artifact.recipe.name}</strong>
+                <span className={`rarity rarity-${r.tier.toLowerCase()}`}>{'★'.repeat(r.stars)} {r.tier}</span>
+                <span className="style-tags">{characterStyleTags(artifact.recipe).map(t => <em key={t}>{t}</em>)}</span>
                 <small>{postCount} {postCount === 1 ? 'post' : 'posts'}</small>
               </button>
+              <button className="character-fav" aria-label={`${artifact.favourite ? 'Unfavourite' : 'Favourite'} ${artifact.recipe.name}`}
+                aria-pressed={!!artifact.favourite}
+                onClick={() => perform(() => toggleFavouriteCharacter(artifact.artifactId))}>{artifact.favourite ? '★' : '☆'}</button>
               <button className="character-menu-button" aria-label={`More actions for ${artifact.recipe.name}`}
                 aria-expanded={menuId === artifact.artifactId}
                 onClick={() => { setMenuId(menuId === artifact.artifactId ? null : artifact.artifactId); setConfirmDeleteId(null); }}>•••</button>
               {menuId === artifact.artifactId && <div className="character-menu">
                 <button onClick={() => onUse(artifact)}>Use in meme</button>
                 <button onClick={() => onShowPosts(artifact)}>View their posts</button>
+                <button onClick={() => openDraft({ ...artifact.recipe, name: randomCharacterName() }, null)}>Copy look</button>
                 <button onClick={() => perform(() => duplicateCharacter(artifact.artifactId))}>Duplicate</button>
                 {confirmDeleteId === artifact.artifactId
                   ? <button className="danger" onClick={() => perform(() => deleteCharacter(artifact.artifactId))}>Confirm delete</button>

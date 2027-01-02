@@ -89,3 +89,90 @@ describe('character artifact library', () => {
     expect(library).not.toContain('<textarea');
   });
 });
+
+import {
+  characterAuras, characterBlush, characterCombinationCount, characterEars, characterEyes,
+  characterFrames, characterHairColors, characterMouths, characterProps, characterRarity,
+  characterScenes, characterShoes, characterSkinTones, characterStyleTags, characterTails,
+  characterTypes, randomCharacterRecipe, toggleFavouriteCharacter,
+} from './characters';
+
+describe('character designer v2', () => {
+  const v1 = {
+    version: 1, name: 'Mochi Paws', type: 'cat', expression: 'happy', hair: 'tuft',
+    palette: 'peach', outfit: 'hoodie', accessory: 'bow', pose: 'wave', animation: 'pop',
+  };
+  it('migrates v1 recipes and snapshots to v2 defaults that render identically', () => {
+    const migrated = validateCharacterRecipe(v1)!;
+    expect(migrated.version).toBe(2);
+    expect(migrated).toMatchObject({ skin: 'palette', hairColor: 'palette', eyes: 'classic', mouth: 'classic', blush: 'pink', ears: 'auto', tail: 'none', shoes: 'none', prop: 'none', scene: 'palette', frame: 'none', aura: 'none' });
+    const html = renderToStaticMarkup(createElement(CharacterArt, { recipe: migrated }));
+    expect(html).toContain('frame-none');
+    expect(html).toContain('#ffe9d6'); // palette background circle preserved
+    // Old artifact in storage loads and re-saves as v2 without data loss.
+    const id = '123e4567-e89b-42d3-a456-426614174000';
+    data.set('meme-garden-artifacts-v1', JSON.stringify({ version: 1, artifacts: [{ version: 1, kind: 'character', artifactId: id, createdAt: 1, updatedAt: 2, recipe: v1 }] }));
+    expect(listCharacters()[0].recipe).toEqual(migrated);
+    const post = addPost({ version: '1', topicId: 'pets', patternId: 'pet-pattern-1', choices: { animal: 'cat', mood: 'napping' }, artId: 'cat', character: { artifactId: id, recipe: v1 as never } }, 'pop');
+    expect(getPosts().find(p => p.postId === post)?.character?.recipe).toEqual(migrated);
+  });
+  it('rejects invalid v2 values and unknown fields', () => {
+    const good = { ...defaultCharacterRecipe };
+    expect(validateCharacterRecipe(good)).toEqual(good);
+    expect(validateCharacterRecipe({ ...good, prop: 'rocket' })).toBeNull();
+    expect(validateCharacterRecipe({ ...good, scene: 'moon' })).toBeNull();
+    expect(validateCharacterRecipe({ ...good, skin: '#fff' })).toBeNull();
+    expect(validateCharacterRecipe({ ...good, extra: 1 })).toBeNull();
+    const { aura: _aura, ...missing } = good;
+    expect(validateCharacterRecipe(missing)).toBeNull();
+  });
+  it('randomise always produces valid, varied recipes', () => {
+    let seed = 42;
+    const rng = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+    const seen = new Set<string>();
+    for (let i = 0; i < 200; i++) {
+      const r = randomCharacterRecipe(rng);
+      expect(validateCharacterRecipe(r)).toEqual(r);
+      seen.add(JSON.stringify(r));
+    }
+    expect(seen.size).toBeGreaterThan(190);
+    expect(randomCharacterRecipe(rng, 'Mochi Paws').name).toBe('Mochi Paws');
+    expect(characterCombinationCount).toBeGreaterThan(1e12);
+  });
+  it('every new option renders distinct valid SVG art', () => {
+    const base = { ...defaultCharacterRecipe };
+    const dims: [string, readonly string[]][] = [
+      ['type', characterTypes], ['eyes', characterEyes], ['mouth', characterMouths],
+      ['blush', characterBlush], ['ears', characterEars], ['tail', characterTails],
+      ['shoes', characterShoes], ['prop', characterProps], ['scene', characterScenes],
+      ['frame', characterFrames], ['aura', characterAuras],
+      ['skin', characterSkinTones.map(s => s.id)], ['hairColor', characterHairColors.map(c => c.id)],
+    ];
+    for (const [key, options] of dims) {
+      const renders = new Set<string>();
+      for (const option of options) {
+        const recipe = { ...base, [key]: option };
+        expect(validateCharacterRecipe(recipe), `${key}=${option}`).not.toBeNull();
+        const html = renderToStaticMarkup(createElement(CharacterArt, { recipe }));
+        expect(html).toContain('<svg');
+        expect(html).not.toContain('NaN');
+        expect(html).not.toContain('undefined');
+        renders.add(html);
+      }
+      // 'palette'/'auto'/'classic' defaults may coincide with one explicit
+      // option, but options must overwhelmingly change the artwork.
+      expect(renders.size, key).toBeGreaterThanOrEqual(options.length - 1);
+    }
+  });
+  it('rarity and style tags are deterministic; favourites persist', () => {
+    const r = { ...defaultCharacterRecipe, prop: 'lightstick', scene: 'stage', aura: 'sparkles' };
+    expect(characterRarity(r)).toEqual(characterRarity({ ...r }));
+    expect(['Common', 'Rare', 'Epic', 'Legendary']).toContain(characterRarity(r).tier);
+    expect(characterStyleTags(r)).toContain('lightstick');
+    const a = createCharacter(r);
+    expect(toggleFavouriteCharacter(a.artifactId).favourite).toBe(true);
+    expect(listCharacters()[0].favourite).toBe(true);
+    expect(toggleFavouriteCharacter(a.artifactId).favourite).toBeUndefined();
+    expect(listCharacters()[0].favourite).toBeUndefined();
+  });
+});

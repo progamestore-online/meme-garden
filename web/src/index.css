@@ -153,3 +153,26 @@
 .empty{display:grid;gap:.8rem;justify-items:center}
 .template-footer{position:sticky;bottom:0;background:#f6f8ed;padding:.7rem 0 calc(.7rem + env(safe-area-inset-bottom));z-index:2}
 @media(max-height:500px){.post-meta{right:13rem}.scene-caption{max-height:34%;overflow:hidden}.character-preview .art{width:6rem;height:6rem}.template-fictional{display:none}}
+/* Character designer v2 */
+.designer-tools{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.designer-tools button{border:1px solid #ccdccc;background:#f6f8ed;color:#344b3b;border-radius:.8rem;padding:.65rem .9rem;min-height:44px;font-weight:700}
+.designer-tools button:disabled{opacity:.4}
+.designer-tabs{display:flex;gap:.4rem;overflow-x:auto;padding:.4rem 0;scrollbar-width:none;position:sticky;top:0;background:white;z-index:1}
+.designer-tabs button{flex:0 0 auto;border:1px solid #ccdccc;background:white;color:#344b3b;border-radius:2rem;padding:.6rem 1rem;min-height:44px;font-weight:700}
+.designer-tabs [aria-pressed=true]{background:#273c32;color:#eaf5df;border-color:#273c32}
+.option-grid button{display:inline-flex;align-items:center;gap:.45rem}
+.swatch{width:1.05rem;height:1.05rem;border-radius:50%;border:2px solid #00000026;flex:0 0 auto}
+.rarity{font-size:.78rem;font-weight:800;letter-spacing:.02em}
+.rarity-common{color:#7a8a7d}.rarity-rare{color:#2e7fb8}.rarity-epic{color:#8a4fd0}.rarity-legendary{color:#d9930d}
+.style-tags{display:flex;flex-wrap:wrap;gap:.3rem;justify-content:center}
+.style-tags em{font-style:normal;font-size:.68rem;background:#eef4e6;color:#4a6353;border-radius:2rem;padding:.16rem .55rem;text-transform:capitalize}
+.character-fav{position:absolute;top:.4rem;left:.4rem;border:0;background:#eef4e6;border-radius:2rem;min-width:44px;min-height:36px;color:#d9930d;font-size:1.05rem}
+.sort-chips{margin-top:1rem}
+.character-art.frame-rounded{border:4px solid #9ed08a;border-radius:1.4rem;overflow:hidden}
+.character-art.frame-gold{border:5px solid #e3b341;border-radius:1rem;box-shadow:0 0 0 2px #fff3cf inset;overflow:hidden}
+.character-art.frame-holographic{border:5px solid transparent;border-radius:1.2rem;background:linear-gradient(135deg,#f9a8d4,#93c5fd,#6ee7b7,#fde68a);padding:3px;overflow:hidden}
+.character-art.frame-polaroid{border:6px solid white;border-bottom-width:22px;border-radius:.4rem;box-shadow:0 4px 14px #0003;overflow:hidden;background:white}
+.character-art.frame-sticker{border:6px solid white;border-radius:1.6rem;box-shadow:0 3px 10px #0003;overflow:hidden;background:white}
+.char-aura{animation:char-aura-float 2.6s ease-in-out infinite alternate}
+@keyframes char-aura-float{from{transform:translateY(2px)}to{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.char-aura{animation:none}}
