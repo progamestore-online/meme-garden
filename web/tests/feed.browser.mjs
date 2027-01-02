@@ -35,6 +35,29 @@ try {
     assert.equal(feedLayout.railRows, 1, 'topic rail is a single row');
     assert.ok(feedLayout.minTarget >= 44, 'topic touch targets >= 44px');
     assert.ok(feedLayout.overflowX <= 0, 'feed no horizontal overflow');
+    // Quiz posts: seeded first, choice tap answers without advancing feed.
+    assert.match(await caption(), /SQUARE ONE/, 'seeded quiz post first');
+    assert.equal(await page.locator('.quiz-choices button').count(), 4, 'four quiz choices');
+    const quizLayout = await page.evaluate(() => {
+      const panel = document.querySelector('.quiz-panel').getBoundingClientRect();
+      const side = document.querySelector('.side-actions').getBoundingClientRect();
+      const nav = document.querySelector('.bottom-nav').getBoundingClientRect();
+      return { panelRight: panel.right, sideLeft: side.left, panelBottom: panel.bottom, navTop: nav.top,
+        minChoice: Math.min(...[...document.querySelectorAll('.quiz-choices button')].map(b => b.getBoundingClientRect().height)) };
+    });
+    assert.ok(quizLayout.panelRight <= quizLayout.sideLeft + 1, 'quiz choices clear of side actions');
+    assert.ok(quizLayout.panelBottom <= quizLayout.navTop, 'quiz panel clear of bottom nav');
+    assert.ok(quizLayout.minChoice >= 44, 'quiz choice touch targets >= 44px');
+    await page.locator('.quiz-choices button').filter({ hasText: 'BLACKPINK' }).tap();
+    assert.match(await caption(), /SQUARE ONE/, 'choice tap does not advance feed');
+    assert.match(await page.locator('.quiz-reveal').innerText(), /Correct!.*\+55/, 'correct reveal pays 55 coins');
+    assert.match(await page.locator('.quiz-reveal').innerText(), /Source:/, 'quiz source shown');
+    assert.equal(await page.getByLabel(/Open quiz wallet, 85 coins/).count(), 1, 'wallet chip shows 85');
+    await page.getByLabel(/Open quiz wallet/).tap();
+    assert.equal(await page.getByRole('dialog', { name: 'Quiz wallet' }).count(), 1, 'wallet opens');
+    assert.match(await page.locator('.wallet-sheet').innerText(), /First Bloom/, 'badge shown in wallet');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'wallet no overflow');
+    await page.getByLabel('Close wallet').tap();
     await page.getByRole('button', { name: 'Search topics and artists' }).tap();
     await page.getByLabel('Search topics and artists').fill('Yunah');
     assert.equal(await page.getByRole('button', { name: 'Yunah', exact: true }).count(), 1);
@@ -42,7 +65,7 @@ try {
     assert.equal(await page.locator('.topic-picker input').count(), 0, 'topic search collapses after pick');
     await page.getByRole('button', { name: 'All', exact: true }).tap();
     const first = await caption();
-    await page.locator('.stage-tap').tap();
+    await page.locator('.stage-tap').tap({ position: { x: width / 2, y: 200 } }); // tap art, not quiz choices
     assert.notEqual(await caption(), first, 'stage tap advances');
     const second = await caption();
     const cdp = await context.newCDPSession(page);
@@ -120,6 +143,10 @@ try {
     await page.getByRole('button', { name: 'Background scene: Stage' }).tap();
     await page.getByRole('button', { name: 'Aura: Sparkles' }).tap();
     assert.equal(await page.locator('.character-preview .rarity').count(), 1, 'rarity shown');
+    const goldFrame = page.getByRole('button', { name: /Card frame: Gold, locked, unlock for 120 coins/ });
+    await goldFrame.scrollIntoViewIfNeeded(); await goldFrame.tap();
+    assert.equal(await goldFrame.getAttribute('aria-pressed'), 'false', 'locked frame not selected');
+    assert.match(await page.locator('.wallet-message').innerText(), /need 35 more/, 'insufficient balance explained');
     await page.getByRole('button', { name: /Randomise/ }).tap();
     await page.getByRole('button', { name: /Undo/ }).tap();
     assert.equal(await page.getByRole('button', { name: 'Aura: Sparkles' }).getAttribute('aria-pressed'), 'true', 'undo restores design');
@@ -372,6 +399,26 @@ try {
     }
     await page.getByLabel('Close export').tap();
     await page.getByText('Home', { exact: true }).tap();
+    // Quiz composer: auto question from library, post, remove.
+    await page.getByText('Create', { exact: true }).tap();
+    const postQuiz = page.getByRole('button', { name: 'Post quiz to garden' });
+    await postQuiz.scrollIntoViewIfNeeded();
+    assert.equal(await page.locator('.quiz-composer-preview').count(), 1, 'quiz composer auto question');
+    await postQuiz.tap();
+    assert.equal(await page.locator('.feed-stage .quiz-scene').count(), 1, 'composed quiz post in feed');
+    assert.match(await page.locator('.post-meta').innerText(), /Quiz post/);
+    await page.getByLabel('Remove your meme').tap(); await page.getByLabel('Confirm remove your meme').tap();
+    // Shop: spend coins on a cosmetic, persists across reload.
+    await page.getByLabel(/Open quiz wallet/).tap();
+    const starClip = page.getByRole('button', { name: /Unlock · 60/ });
+    await starClip.scrollIntoViewIfNeeded(); await starClip.tap();
+    assert.match(await page.locator('.wallet-message').innerText(), /Unlocked Star Clip/);
+    await page.getByLabel('Close wallet').tap();
+    await page.reload();
+    await page.locator('.scene-caption').waitFor();
+    await page.getByLabel(/Open quiz wallet/).tap();
+    assert.equal(await page.getByRole('button', { name: 'Equipped ✓' }).count() >= 1, true, 'unlock persists equipped');
+    await page.getByLabel('Close wallet').tap();
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     assert.deepEqual(writes, []);
     await context.close();

@@ -1,5 +1,6 @@
 import { content, resolvePattern, resolveRecipe } from '../../src/content.mjs';
 import { getLibraryRecord, libraryCardText } from './kpopLibrary';
+import type { LibraryRecord } from './kpopLibrary';
 import { characterTextStyles, validateCharacterSnapshot } from './characters';
 import type { CharacterSnapshot } from './characters';
 import { validateTemplateRecipe } from './templates';
@@ -9,13 +10,14 @@ import { getMusicClip } from './music';
 type PatternRecipe = { version: string; topicId: string; patternId: string; choices: Record<string, string>; artId: string };
 type BranchRecipe = { version: string; topicId: string; branchId: string; artId: string };
 type LibraryRecipe = { version: string; topicId: string; libraryId: string; artId: string };
+type QuizRecipe = { version: string; topicId: string; quizId: string; artId: string };
 type CharacterPostRecipe = PatternRecipe & { character: CharacterSnapshot };
-type Recipe = PatternRecipe | BranchRecipe | LibraryRecipe | CharacterPostRecipe | TemplateRecipe;
+type Recipe = PatternRecipe | BranchRecipe | LibraryRecipe | QuizRecipe | CharacterPostRecipe | TemplateRecipe;
 export const presets = ['zoom', 'slide', 'pop', 'type-on', 'party', 'spotlight', 'bounce', 'spin', 'wave', 'dance', 'float', 'wiggle', 'jump', 'sway', 'heartbeat', 'sparkle'] as const;
 export type Preset = typeof presets[number];
 type StoredPost = { postId: string; recipe: Recipe; createdAt: number; seeded: boolean; animation?: { version: 1; preset: Preset; textStyle?: string }; music?: { version: 1; clipId: string } };
 type State = { posts: StoredPost[]; likes: string[]; replies: Record<string, string[]> };
-export type Post = StoredPost & { topicId: string; artId: string; patternId?: string; branchId?: string; libraryId?: string; character?: CharacterSnapshot; template?: TemplateRecipe; musicTitle?: string; text: string; liked: boolean; likeCount: number; replies: { reactionId: string; text: string }[] };
+export type Post = StoredPost & { topicId: string; artId: string; patternId?: string; branchId?: string; libraryId?: string; quizId?: string; quiz?: LibraryRecord; character?: CharacterSnapshot; template?: TemplateRecipe; musicTitle?: string; text: string; liked: boolean; likeCount: number; replies: { reactionId: string; text: string }[] };
 const KEY = 'meme-garden-prototype-v1';
 const replyText = new Map(content.replies.map(reply => [reply.id, reply.text]));
 
@@ -27,6 +29,12 @@ function resolve(value: unknown): { recipe: Recipe; text: string } | null {
   }
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
   const v = value as Record<string, unknown>;
+  if (Object.keys(v).sort().join(',') === 'artId,quizId,topicId,version' && v.version === content.version && v.topicId === 'kpop' && typeof v.quizId === 'string' && typeof v.artId === 'string') {
+    const record = getLibraryRecord(v.quizId);
+    const topic = content.topics.find(t => t.id === 'kpop');
+    if (!record || (record.type !== 'quiz' && record.type !== 'trivia') || !topic?.art.includes(v.artId)) return null;
+    return { recipe: { version: content.version, topicId: 'kpop', quizId: record.id, artId: v.artId }, text: libraryCardText(record) };
+  }
   if (Object.keys(v).sort().join(',') === 'artId,libraryId,topicId,version' && v.version === content.version && v.topicId === 'kpop' && typeof v.libraryId === 'string' && typeof v.artId === 'string') {
     const record = getLibraryRecord(v.libraryId);
     const topic = content.topics.find(t => t.id === 'kpop');
@@ -47,8 +55,21 @@ function resolve(value: unknown): { recipe: Recipe; text: string } | null {
   // edits or deletion of the library artifact never change this post.
   return { recipe: { version: v.version, topicId: v.topicId, patternId: v.patternId, choices: { ...(v.choices as Record<string, string>) }, artId: v.artId, ...(character ? { character } : {}) }, text };
 }
+// Seeded interactive quiz posts: one sourced question per group, shown
+// first in the feed (createdAt above branch seeds, below any own post).
+// Existing gardens gain them on load via the missing-seed merge in read();
+// old posts, likes and replies are untouched.
+export const quizSeedIds = [
+  'quiz-group-square-one', 'quiz-group-super-real-me', 'quiz-group-babymons7er',
+  'quiz-collab-ptd', 'quiz-group-oddinary', 'quiz-group-ive-ive',
+  'quiz-group-armageddon', 'quiz-group-sis',
+];
 function seeds(): State {
-  const posts = content.topics.flatMap(topic => topic.branches.map((branch, i) => ({ postId: `seed-${branch.id}`, recipe: { version: content.version, topicId: topic.id, branchId: branch.id, artId: branch.artId ?? topic.art[i % topic.art.length] }, createdAt: i, seeded: true })));
+  const posts: StoredPost[] = content.topics.flatMap(topic => topic.branches.map((branch, i) => ({ postId: `seed-${branch.id}`, recipe: { version: content.version, topicId: topic.id, branchId: branch.id, artId: branch.artId ?? topic.art[i % topic.art.length] }, createdAt: i, seeded: true })));
+  for (const id of quizSeedIds) {
+    const record = getLibraryRecord(id);
+    if (record) posts.push({ postId: `seed-quiz-${id}`, recipe: { version: content.version, topicId: 'kpop', quizId: record.id, artId: record.artId }, createdAt: 50, seeded: true });
+  }
   return { posts, likes: [], replies: {} };
 }
 function read(): State {
@@ -87,7 +108,7 @@ function write(state: State) {
 }
 export function getPosts(): Post[] {
   const state = read();
-  return state.posts.map(p => ({ ...p, ...p.recipe, ...('templateId' in p.recipe ? { template: p.recipe as TemplateRecipe } : {}), text: resolve(p.recipe)!.text, ...(p.music ? { musicTitle: getMusicClip(p.music.clipId)?.title } : {}), liked: state.likes.includes(p.postId), likeCount: Number(state.likes.includes(p.postId)), replies: (state.replies[p.postId] ?? []).map(id => ({ reactionId: id, text: replyText.get(id)! })) }));
+  return state.posts.map(p => ({ ...p, ...p.recipe, ...('templateId' in p.recipe ? { template: p.recipe as TemplateRecipe } : {}), ...('quizId' in p.recipe ? { quiz: getLibraryRecord((p.recipe as QuizRecipe).quizId) } : {}), text: resolve(p.recipe)!.text, ...(p.music ? { musicTitle: getMusicClip(p.music.clipId)?.title } : {}), liked: state.likes.includes(p.postId), likeCount: Number(state.likes.includes(p.postId)), replies: (state.replies[p.postId] ?? []).map(id => ({ reactionId: id, text: replyText.get(id)! })) }));
 }
 const musicField = (clipId?: string | null) => clipId && getMusicClip(clipId) ? { music: { version: 1 as const, clipId } } : {};
 export function addPost(recipe: PatternRecipe & { character?: CharacterSnapshot }, preset: Preset = 'zoom', musicClipId?: string | null, textStyle?: string | null): string {
@@ -106,6 +127,18 @@ export function addLibraryPost(libraryId: string, preset: Preset = 'pop', musicC
   if (!record) throw new Error('Choose an approved library card.');
   const recipe: LibraryRecipe = { version: content.version, topicId: 'kpop', libraryId: record.id, artId: record.artId };
   if (!resolve(recipe)) throw new Error('Choose an approved library card.');
+  const state = read();
+  const postId = crypto.randomUUID();
+  state.posts.push({ postId, recipe, createdAt: Date.now(), seeded: false, animation: { version: 1, preset, ...(textStyle && (characterTextStyles as readonly string[]).includes(textStyle) ? { textStyle } : {}) }, ...musicField(musicClipId) });
+  write(state);
+  return postId;
+}
+export function addQuizPost(libraryId: string, preset: Preset = 'pop', musicClipId?: string | null, textStyle?: string | null): string {
+  if (!presets.includes(preset)) throw new Error('Choose an approved animation.');
+  const record = getLibraryRecord(libraryId);
+  if (!record || (record.type !== 'quiz' && record.type !== 'trivia')) throw new Error('Choose an approved quiz question.');
+  const recipe: QuizRecipe = { version: content.version, topicId: 'kpop', quizId: record.id, artId: record.artId };
+  if (!resolve(recipe)) throw new Error('Choose an approved quiz question.');
   const state = read();
   const postId = crypto.randomUUID();
   state.posts.push({ postId, recipe, createdAt: Date.now(), seeded: false, animation: { version: 1, preset, ...(textStyle && (characterTextStyles as readonly string[]).includes(textStyle) ? { textStyle } : {}) }, ...musicField(musicClipId) });

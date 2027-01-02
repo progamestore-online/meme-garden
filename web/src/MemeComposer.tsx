@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { content, getPatterns, resolvePattern } from '../../src/content.mjs';
-import { addLibraryPost, addPost, addReply, addTemplatePost, getPosts, removeOwnPost, toggleLike, presets } from './localStore';
+import { addLibraryPost, addPost, addQuizPost, addReply, addTemplatePost, getPosts, removeOwnPost, toggleLike, presets } from './localStore';
 import { filterLibrary, getLibraryChoice, getLibraryScore, isCorrect, libraryCardText, libraryCounts, libraryGroups, recordLibraryAnswer } from './kpopLibrary';
 import type { LibraryRecord, LibraryType } from './kpopLibrary';
 import type { Post, Preset } from './localStore';
@@ -19,6 +19,9 @@ import { playMusic, stopMusic } from './music';
 import { dailyChallenge, dailyDoneToday, getDailyState, markDailyDone, playStinger, setSoundEnabled, soundEnabled } from './fx';
 import { libraryRecords } from './kpopLibrary';
 import { ExportSheet, templateExportPayload } from './exporter';
+import { QuizComposer, QuizScene, WalletSheet } from './Quiz';
+import { answerQuiz, getWallet } from './rewards';
+import type { Wallet } from './rewards';
 import type { ExportPayload } from './exporter';
 
 // Confetti / heart burst overlay. Pure CSS particles; hidden under
@@ -50,7 +53,7 @@ function Scene({ text, artId, preset, paused = false, character, textStyle }: { 
 }
 
 const TYPE_LABELS: Record<LibraryType, string> = { fact: 'Did you know', quiz: 'Quiz', trivia: 'Trivia', joke: 'Fan jokes' };
-function Library({ onPost, onExport, musicId, setMusicId }: { onPost: (record: LibraryRecord) => void; onExport: (payload: ExportPayload) => void; musicId: string | null; setMusicId: (id: string | null) => void }) {
+function Library({ onPost, onExport, musicId, setMusicId, wallet, onWallet }: { onPost: (record: LibraryRecord) => void; wallet: Wallet; onWallet: () => void; onExport: (payload: ExportPayload) => void; musicId: string | null; setMusicId: (id: string | null) => void }) {
   const [type, setType] = useState<LibraryType | 'all'>('all');
   const [groupId, setGroupId] = useState('all');
   const [cardIndex, setCardIndex] = useState(0);
@@ -59,6 +62,7 @@ function Library({ onPost, onExport, musicId, setMusicId }: { onPost: (record: L
   const [combo, setCombo] = useState(0);
   const [burst, setBurst] = useState(0);
   const [daily, setDaily] = useState(() => ({ challenge: dailyChallenge(), done: dailyDoneToday(), streak: getDailyState().streak }));
+  const [earned, setEarned] = useState<number | null>(null);
   const cards = filterLibrary(type, groupId);
   const card = cards[Math.min(cardIndex, Math.max(0, cards.length - 1))];
   const storedPick = card ? getLibraryChoice(card.id) : null;
@@ -68,6 +72,8 @@ function Library({ onPost, onExport, musicId, setMusicId }: { onPost: (record: L
   function answer(choiceIndex: number) {
     if (!card || shownPick !== null) return;
     setPicked(choiceIndex);
+    const reward = answerQuiz(card.id, choiceIndex);
+    setEarned(reward.alreadyAnswered ? 0 : reward.earned);
     setScore(recordLibraryAnswer(card, choiceIndex));
     if (isCorrect(card, choiceIndex)) {
       setCombo(c => c + 1); setBurst(b => b + 1); playStinger('correct');
@@ -82,6 +88,7 @@ function Library({ onPost, onExport, musicId, setMusicId }: { onPost: (record: L
   return <section className="library" aria-label="K-pop knowledge library">
     <header><small>SOURCED • LOCAL ONLY</small><h1>K-pop library</h1>
       <p>{libraryCounts.fact} facts · {libraryCounts.quiz} quizzes · {libraryCounts.trivia} trivia · {libraryCounts.joke} fan jokes</p>
+      <p><button className="wallet-chip" onClick={onWallet} aria-label={`Open quiz wallet, ${wallet.balance} coins`}>🪙 {wallet.balance} · Level {Math.floor(Math.sqrt(wallet.lifetimeEarned / 100)) + 1} · 🔥 {wallet.dayStreak} day streak</button></p>
       <p aria-label="Quiz score">Score: {score.correct} / {score.answered} answered
         {combo >= 2 && <strong className="combo-meter" role="status"> 🔥 Combo ×{combo}!</strong>}</p>
       <div className="library-progress">
@@ -118,7 +125,7 @@ function Library({ onPost, onExport, musicId, setMusicId }: { onPost: (record: L
           className={shownPick === null ? '' : i === card.answerIndex ? 'correct' : i === shownPick ? 'wrong' : ''}
           aria-pressed={shownPick === i} onClick={() => answer(i)}>{choice}</button>)}
       </div>}
-      {shownPick !== null && card.explanation && <p className="library-reveal" role="status">{isCorrect(card, shownPick) ? '✿ Correct! ' : 'Not quite. '}{card.explanation}</p>}
+      {shownPick !== null && card.explanation && <p className="library-reveal" role="status">{isCorrect(card, shownPick) ? '✿ Correct! ' : 'Not quite. '}{earned ? `+${earned} 🪙 ` : ''}{card.explanation}</p>}
       {card.type === 'joke' && <p className="library-note">{card.note}</p>}
       {card.sourceUrl && <p className="library-source">Source: <a href={card.sourceUrl} target="_blank" rel="noreferrer">official page</a> · reviewed {card.reviewedAt}</p>}
       <div className="library-actions">
@@ -138,7 +145,7 @@ function Library({ onPost, onExport, musicId, setMusicId }: { onPost: (record: L
           ],
           musicClipId: musicId, filename: `meme-garden-library-${card.id}`,
         })}>Export / share card</button>
-        <button className="primary" onClick={() => onPost(card)}>Post this card</button>
+        <button className="primary" onClick={() => onPost(card)}>{card.type === 'quiz' || card.type === 'trivia' ? 'Post as quiz post ❓' : 'Post this card'}</button>
       </div>
     </article> : <div className="characters-empty"><p>No cards for this filter yet.</p>
       <button className="primary" onClick={() => choose('all', 'all')}>Show all cards</button></div>}
@@ -176,6 +183,8 @@ export default function MemeComposer() {
   const [burst, setBurst] = useState(0);
   const [burstKind, setBurstKind] = useState<'confetti' | 'hearts'>('confetti');
   const [exportPayload, setExportPayload] = useState<ExportPayload | null>(null);
+  const [wallet, setWallet] = useState<Wallet>(() => getWallet());
+  const [walletOpen, setWalletOpen] = useState(false);
   const celebrate = (kind: 'confetti' | 'hearts') => { setBurstKind(kind); setBurst(b => b + 1); };
   const touch = useRef<number | null>(null);
   const suppressTap = useRef(false);
@@ -203,11 +212,11 @@ export default function MemeComposer() {
     ...Object.values(p.template?.cast ?? {}).map(c => c.kind !== 'own' ? c.artId : undefined)];
   const artistArtIds = artistFilter ? registry.artworks.filter(a => a.depicts === artistFilter).map(a => a.artId) : [];
   const visible = [...posts].sort((a,b) => b.createdAt - a.createdAt).filter(p => (view !== 'mine' || !p.seeded)
-    && (filter === 'all' || p.topicId === filter)
+    && (filter === 'all' || (filter === 'quiz' ? !!p.quizId : p.topicId === filter))
     && (!characterFilter || postCharacterIds(p).includes(characterFilter.artifactId))
     && (!artistFilter || postArtIds(p).some(id => id && artistArtIds.includes(id))));
   const current = visible[Math.min(index, Math.max(0, visible.length - 1))];
-  function refresh() { setPosts(getPosts());
+  function refresh() { setPosts(getPosts()); setWallet(getWallet());
     try { const list = listCharacters(); setMyCharacters(list);
       setSelectedCharacter(sel => sel ? list.find(c => c.artifactId === sel.artifactId) ?? null : sel);
     } catch { setMyCharacters([]); } }
@@ -225,14 +234,14 @@ export default function MemeComposer() {
   const nav = (currentView: string) => <nav className="bottom-nav" aria-label="Main navigation"><button aria-current={currentView === 'home' ? 'page' : undefined} onClick={() => navigate('home')}>⌂<small>Home</small></button><button aria-current={currentView === 'library' ? 'page' : undefined} onClick={() => navigate('library')}>✿<small>Library</small></button><button className="create-nav" onClick={() => navigate('create')}>＋<small>Create</small></button><button aria-current={currentView === 'characters' ? 'page' : undefined} onClick={() => navigate('characters')}>☺<small>Characters</small></button><button aria-current={currentView === 'mine' ? 'page' : undefined} onClick={() => navigate('mine')}>❀<small>My memes</small></button></nav>;
   return <main className="app">
     {error && <div className="error" role="alert">{error}<button onClick={() => setError('')} aria-label="Dismiss error">×</button></div>}
-    {view === 'templates' ? <><Templates musicId={musicId} musicPicker={<MusicPicker value={musicId} onChange={setMusicId}/>}  key={remix ? `remix-${remix.templateId}` : 'gallery'} myCharacters={myCharacters} initial={remix} onClose={() => navigate('home')} onDesignNew={() => navigate('characters')} onPost={recipe => perform(() => { addTemplatePost(recipe, 'pop', musicId); setRemix(null); setView('home'); setFilter('all'); setIndex(0); celebrate('confetti'); playStinger('sparkle'); setMusicId(null); })} />{nav('templates')}</> : view === 'characters' ? <><Characters posts={posts} onUse={artifact => { setSelectedCharacter(artifact); setPreset(artifact.recipe.animation as Preset); setView('create'); setStep(0); }} onShowPosts={artifact => { setCharacterFilter({ artifactId: artifact.artifactId, name: artifact.recipe.name }); setFilter('all'); setIndex(0); setView('home'); }} />{nav('characters')}</> : view === 'library' ? <><Library musicId={musicId} setMusicId={setMusicId} onExport={setExportPayload} onPost={record => perform(() => { addLibraryPost(record.id, 'pop', musicId); setView('home'); setFilter('kpop'); setIndex(0); celebrate('confetti'); playStinger('sparkle'); setMusicId(null); })}/>{nav('library')}</> : view === 'create' ? <section className="wizard"><header><button onClick={() => navigate('home')} aria-label="Close create">×</button><div><small>YOUR LITTLE IDEA</small><h1>Make a meme</h1></div><span>{step + 1} / 4</span></header>
+    {view === 'templates' ? <><Templates musicId={musicId} musicPicker={<MusicPicker value={musicId} onChange={setMusicId}/>}  key={remix ? `remix-${remix.templateId}` : 'gallery'} myCharacters={myCharacters} initial={remix} onClose={() => navigate('home')} onDesignNew={() => navigate('characters')} onPost={recipe => perform(() => { addTemplatePost(recipe, 'pop', musicId); setRemix(null); setView('home'); setFilter('all'); setIndex(0); celebrate('confetti'); playStinger('sparkle'); setMusicId(null); })} />{nav('templates')}</> : view === 'characters' ? <><Characters posts={posts} onUse={artifact => { setSelectedCharacter(artifact); setPreset(artifact.recipe.animation as Preset); setView('create'); setStep(0); }} onShowPosts={artifact => { setCharacterFilter({ artifactId: artifact.artifactId, name: artifact.recipe.name }); setFilter('all'); setIndex(0); setView('home'); }} />{nav('characters')}</> : view === 'library' ? <><Library musicId={musicId} setMusicId={setMusicId} wallet={wallet} onWallet={() => setWalletOpen(true)} onExport={setExportPayload} onPost={record => perform(() => { if (record.type === 'quiz' || record.type === 'trivia') addQuizPost(record.id, 'pop', musicId); else addLibraryPost(record.id, 'pop', musicId); setView('home'); setFilter(record.type === 'quiz' || record.type === 'trivia' ? 'quiz' : 'kpop'); setIndex(0); celebrate('confetti'); playStinger('sparkle'); setMusicId(null); })}/>{nav('library')}</> : view === 'create' ? <section className="wizard"><header><button onClick={() => navigate('home')} aria-label="Close create">×</button><div><small>YOUR LITTLE IDEA</small><h1>Make a meme</h1></div><span>{step + 1} / 4</span></header>
       <div className="wizard-body">
-      {step === 0 && <><h2>Start from a template</h2><p>Animated conversations and scenes — cast celebrities, pets or your own characters.</p><button className="primary" onClick={() => { setRemix(null); navigate('templates'); }}>Browse templates</button><h2>Or pick a topic</h2><p>What’s growing today?</p>{(topic as { musicMood?: string }).musicMood && <p className="music-note">Suggested music mood for {topic.label}: {(topic as { musicMood?: string }).musicMood}</p>}<div className="chips chip-rail" aria-label="Topic">{topics.map(t => <button key={t.id} aria-pressed={topicId === t.id} onClick={() => changeTopic(t.id)}>{t.label}</button>)}</div></>}
+      {step === 0 && <><h2>Start from a template</h2><p>Animated conversations and scenes — cast celebrities, pets or your own characters.</p><button className="primary" onClick={() => { setRemix(null); navigate('templates'); }}>Browse templates</button><h2>Or pick a topic</h2><p>What’s growing today?</p>{(topic as { musicMood?: string }).musicMood && <p className="music-note">Suggested music mood for {topic.label}: {(topic as { musicMood?: string }).musicMood}</p>}<div className="chips chip-rail" aria-label="Topic">{topics.map(t => <button key={t.id} aria-pressed={topicId === t.id} onClick={() => changeTopic(t.id)}>{t.label}</button>)}</div><QuizComposer musicPicker={<MusicPicker value={musicId} onChange={setMusicId}/>} onPost={record => perform(() => { addQuizPost(record.id, 'pop', musicId); setView('home'); setFilter('quiz'); setIndex(0); celebrate('confetti'); playStinger('sparkle'); setMusicId(null); })} /></>}
       {step === 1 && <><h2>Build your sentence</h2><div className="chips">{patterns.map((p, i) => <button key={p.id} aria-pressed={patternId === p.id} onClick={() => { setPatternId(p.id); setChoices({}); }}>Idea {i+1}: {p.template.replace(/\{([^}]+)\}/g, '___')}</button>)}</div>{pattern?.slots.map(slot => <div className="slot" key={slot.id}><h3>Choose {label(slot.id).toLowerCase()}</h3><div className="chips">{slot.choices.filter(choice => slot.id !== 'member' || !group || choice.groupId === group).map(choice => <button key={choice.id} aria-pressed={selected[slot.id] === choice.id} onClick={() => setChoices(c => ({ ...c, [slot.id]: choice.id, ...(slot.id === 'group' ? { member: '' } : {}) }))}>{choice.text}</button>)}</div></div>)}</>}
       {step === 2 && <><h2>Choose your art & motion</h2><h3>My characters</h3>{myCharacters.length ? <div className="art-choices">{myCharacters.map(artifact => <button key={artifact.artifactId} aria-pressed={selectedCharacter?.artifactId === artifact.artifactId} onClick={() => { setSelectedCharacter(selectedCharacter?.artifactId === artifact.artifactId ? null : artifact); setPreset(artifact.recipe.animation as Preset); }}><CharacterArt recipe={artifact.recipe} />{artifact.recipe.name}</button>)}</div> : <p>No characters yet — make one in Characters, or use topic art below.</p>}{selectedCharacter && <p>Using {selectedCharacter.recipe.name} — tap again to use topic art instead.</p>}
         <h3>Mascots &amp; pals</h3><p>Original Meme Garden mascots — tap to star one in your meme.</p>
         <div className="art-choices">{mascotPresets.map(m => { const artifact: CharacterArtifact = { version: 1, kind: 'character', artifactId: m.artifactId, createdAt: 0, updatedAt: 0, recipe: m.recipe };
-          return <button key={m.id} aria-pressed={selectedCharacter?.artifactId === m.artifactId}
+          return <button key={m.id} className={wallet.equipped.mascot ? `mascot-variant ${wallet.equipped.mascot}` : undefined} aria-pressed={selectedCharacter?.artifactId === m.artifactId}
             onClick={() => { setSelectedCharacter(selectedCharacter?.artifactId === m.artifactId ? null : artifact); setPreset(m.recipe.animation as Preset); }}>
             <CharacterArt recipe={m.recipe} />{m.title}</button>; })}</div>
         <h3>Topic art</h3><label>Search illustrations <input type="search" value={artSearch} onChange={e => setArtSearch(e.target.value)} /></label><div className="art-choices">{matchingArt.map(option => <button key={option.id} aria-pressed={effectiveArt === option.id} onClick={() => { setSelectedCharacter(null); setArtId(option.id);
@@ -255,18 +264,18 @@ export default function MemeComposer() {
       </div><footer>{step > 0 && <button onClick={() => setStep(step - 1)}>Back</button>}{step < 3 ? <button className="primary" onClick={() => setStep(step + 1)}>Next</button> : <button className="primary" disabled={!preview} onClick={() => perform(() => { addPost({ version: content.version, topicId, patternId, choices: selected, artId: effectiveArt, ...(selectedCharacter ? { character: snapshotCharacter(selectedCharacter) } : {}) }, preset, musicId, captionStyle); setView('home'); setFilter('all'); setIndex(0); celebrate('confetti'); playStinger('sparkle'); setMusicId(null); })}>Post to garden</button>}</footer></section> : <>
       {current ? <section className="feed-stage" aria-label={`Meme ${Math.min(index + 1, visible.length)} of ${visible.length}`} onTouchStart={e => { suppressTap.current = false; touch.current = (e.target as HTMLElement).closest('.stage-tap') ? e.touches[0].clientY : null; }} onTouchEnd={e => { if (touch.current !== null) { const d = touch.current - e.changedTouches[0].clientY; if (Math.abs(d) > 50) { suppressTap.current = true; move(d > 0 ? 1 : -1); } touch.current = null; } }} onWheel={e => { if (Math.abs(e.deltaY) > 20 && Date.now() - wheel.current > 600) { wheel.current = Date.now(); move(e.deltaY > 0 ? 1 : -1); } }}>
         <div className="stage-tap" onClick={() => { if (suppressTap.current) { suppressTap.current = false; return; }
-          if (index >= visible.length - 1) { setIndex(0); setReplyOpen(false); } else move(1); }} >{current.template ? <TemplateScene key={current.postId} recipe={current.template} paused={paused || replyOpen}/> : <Scene key={current.postId} text={current.text} artId={current.artId} preset={current.animation?.preset ?? 'zoom'} paused={paused || replyOpen} character={current.character} textStyle={current.animation?.textStyle}/>}</div>
+          if (index >= visible.length - 1) { setIndex(0); setReplyOpen(false); } else move(1); }} >{current.quiz ? <QuizScene key={current.postId} record={current.quiz} paused={paused || replyOpen} onAnswered={result => { setWallet(result.wallet); if (result.correct) { celebrate('confetti'); playStinger('correct'); if (current.quiz!.id === dailyChallenge().quiz.id) markDailyDone(); } }} /> : current.template ? <TemplateScene key={current.postId} recipe={current.template} paused={paused || replyOpen}/> : <Scene key={current.postId} text={current.text} artId={current.artId} preset={current.animation?.preset ?? 'zoom'} paused={paused || replyOpen} character={current.character} textStyle={current.animation?.textStyle}/>}</div>
         <Burst seed={burst} kind={burstKind} />
-        <header className="feed-top"><strong>✿ <span>Meme Garden</span></strong><label><span className="sr-only">Filter by topic</span><select value={filter} onChange={e => { setFilter(e.target.value); setArtistFilter(null); setIndex(0); }}><option value="all">All topics</option>{topics.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}</select></label><button onClick={() => { const next = !soundOn; setSoundOn(next); setSoundEnabled(next); if (next) playStinger('pop'); }}
+        <header className="feed-top"><strong>✿ <span>Meme Garden</span></strong><label><span className="sr-only">Filter by topic</span><select value={filter} onChange={e => { setFilter(e.target.value); setArtistFilter(null); setIndex(0); }}><option value="all">All topics</option><option value="quiz">❓ Quiz posts</option>{topics.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}</select></label><button className="wallet-feed-chip" aria-label={`Open quiz wallet, ${wallet.balance} coins`} onClick={() => setWalletOpen(true)}>🪙 {wallet.balance}</button><button onClick={() => { const next = !soundOn; setSoundOn(next); setSoundEnabled(next); if (next) playStinger('pop'); }}
           aria-label={soundOn ? 'Mute music' : 'Play music'} aria-pressed={soundOn}>{soundOn ? '♪' : '♪̸'}</button><button onClick={() => setPaused(!paused)} aria-label={paused ? 'Play animation' : 'Pause animation'}>{paused ? '▶' : 'Ⅱ'}</button></header>
         <div className="topic-picker">{topicSearchOpen
           ? <label><span className="sr-only">Search topics and artists</span><input type="search" autoFocus aria-label="Search topics and artists" placeholder="Search topics and artists" value={topicSearch} onChange={e => setTopicSearch(e.target.value)} /></label>
           : null}<div className="topic-row"><button type="button" className="topic-search-toggle" aria-expanded={topicSearchOpen}
             aria-label={topicSearchOpen ? 'Close topic search' : 'Search topics and artists'}
-            onClick={() => { setTopicSearchOpen(o => !o); if (topicSearchOpen) setTopicSearch(''); }}>{topicSearchOpen ? '×' : '🔍'}</button><div className="topic-filters chip-rail" aria-label="Topics">{[{id: 'all', label: 'All'}, ...topics].filter(t => fold(t.label).includes(fold(topicSearch.trim()))).map(t => <button key={t.id} aria-pressed={filter === t.id} onClick={() => { setFilter(t.id); setArtistFilter(null); setIndex(0); setTopicSearch(''); setTopicSearchOpen(false); }}>{t.label}</button>)}
+            onClick={() => { setTopicSearchOpen(o => !o); if (topicSearchOpen) setTopicSearch(''); }}>{topicSearchOpen ? '×' : '🔍'}</button><div className="topic-filters chip-rail" aria-label="Topics">{[{id: 'all', label: 'All'}, {id: 'quiz', label: '❓ Quiz'}, ...topics].filter(t => fold(t.label).includes(fold(topicSearch.trim()))).map(t => <button key={t.id} aria-pressed={filter === t.id} onClick={() => { setFilter(t.id); setArtistFilter(null); setIndex(0); setTopicSearch(''); setTopicSearchOpen(false); }}>{t.label}</button>)}
           {artistFilter && <button aria-pressed="true" onClick={() => { setArtistFilter(null); setIndex(0); }}>{artistFilter} ×</button>}{topicSearch.trim() && [...registry.groups.flatMap(g => [g.name, ...g.members]), ...registry.solos.map(s => s.name)].filter(name => fold(name).includes(fold(topicSearch.trim()))).map(name => <button key={name} onClick={() => { setFilter('kpop'); setArtistFilter(name); setIndex(0); setTopicSearch(''); setTopicSearchOpen(false); }}>{name}</button>)}</div></div></div>
         {characterFilter && <div className="character-filter-banner">Posts with {characterFilter.name}<button onClick={() => { setCharacterFilter(null); setIndex(0); }}>Show all</button></div>}<div className="post-meta"><strong>{current.seeded ? '✿ Garden inspiration' : '✿ Your meme'}
-          {(current.liked || current.replies.length > 0 || current.template) && <span className="hot-badge"> 🔥 Trending</span>}</strong><span>{current.template ? 'Template scene' : label(current.topicId)}{current.character ? ` · starring ${current.character.recipe.name}` : ''}{current.musicTitle ? ` · ♪ ${current.musicTitle}` : ''} · {current.seeded ? 'Fictional example' : 'Only on this device'}</span></div>
+          {(current.liked || current.replies.length > 0 || current.template) && <span className="hot-badge"> 🔥 Trending</span>}</strong><span>{current.quiz ? '❓ Quiz post · earn 🪙' : current.template ? 'Template scene' : label(current.topicId)}{current.template && wallet.equipped['template-badge'] ? ` · ${wallet.equipped['template-badge'] === 'template-badge-crown' ? '👑 Crown badge' : '⭐ Star badge'}` : ''}{current.character ? ` · starring ${current.character.recipe.name}` : ''}{current.musicTitle ? ` · ♪ ${current.musicTitle}` : ''} · {current.seeded ? 'Fictional example' : 'Only on this device'}</span></div>
         <div className="side-actions"><button aria-label="Previous meme" disabled={index === 0} onClick={() => move(-1)}>⌃<small>Previous</small></button><button aria-label={current.liked ? 'Unlike meme' : 'Like meme'} aria-pressed={current.liked} onTouchStart={e => { const t = e.touches[0]; likeTouch.current = { x: t.clientX, y: t.clientY }; }} onTouchCancel={() => { likeTouch.current = null; }} onTouchEnd={e => { e.stopPropagation(); const start = likeTouch.current; const end = e.changedTouches[0]; likeTouch.current = null; if (!start || !end || Math.hypot(end.clientX - start.x, end.clientY - start.y) > 10) { lastLikeTouch.current = Date.now(); return; } lastLikeTouch.current = Date.now(); if (!current.liked) { celebrate('hearts'); playStinger('pop'); } perform(() => toggleLike(current.postId)); }} onClick={e => { if (e.detail !== 0 && Date.now() - lastLikeTouch.current < 700) return; if (!current.liked) { celebrate('hearts'); playStinger('pop'); } perform(() => toggleLike(current.postId)); }}>{current.liked ? '♥' : '♡'}<small>{current.likeCount}</small></button><button aria-label="Replies" onClick={() => setReplyOpen(true)}>☷<small>{current.replies.length}</small></button>{current.template && <button aria-label="Remix template" onClick={() => { setRemix(current.template!); refresh(); setView('templates'); }}>⧉<small>Remix</small></button>}{!current.seeded && <button aria-label={removeArmed === current.postId ? 'Confirm remove your meme' : 'Remove your meme'}
             onClick={() => { if (removeArmed !== current.postId) { setRemoveArmed(current.postId); return; }
               setRemoveArmed(null); perform(() => { removeOwnPost(current.postId);
@@ -274,7 +283,8 @@ export default function MemeComposer() {
             {removeArmed === current.postId ? '?' : '×'}<small>{removeArmed === current.postId ? 'Sure?' : 'Remove'}</small></button>}<button aria-label="Export or share meme" onClick={() => setExportPayload(current.template
             ? templateExportPayload(current.template, current.music?.clipId)
             : {
-              title: current.libraryId ? 'K-pop library card' : label(current.topicId),
+              title: current.quiz ? '❓ Meme Garden quiz' : current.libraryId ? 'K-pop library card' : label(current.topicId),
+              details: current.quiz ? [current.quiz.choices?.map((c, i) => `${'ABCD'[i]}. ${c}`).join('   ') ?? '', 'Tap an answer in Meme Garden to earn coins 🪙'] : undefined,
               subtitle: current.seeded ? 'Garden inspiration' : 'Your meme',
               caption: current.text,
               actors: [current.character
@@ -292,6 +302,7 @@ export default function MemeComposer() {
           && <p>All replies used — the garden has spoken! ✿</p>}<div className="chips">{content.replies.filter(r => !current.replies.some(reply => reply.reactionId === r.id)).map(r => <button key={r.id} onClick={() => perform(() => { addReply(current.postId, r.id); setReplyOpen(false); })}>{r.text}</button>)}</div></section></div>}
       {nav(view)}
     </>}
+    {walletOpen && <WalletSheet wallet={wallet} onClose={() => setWalletOpen(false)} onChange={next => { setWallet(next); refresh(); }} />}
     <ExportSheet payload={exportPayload} onClose={() => setExportPayload(null)} />
   </main>;
 }

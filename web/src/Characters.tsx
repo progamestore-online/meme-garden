@@ -12,6 +12,8 @@ import type { CharacterArtifact, CharacterRecipe } from './characters';
 import { CharacterArt } from './CharacterArt';
 import type { Post } from './localStore';
 import { ExportSheet } from './exporter';
+import { buyUnlock, getWallet, unlockForOption } from './rewards';
+import type { Wallet } from './rewards';
 import type { ExportPayload } from './exporter';
 
 const label = (id: string) => id.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
@@ -69,6 +71,8 @@ export function Characters({ posts, onUse, onShowPosts }: {
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [namePage, setNamePage] = useState(0);
   const [exportPayload, setExportPayload] = useState<ExportPayload | null>(null);
+  const [wallet, setWallet] = useState<Wallet>(() => getWallet());
+  const [shopMessage, setShopMessage] = useState('');
   function refresh() {
     try { setCharacters(listCharacters()); setError(''); }
     catch (e) { setCharacters([]); setError(e instanceof Error ? e.message : 'Your characters could not be loaded.'); }
@@ -144,16 +148,31 @@ export function Characters({ posts, onUse, onShowPosts }: {
         <div className="chips">{nameOptions.map(name => <button key={name} aria-pressed={draft.name === name} onClick={() => change({ ...draft, name })}>{name}</button>)}
           <button onClick={() => setNamePage(p => (p + 1) % Math.ceil(characterNames.length / 8))}>More names</button></div>
       </>}
+      {shopMessage && <p className="wallet-message" role="status">{shopMessage}</p>}
+      <p className="music-note">🪙 {wallet.balance} coins — locked cosmetics unlock with quiz coins. Earn more in ❓ Quiz posts.</p>
       {tabs.find(t => t.id === tab)!.dimensions.map(dim => <div key={dim.key}><h3>{dim.title}</h3>
-        <div className="chips option-grid">{dim.options.map(option => <button key={option.id}
-          aria-label={`${dim.title}: ${option.label}`} aria-pressed={draft[dim.key] === option.id}
-          onClick={() => change({ ...draft, [dim.key]: option.id })}>
+        <div className="chips option-grid">{dim.options.map(option => {
+          const gate = unlockForOption(dim.key, option.id);
+          const locked = !!gate && !wallet.unlocks.includes(gate.id) && draft[dim.key] !== option.id;
+          return <button key={option.id} className={locked ? 'locked-option' : undefined}
+          aria-label={`${dim.title}: ${option.label}${locked ? `, locked, unlock for ${gate!.cost} coins` : ''}`} aria-pressed={draft[dim.key] === option.id}
+          onClick={() => {
+            if (!locked) { change({ ...draft, [dim.key]: option.id }); return; }
+            const result = buyUnlock(gate!.id); setWallet(result.wallet);
+            if (result.ok) { setShopMessage(`Unlocked ${gate!.title} for ${gate!.cost} 🪙!`); change({ ...draft, [dim.key]: option.id }); }
+            else setShopMessage(`🔒 ${gate!.title} costs ${gate!.cost} 🪙 — you need ${result.needed} more. Answer quiz posts to earn coins!`);
+          }}>
           {option.swatch && <span className="swatch" style={{ background: option.swatch }} aria-hidden="true" />}
-          {option.label}</button>)}</div></div>)}
+          {option.label}{locked ? ` 🔒 ${gate!.cost}🪙` : ''}</button>; })}</div></div>)}
       </div>
       <div className="character-actions">
         <button onClick={() => { setDraft(null); setEditingId(null); }}>Cancel</button>
-        <button onClick={() => change(randomCharacterRecipe(Math.random, draft.name))}>Randomise</button>
+        <button onClick={() => { const next = randomCharacterRecipe(Math.random, draft.name);
+          for (const key of ['frame', 'aura', 'accessory'] as const) {
+            const gate = unlockForOption(key, next[key]);
+            if (gate && !wallet.unlocks.includes(gate.id)) next[key] = key === 'frame' ? 'none' : key === 'aura' ? 'none' : 'none';
+          }
+          change(next); }}>Randomise</button>
         <button disabled={history.length === 0} onClick={() => {
           setDraft(history[history.length - 1]); setHistory(history.slice(0, -1));
         }}>↩ Undo</button>

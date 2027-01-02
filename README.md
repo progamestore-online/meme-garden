@@ -15,3 +15,24 @@ supported, with download fallback; copy-link shares the app URL. Nothing is
 uploaded. Exports keep the “Fictional fan scene · fan art” label, a Meme Garden
 watermark, and the music credit when a clip is attached. Browsers without
 MediaRecorder/canvas capture (older iOS Safari) get image export with clear copy.
+
+## Quiz posts & rewards
+
+Interactive quiz posts live in the feed (❓ Quiz filter): eight seeded sourced
+questions plus any you compose in Create (group picker, auto question, music
+attach) or post from the Library. Tap an answer to reveal the explanation and
+official source without leaving the post. Rewards are local-only coins (no
+real money, accounts or network): 30 welcome coins, correct = 20 base + 10
+first-try, combo bonus up to +10, first correct each calendar day +25, wrong =
+0. A record can only be answered/rewarded once ever (feed and Library share
+the same ledger), the daily bonus is once per calendar day, and the day streak
+advances once per calendar day. Levels come from lifetime earnings; badges
+cover first/10/25/50 correct, 5/10 combos, group master (5 correct for one
+group), 3-day streak and collecting. Coins spend on cosmetics — designer
+frames/auras/accessories, mascot colour variants and template badges — gated
+with cost labels in the designer, templates gallery and wallet (🪙 chip).
+Migration: on first wallet creation, earlier Library correct answers are
+credited 20 coins each and marked answered (no re-farming), the daily streak
+carries over, and posts/likes/replies/library score are untouched; existing
+gardens gain the seeded quiz posts on load. Characters already using a now-
+locked cosmetic keep it (grandfathered); only newly selecting it is gated.

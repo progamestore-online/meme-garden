@@ -13,6 +13,7 @@ import type { CastSnapshot, Template, TemplateRecipe } from './templates';
 import { getLibraryRecord } from './kpopLibrary';
 import { ExportSheet, templateExportPayload } from './exporter';
 import { useArtContrast } from './contrast';
+import { buyUnlock, equipUnlock, getUnlockable, getWallet } from './rewards';
 
 function CastArt({ cast, animated = false }: { cast: CastSnapshot; animated?: boolean }) {
   return cast.kind === 'own'
@@ -105,6 +106,8 @@ export function Templates({ myCharacters, initial, onPost, onDesignNew, onClose,
   const [paused, setPaused] = useState(false);
   const [replay, setReplay] = useState(0);
   const [exporting, setExporting] = useState(false);
+  const [wallet, setWallet] = useState(getWallet);
+  const [badgeMessage, setBadgeMessage] = useState('');
   const groups = useMemo(() => [...new Set(celebrityArt.map(a => a.group))], []);
   const stars = celebrityArt.filter(a =>
     (group === 'all' || a.group === group)
@@ -119,6 +122,20 @@ export function Templates({ myCharacters, initial, onPost, onDesignNew, onClose,
       <header><button onClick={onClose} aria-label="Close templates">×</button>
         <div><small>ANIMATED SCENES • CAST YOUR FAVOURITES</small><h1>Templates</h1></div></header>
       <p className="templates-intro">Pick a scene, cast your favourites, post.</p>
+      <div className="template-badge-shop" aria-label="Template badges">
+        <span>🪙 {wallet.balance}</span>
+        {['template-badge-star', 'template-badge-crown'].map(id => {
+          const item = getUnlockable(id)!;
+          const owned = wallet.unlocks.includes(id);
+          const equipped = wallet.equipped['template-badge'] === id;
+          return <button key={id} aria-pressed={equipped} onClick={() => {
+            if (owned) { setWallet(equipUnlock('template-badge', equipped ? null : id)); setBadgeMessage(equipped ? `${item.title} unequipped.` : `${item.title} equipped.`); return; }
+            const result = buyUnlock(id); setWallet(result.wallet);
+            setBadgeMessage(result.ok ? `Unlocked ${item.title}!` : `🔒 ${item.title} costs ${item.cost} 🪙 — need ${result.needed} more. Answer quiz posts!`);
+          }}>{id === 'template-badge-crown' ? '👑' : '⭐'} {item.title}{owned ? (equipped ? ' · equipped ✓' : ' · equip') : ` · 🔒 ${item.cost}🪙`}</button>;
+        })}
+      </div>
+      {badgeMessage && <p className="wallet-message" role="status">{badgeMessage}</p>}
       {musicPicker}
       <div className="filter-bar">
         <div className="template-selectors">
@@ -154,6 +171,7 @@ export function Templates({ myCharacters, initial, onPost, onDesignNew, onClose,
           const preview = makeTemplateRecipe(t, defaultCast(t), defaultLines(t));
           return <article key={t.id} className="template-card">
             <div className="template-card-preview"><TemplateScene recipe={preview} compact />
+              {wallet.equipped['template-badge'] && <span className="template-badge owned-badge">{wallet.equipped['template-badge'] === 'template-badge-crown' ? '👑' : '⭐'}</span>}
               {t.isNew && <span className="template-badge new">NEW</span>}
               {t.featured && <span className="template-badge hot">🔥 Hot</span>}
             </div>
