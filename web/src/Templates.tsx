@@ -1,13 +1,14 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Art } from './Art';
 import { CharacterArt } from './CharacterArt';
 import { snapshotCharacter } from './characters';
 import type { CharacterArtifact } from './characters';
 import {
-  castName, celebrityArt, defaultCast, defaultLines, getTemplate, makeTemplateRecipe,
-  petArt, stepText, templateCategories, templates,
+  castName, celebrityArt, defaultCast, defaultLines, filterTemplates, getTemplate, makeTemplateRecipe,
+  petArt, stepText, subcategoriesFor, templateCategories, templates,
 } from './templates';
+import type { TemplateSort } from './templates';
 import type { CastSnapshot, Template, TemplateRecipe } from './templates';
 import { getLibraryRecord } from './kpopLibrary';
 
@@ -20,18 +21,27 @@ function CastArt({ cast, animated = false }: { cast: CastSnapshot; animated?: bo
 export function TemplateScene({ recipe, paused = false, compact = false }: { recipe: TemplateRecipe; paused?: boolean; compact?: boolean }) {
   const template = getTemplate(recipe.templateId)!;
   const [stepIndex, setStepIndex] = useState(0);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(!compact);
+  useEffect(() => {
+    if (!compact || !rootRef.current || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(entries => setInView(entries[0].isIntersecting), { threshold: 0.15 });
+    observer.observe(rootRef.current);
+    return () => observer.disconnect();
+  }, [compact]);
   const reduced = useMemo(() => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches, []);
   useEffect(() => {
-    if (paused || reduced) return;
+    if (paused || reduced || !inView) return;
     const step = template.steps[stepIndex];
     const timer = setTimeout(() => setStepIndex(i => (i + 1) % template.steps.length), template.beatMs * step.beats);
     return () => clearTimeout(timer);
-  }, [stepIndex, paused, reduced, template]);
-  const shown = reduced ? template.steps.length - 1 : stepIndex;
+  }, [stepIndex, paused, reduced, template, inView]);
+  const shown = reduced && compact ? template.steps.length - 1 : stepIndex % template.steps.length;
   const step = template.steps[shown];
   const history = template.steps.slice(0, shown).filter(s => s.layout === 'chat' || step.layout === 'chat');
-  return <div className={`scene template-scene theme-${template.theme}${paused ? ' paused' : ''}${compact ? ' compact' : ''}`}
-    aria-label={`${template.title} animated template scene`}>
+  return <div ref={rootRef} className={`scene template-scene theme-${template.theme}${paused || !inView ? ' paused' : ''}${compact ? ' compact' : ''}`}
+    onClick={reduced && !compact ? () => setStepIndex(i => (i + 1) % template.steps.length) : undefined}
+    aria-label={`${template.title} animated template scene${reduced && !compact ? ' — tap to advance' : ''}`}>
     <div className="scene-bg" />
     <div className="template-effect" key={step.id} aria-hidden="true">{step.effect}</div>
     <div className="template-cast">
@@ -47,7 +57,7 @@ export function TemplateScene({ recipe, paused = false, compact = false }: { rec
     {history.length > 0 && <div className="template-chat-history" aria-hidden="true">
       {history.slice(-2).map(s => <p key={s.id}>{s.slotId ? `${castName(recipe.cast[s.slotId])}: ` : ''}{stepText(template, recipe, s)}</p>)}
     </div>}
-    <div className={`template-bubble layout-${step.layout}`} key={`${step.id}-${recipe.lines[step.id]}`} role="status">
+    <div className={`template-bubble layout-${step.layout}`} key={`${step.id}-${recipe.lines[step.id]}`} role={compact ? undefined : 'status'}>
       {step.slotId && <small>{castName(recipe.cast[step.slotId])}</small>}
       <p>{stepText(template, recipe, step)}</p>
     </div>
@@ -59,6 +69,7 @@ export function TemplateScene({ recipe, paused = false, compact = false }: { rec
 }
 
 type Source = 'celebrity' | 'pet' | 'own';
+const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase();
 export function Templates({ myCharacters, initial, onPost, onDesignNew, onClose, musicPicker }: {
   myCharacters: CharacterArtifact[];
   initial?: TemplateRecipe | null;
@@ -68,9 +79,18 @@ export function Templates({ myCharacters, initial, onPost, onDesignNew, onClose,
   musicPicker?: ReactNode;
 }) {
   const [category, setCategory] = useState('all');
-  const [template, setTemplate] = useState<Template | null>(initial ? getTemplate(initial.templateId) ?? null : null);
-  const [cast, setCast] = useState<Record<string, CastSnapshot>>(initial?.cast ?? {});
-  const [lines, setLines] = useState<Record<string, string>>(initial?.lines ?? {});
+  const [subcategory, setSubcategory] = useState('all');
+  const [templateSearch, setTemplateSearch] = useState('');
+  const [sort, setSort] = useState<TemplateSort>('featured');
+  const draft = (() => { if (initial) return null;
+    try { const raw = sessionStorage.getItem('meme-garden-template-draft');
+      const parsed = raw ? JSON.parse(raw) as TemplateRecipe : null;
+      return parsed && getTemplate(parsed.templateId) ? parsed : null;
+    } catch { return null; } })();
+  const restored = initial ?? draft;
+  const [template, setTemplate] = useState<Template | null>(restored ? getTemplate(restored.templateId) ?? null : null);
+  const [cast, setCast] = useState<Record<string, CastSnapshot>>(restored?.cast ?? {});
+  const [lines, setLines] = useState<Record<string, string>>(restored?.lines ?? {});
   const [activeSlot, setActiveSlot] = useState<string | null>(null);
   const [source, setSource] = useState<Source>('celebrity');
   const [search, setSearch] = useState('');
@@ -80,11 +100,11 @@ export function Templates({ myCharacters, initial, onPost, onDesignNew, onClose,
   const groups = useMemo(() => [...new Set(celebrityArt.map(a => a.group))], []);
   const stars = celebrityArt.filter(a =>
     (group === 'all' || a.group === group)
-    && `${a.name} ${a.group}`.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()));
+    && fold(`${a.name} ${a.group}`).includes(fold(search.trim())));
 
   function open(next: Template) {
     setTemplate(next); setCast(defaultCast(next)); setLines(defaultLines(next));
-    setActiveSlot(next.slots[0].id); setSource(next.slots[0].kind === 'pet' ? 'pet' : 'celebrity'); setPaused(false);
+    setActiveSlot(next.slots[0].id); setSource(next.slots[0].kind === 'pet' ? 'pet' : 'celebrity'); setPaused(false); setSearch(''); setGroup('all');
   }
   if (!template) {
     return <section className="templates" aria-label="Post templates">
@@ -92,20 +112,45 @@ export function Templates({ myCharacters, initial, onPost, onDesignNew, onClose,
         <div><small>ANIMATED SCENES • CAST YOUR FAVOURITES</small><h1>Templates</h1></div></header>
       <p>Pick a scene, substitute the cast from celebrities, pets or your own characters, choose the lines, post.</p>
       {musicPicker}
-      <div className="chips" aria-label="Template category">
-        <button aria-pressed={category === 'all'} onClick={() => setCategory('all')}>All</button>
-        {templateCategories.map(c => <button key={c} aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</button>)}
+      <div className="template-selectors">
+        <label className="template-search">Search templates
+          <input type="search" value={templateSearch} onChange={e => setTemplateSearch(e.target.value)} placeholder="Title, category…" />
+        </label>
+        <label className="template-sort">Sort
+          <select value={sort} onChange={e => setSort(e.target.value as TemplateSort)} aria-label="Sort templates">
+            <option value="featured">Featured</option><option value="newest">Newest</option><option value="az">A–Z</option>
+          </select>
+        </label>
       </div>
-      <div className="template-grid">
-        {templates.filter(t => category === 'all' || t.category === category).map(t => {
+      <div className="chips selector-chips" aria-label="Template category">
+        <button aria-pressed={category === 'all'} onClick={() => { setCategory('all'); setSubcategory('all'); }}>All ({templates.length})</button>
+        {templateCategories.map(c => <button key={c} aria-pressed={category === c}
+          onClick={() => { setCategory(c); setSubcategory('all'); }}>{c} ({templates.filter(t => t.category === c).length})</button>)}
+      </div>
+      <div className="chips selector-chips" aria-label="Template subcategory">
+        <button aria-pressed={subcategory === 'all'} onClick={() => setSubcategory('all')}>All types</button>
+        {subcategoriesFor(category).map(s => <button key={s} aria-pressed={subcategory === s}
+          onClick={() => setSubcategory(s)}>{s}</button>)}
+      </div>
+      {(() => { const shown = filterTemplates(category, subcategory, templateSearch, sort); return <>
+      <p className="template-count" role="status">{shown.length} {shown.length === 1 ? 'template' : 'templates'}</p>
+      {shown.length === 0
+        ? <div className="characters-empty"><p>No templates match that search.</p>
+            <button className="primary" onClick={() => { setCategory('all'); setSubcategory('all'); setTemplateSearch(''); }}>Clear filters</button></div>
+        : <div className="template-grid">
+        {shown.map(t => {
           const preview = makeTemplateRecipe(t, defaultCast(t), defaultLines(t));
           return <article key={t.id} className="template-card">
-            <div className="template-card-preview"><TemplateScene recipe={preview} compact /></div>
-            <h2>{t.title}</h2><p>{t.category} · {t.slots.length} cast · {t.steps.length} beats</p>
+            <div className="template-card-preview"><TemplateScene recipe={preview} compact />
+              {t.isNew && <span className="template-badge new">NEW</span>}
+              {t.featured && <span className="template-badge hot">🔥 Hot</span>}
+            </div>
+            <h2>{t.title}</h2><p>{t.category} · {t.subcategory} · {t.slots.length} cast · {t.steps.length} beats</p>
             <button className="primary" onClick={() => open(t)}>Use template</button>
           </article>;
         })}
-      </div>
+      </div>}
+      </>; })()}
     </section>;
   }
   const recipe = makeTemplateRecipe(template, cast, lines);
@@ -123,14 +168,16 @@ export function Templates({ myCharacters, initial, onPost, onDesignNew, onClose,
     <h2>Cast the roles</h2>
     <div className="chips" aria-label="Cast slots">
       {template.slots.map(s => <button key={s.id} aria-pressed={slot.id === s.id}
-        onClick={() => { setActiveSlot(s.id); setSource(cast[s.id]?.kind ?? 'celebrity'); }}>
+        onClick={() => { setActiveSlot(s.id); const kind = cast[s.id]?.kind ?? 'celebrity';
+          setSource(s.kind === 'pet' && kind === 'celebrity' ? 'pet' : s.kind === 'celebrity' && kind === 'pet' ? 'celebrity' : kind); }}>
         {s.role}: {cast[s.id] ? castName(cast[s.id]) : '—'}</button>)}
     </div>
     <div className="chips" aria-label="Cast source">
-      <button aria-pressed={source === 'celebrity'} onClick={() => setSource('celebrity')}>Celebrities</button>
-      <button aria-pressed={source === 'pet'} onClick={() => setSource('pet')}>Pets &amp; pals</button>
+      <button aria-pressed={source === 'celebrity'} disabled={slot.kind === 'pet'} onClick={() => setSource('celebrity')}>Celebrities</button>
+      <button aria-pressed={source === 'pet'} disabled={slot.kind === 'celebrity'} onClick={() => setSource('pet')}>Pets &amp; pals</button>
       <button aria-pressed={source === 'own'} onClick={() => setSource('own')}>My characters</button>
     </div>
+    {slot.kind !== 'any' && <p className="music-note">This role takes {slot.kind === 'pet' ? 'a pet or your own character' : 'a celebrity or your own character'}.</p>}
     {source === 'celebrity' && <>
       <label>Search celebrities <input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Member or group" /></label>
       <div className="chips" aria-label="Group filter">
@@ -156,7 +203,9 @@ export function Templates({ myCharacters, initial, onPost, onDesignNew, onClose,
           onClick={() => setCast(c => ({ ...c, [slot.id]: { kind: 'own', character: snapshotCharacter(a) } }))}>
           <CharacterArt recipe={a.recipe} />{a.recipe.name}</button>)}
       </div> : <p>No characters yet — design your own 2D character, then cast them here.</p>}
-      <button className="primary" onClick={onDesignNew}>Design a new character</button>
+      <button className="primary" onClick={() => {
+        try { sessionStorage.setItem('meme-garden-template-draft', JSON.stringify(recipe)); } catch { /* best effort */ }
+        onDesignNew(); }}>Design a new character</button>
     </>}
     <h2>Choose the lines</h2>
     {template.steps.map((step, i) => <div className="slot" key={step.id}>
@@ -172,7 +221,9 @@ export function Templates({ myCharacters, initial, onPost, onDesignNew, onClose,
     {musicPicker}
     <footer className="template-footer">
       <button onClick={() => setTemplate(null)}>Back</button>
-      <button className="primary" onClick={() => onPost(recipe)}>Post template meme</button>
+      <button className="primary" onClick={() => {
+        try { sessionStorage.removeItem('meme-garden-template-draft'); } catch { /* best effort */ }
+        onPost(recipe); }}>Post template meme</button>
     </footer>
   </section>;
 }

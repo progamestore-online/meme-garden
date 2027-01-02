@@ -18,7 +18,7 @@ export type TemplateStep = {
   effect: string; beats: number; lines: TemplateLine[]; quizChoices?: string[];
 };
 export type Template = {
-  id: string; version: 1; title: string; category: string; theme: string; beatMs: number;
+  id: string; version: 1; title: string; category: string; subcategory: string; theme: string; beatMs: number; featured?: boolean; isNew?: boolean;
   slots: TemplateSlot[]; steps: TemplateStep[];
 };
 export type TemplateRecipe = {
@@ -39,9 +39,19 @@ const L = (...texts: string[]): TemplateLine[] => texts.map((text, i) => ({ id: 
 const S = (id: string, slotId: string | null, layout: TemplateStep['layout'], effect: string, lines: TemplateLine[], beats = 2): TemplateStep =>
   ({ id, slotId, layout, effect, beats, lines });
 
+type SlotTuple = [string, string, SlotKind, string];
+type StepTuple = [string | null, TemplateStep['layout'], string, string[]];
+const mk = (id: string, title: string, category: string, subcategory: string, theme: string, beatMs: number,
+  slots: SlotTuple[], steps: StepTuple[]): Template => ({
+  id, version: 1, title, category, subcategory, theme, beatMs, isNew: true,
+  slots: slots.map(([sid, role, kind, defaultArtId]) => ({ id: sid, role, kind, defaultArtId })),
+  steps: steps.map(([slotId, layout, effect, lines], i) =>
+    S(`s${i + 1}`, slotId, layout, effect, L(...lines), i === steps.length - 1 ? 3 : 2)),
+});
+
 export const templates: Template[] = [
   {
-    id: 'fan-meet', version: 1, title: 'Fan-Meet Hello', category: 'Conversation', theme: 'rose', beatMs: 650,
+    id: 'fan-meet', version: 1, featured: true, title: 'Fan-Meet Hello', category: 'Conversations', subcategory: 'Fan-meet', theme: 'rose', beatMs: 650,
     slots: [
       { id: 'star', role: 'The star', kind: 'celebrity', defaultArtId: 'bp-jisoo' },
       { id: 'fan', role: 'The fan', kind: 'any', defaultArtId: 'cat' },
@@ -54,7 +64,7 @@ export const templates: Template[] = [
     ],
   },
   {
-    id: 'interview', version: 1, title: 'Tiny Interview', category: 'Conversation', theme: 'sky', beatMs: 700,
+    id: 'interview', version: 1, title: 'Tiny Interview', category: 'Conversations', subcategory: 'Interview', theme: 'sky', beatMs: 700,
     slots: [
       { id: 'guest', role: 'The guest', kind: 'celebrity', defaultArtId: 'illit-wonhee' },
       { id: 'host', role: 'The host', kind: 'any', defaultArtId: 'dog' },
@@ -68,7 +78,7 @@ export const templates: Template[] = [
     ],
   },
   {
-    id: 'group-chat', version: 1, title: 'Group Chat Chaos', category: 'Chat', theme: 'mint', beatMs: 600,
+    id: 'group-chat', version: 1, featured: true, title: 'Group Chat Chaos', category: 'Conversations', subcategory: 'Group chat', theme: 'mint', beatMs: 600,
     slots: [
       { id: 'a', role: 'Chat friend 1', kind: 'any', defaultArtId: 'bm-ahyeon' },
       { id: 'b', role: 'Chat friend 2', kind: 'any', defaultArtId: 'cat' },
@@ -83,7 +93,7 @@ export const templates: Template[] = [
     ],
   },
   {
-    id: 'duet-stage', version: 1, title: 'Duet Stage Moment', category: 'Stage', theme: 'violet', beatMs: 550,
+    id: 'duet-stage', version: 1, title: 'Duet Stage Moment', category: 'Stage', subcategory: 'Duet', theme: 'violet', beatMs: 550,
     slots: [
       { id: 'left', role: 'Stage left', kind: 'celebrity', defaultArtId: 'bp-lisa' },
       { id: 'right', role: 'Stage right', kind: 'any', defaultArtId: 'iu-iu' },
@@ -96,7 +106,7 @@ export const templates: Template[] = [
     ],
   },
   {
-    id: 'quiz-battle', version: 1, title: 'Quiz Battle', category: 'Game', theme: 'lemon', beatMs: 750,
+    id: 'quiz-battle', version: 1, featured: true, title: 'Quiz Battle', category: 'Games', subcategory: 'Quiz battle', theme: 'lemon', beatMs: 750,
     slots: [
       { id: 'quizmaster', role: 'Quiz master', kind: 'any', defaultArtId: 'book' },
       { id: 'player', role: 'The player', kind: 'any', defaultArtId: 'illit-yunah' },
@@ -109,7 +119,7 @@ export const templates: Template[] = [
     ],
   },
   {
-    id: 'photocard-pull', version: 1, title: 'Photocard Pull', category: 'Reveal', theme: 'peach', beatMs: 600,
+    id: 'photocard-pull', version: 1, featured: true, title: 'Photocard Pull', category: 'Moments', subcategory: 'Photocard pull', theme: 'peach', beatMs: 600,
     slots: [
       { id: 'collector', role: 'The collector', kind: 'any', defaultArtId: 'cat' },
       { id: 'pull', role: 'The dream pull', kind: 'celebrity', defaultArtId: 'bp-rose' },
@@ -122,7 +132,7 @@ export const templates: Template[] = [
     ],
   },
   {
-    id: 'comeback-countdown', version: 1, title: 'Comeback Countdown', category: 'Reveal', theme: 'berry', beatMs: 500,
+    id: 'comeback-countdown', version: 1, title: 'Comeback Countdown', category: 'Moments', subcategory: 'Comeback', theme: 'berry', beatMs: 500,
     slots: [
       { id: 'star', role: 'The comeback star', kind: 'celebrity', defaultArtId: 'bm-ruka' },
       { id: 'fan', role: 'The counting fan', kind: 'any', defaultArtId: 'dog' },
@@ -136,7 +146,7 @@ export const templates: Template[] = [
     ],
   },
   {
-    id: 'pet-chat', version: 1, title: 'Pet Reaction Chat', category: 'Chat', theme: 'mint', beatMs: 620,
+    id: 'pet-chat', version: 1, title: 'Pet Reaction Chat', category: 'Pets & pals', subcategory: 'Pet chat', theme: 'mint', beatMs: 620,
     slots: [
       { id: 'pet', role: 'The pet', kind: 'pet', defaultArtId: 'cat' },
       { id: 'human', role: 'The human', kind: 'any', defaultArtId: 'illit-moka' },
@@ -148,9 +158,101 @@ export const templates: Template[] = [
       S('s4', null, 'duo', '✿ ♥ ✿', L('Pet-approved fandom.', 'Two fans, one sofa, zero skips.', 'Garden watch party: success!'), 3),
     ],
   },
+  // --- Expansion pack: 13 more scenes, same engine, data-driven. ---
+  mk('video-call', 'Video Call Surprise', 'Conversations', 'Video call', 'sky', 620,
+    [['caller', 'The caller', 'any', 'cat'], ['star', 'On screen', 'celebrity', 'ive-wonyoung']],
+    [['caller', 'left', '📱', ['Calling my favourite fan friend…', 'Video call in 3, 2, 1…', 'Hope the wifi is fan-strong today!']],
+     ['star', 'right', '✿', ['A fictional surprise appearance!', 'Hello from the tiny screen!', 'Sparkle connection established!']],
+     ['caller', 'left', '♥', ['Best call ever, screenshot in my heart!', 'I am waving with both hands!', 'Fan-call dreams do come true here!']],
+     [null, 'duo', '✺ ♥', ['Call ended. Core memory saved!', 'Same time next comeback?', 'Garden video call: success!']]]),
+  mk('solo-spotlight', 'Solo Spotlight', 'Stage', 'Solo spotlight', 'violet', 580,
+    [['solo', 'The soloist', 'celebrity', 'bp-jennie'], ['fan', 'Front row fan', 'any', 'dog']],
+    [['fan', 'left', '✦', ['One spotlight. One legend. (fictional)', 'Front row, heart ready!', 'The garden holds its breath…']],
+     ['solo', 'center', '✺', ['Solo stage in our tiny garden!', 'Every flower is a lightstick now!', 'This fictional moment is mine!']],
+     ['fan', 'left', '♥', ['That stage presence though!', 'Encore already, please!', 'Bias status: confirmed again!']],
+     [null, 'duo', '♥ ✦ ♥', ['Solo spotlight complete!', 'Take a bow, garden star!', 'Replay button, where are you?']]]),
+  mk('encore', 'Encore! Encore!', 'Stage', 'Encore', 'berry', 560,
+    [['star', 'The star', 'celebrity', 'bts-jungkook'], ['crowd', 'The crowd', 'any', 'cat']],
+    [['crowd', 'left', '✿', ['Encore! Encore! Encore!', 'One more song, garden!', 'We are not leaving yet!']],
+     ['star', 'right', '♥', ['You called? Fictional encore incoming!', 'One more tiny stage moment!', 'The garden asked, the garden receives!']],
+     ['crowd', 'left', '✦', ['Best fake concert ever!', 'Lightsticks up!', 'This is our whole personality now!']],
+     [null, 'duo', '✺', ['Encore complete. Hearts full.', 'See you at the next fictional show!', 'Garden tour: sold out in our dreams!']]]),
+  mk('dance-break', 'Dance Break', 'Stage', 'Dance break', 'lemon', 500,
+    [['dancer', 'Dance lead', 'celebrity', 'skz-felix'], ['partner', 'Dance partner', 'any', 'illit-iroha']],
+    [['dancer', 'left', '✦', ['Beat drops in three…', 'Dance break loading…', 'Garden floor, clear the way!']],
+     ['partner', 'right', '✿', ['Matching your energy!', 'Tiny steps, big sparkle!', 'We practised this in the mirror!']],
+     [null, 'duo', '✺', ['Synchronised garden groove!', 'Dance break: nailed it!', 'The flowers are doing the wave!']],
+     [null, 'center', '♥ ✦', ['Final pose — hold it!', 'Dance crew forever!', 'Encore dance, anyone?']]]),
+  mk('guess-song', 'Guess the Song', 'Games', 'Guess the song', 'mint', 700,
+    [['host', 'Game host', 'any', 'book'], ['player', 'The player', 'any', 'bm-asa']],
+    [['host', 'left', '🎧', ['Three emoji clues. One famous song!', 'Guess the song, garden edition!', 'No humming allowed… maybe a little.']],
+     ['host', 'left', '✿', ['Clue time: check the Library trivia!', 'First clue is the hardest!', 'Fan knowledge, activate!']],
+     ['player', 'right', '✦', ['I know that intro anywhere!', 'My playlist brain says yes!', 'Answer locked in my heart!']],
+     [null, 'duo', '✺ ♥', ['Check the Library for the reveal!', 'Song-guessing champion energy!', 'Rematch with a harder clue!']]]),
+  mk('ranking', 'Bias Ranking Reveal', 'Games', 'Ranking', 'peach', 640,
+    [['ranker', 'The ranker', 'any', 'cat'], ['bias', 'Number one', 'celebrity', 'aes-karina']],
+    [['ranker', 'left', '✿', ['My ranking is ready. No debates!', 'Top three was impossible…', 'The envelope, please!']],
+     ['ranker', 'left', '✦', ['In third place: everyone. Tied.', 'Second place broke my heart a little.', 'And number one is…']],
+     ['bias', 'center', '✺', ['Fictional number one, garden approved!', 'Bias wrecker? Bias keeper!', 'The ranking has spoken!']],
+     [null, 'duo', '♥', ['Ranking complete. Friendships intact.', 'Ask me again tomorrow, it changes!', 'Everyone is number one really!']]]),
+  mk('would-you-rather', 'Would You Rather', 'Games', 'Would-you-rather', 'sky', 680,
+    [['asker', 'The asker', 'any', 'dog'], ['chooser', 'The chooser', 'any', 'lsf-chaewon']],
+    [['asker', 'left', '?', ['Front row or backstage tour?', 'Photocard pull or concert ticket?', 'Comeback today or comeback tomorrow?']],
+     ['chooser', 'right', '✿', ['Impossible choice. Both. Final answer.', 'I choose… the sparkly one!', 'My fan heart says YES to all!']],
+     ['asker', 'left', '♥', ['Bold. The garden respects it!', 'That answer deserves confetti!', 'Next impossible question loading…']],
+     [null, 'duo', '✺', ['Would-you-rather champion!', 'Same time next week?', 'Garden debates: undefeated!']]]),
+  mk('birthday', 'Birthday Surprise', 'Moments', 'Birthday', 'rose', 600,
+    [['friend', 'The friend', 'any', 'cat'], ['star', 'Birthday star', 'celebrity', 'illit-minju']],
+    [['friend', 'left', '🎂', ['Surprise! Happy fictional birthday!', 'We hid behind the flowers!', 'Cake, confetti and fan love!']],
+     ['star', 'right', '♥', ['Best garden surprise ever!', 'Making a tiny wish…', 'You remembered! Sparkle tears!']],
+     ['friend', 'left', '✦', ['Blow out the candles!', 'Birthday playlist: on!', 'Group photo in three…']],
+     [null, 'duo', '✺ ♥ ✦', ['Birthday complete. Wish saved!', 'Another year of fan joy!', 'Cake for the whole garden!']]]),
+  mk('award-win', 'Award Win', 'Moments', 'Award win', 'lemon', 620,
+    [['presenter', 'The presenter', 'any', 'book'], ['winner', 'The winner', 'celebrity', 'ive-yujin']],
+    [['presenter', 'left', '🏆', ['And the fictional garden award goes to…', 'The envelope is opening…', 'Drumroll from the flowers!']],
+     ['winner', 'center', '✺', ['We won?! Garden, we did it!', 'Thank you to every tiny fan!', 'This trophy is going in the binder!']],
+     ['presenter', 'left', '♥', ['Speech! Speech!', 'Confetti cannons ready!', 'History made in the garden!']],
+     [null, 'duo', '✦ ♥ ✦', ['Award night complete!', 'Encore stage to celebrate!', 'Fans made this moment!']]]),
+  mk('pet-talent', 'Pet Talent Show', 'Pets & pals', 'Pet talent show', 'mint', 600,
+    [['pet', 'Talent star', 'pet', 'dog'], ['judge', 'The judge', 'any', 'bm-chiquita']],
+    [['judge', 'right', '🎤', ['Welcome to the Pet Talent Show!', 'One trick. Maximum cuteness!', 'Judges, scorecards ready!']],
+     ['pet', 'chat', '🐾', ['*spins* *bows* *sparkles*', 'woof. (translation: watch this)', 'I practised all morning. Nap included.']],
+     ['judge', 'right', '♥', ['Ten out of ten. No notes!', 'The crowd goes mild… then wild!', 'Talent show legend confirmed!']],
+     [null, 'duo', '✿ ✺ ✿', ['Pet talent champion!', 'Treats for the winner!', 'See you next season!']]]),
+  mk('day-in-life', 'Day in the Life', 'Story', 'Day in the life', 'peach', 660,
+    [['star', 'The star', 'any', 'illit-yunah'], ['buddy', 'Day buddy', 'any', 'cat']],
+    [['star', 'left', '☀', ['Morning playlist and garden sunshine!', 'Day in my fictional fan life!', 'First mission: breakfast and beats!']],
+     ['buddy', 'right', '✿', ['Practice, snacks, repeat!', 'Midday dance break, obviously!', 'Photocard binder check!']],
+     ['star', 'left', '♥', ['Evening watch party with my favourite!', 'Today was a tiny adventure!', 'Grateful for this garden day!']],
+     [null, 'duo', '✺', ['Day complete. See you tomorrow!', 'Small day, big fan heart!', 'Vlog ended, memories saved!']]]),
+  mk('road-trip', 'Fan Road Trip', 'Story', 'Road trip', 'sky', 640,
+    [['driver', 'The driver', 'any', 'dog'], ['passenger', 'Co-pilot', 'any', 'skz-han']],
+    [['driver', 'left', '🚗', ['Road trip playlist: loaded!', 'Concert city, here we come!', 'Snacks secured. Let us go!']],
+     ['passenger', 'right', '✿', ['I am DJ and snack manager!', 'Singalong in three, two…', 'That cloud looks like a lightstick!']],
+     ['driver', 'left', '♥', ['Best co-pilot in the garden!', 'Almost there, fan heart racing!', 'This trip is already legendary!']],
+     [null, 'duo', '✺ ✦', ['Arrived! Concert mode on!', 'Road trip complete!', 'Same crew next tour!']]]),
+  mk('school-day', 'School Day Story', 'Story', 'School day', 'violet', 660,
+    [['student', 'The student', 'any', 'crt-keonho'], ['friend', 'School friend', 'any', 'pencil']],
+    [['student', 'left', '✿', ['New day, new fan theories at lunch!', 'Notebook full of comeback dates!', 'School garden, best garden!']],
+     ['friend', 'right', '✦', ['Trade you a sticker for that photocard!', 'Dance practice after class?', 'Our club poster is finally up!']],
+     ['student', 'left', '♥', ['Best school day ever!', 'Friends plus fandom equals perfect!', 'Homework done, playlist on!']],
+     [null, 'duo', '✺', ['School day complete!', 'See you at the fan club!', 'Garden class of sparkle!']]]),
 ];
 
 export const templateCategories = [...new Set(templates.map(t => t.category))];
+export const subcategoriesFor = (category: string) =>
+  [...new Set(templates.filter(t => category === 'all' || t.category === category).map(t => t.subcategory))];
+export type TemplateSort = 'featured' | 'newest' | 'az';
+export function filterTemplates(category = 'all', subcategory = 'all', query = '', sort: TemplateSort = 'featured'): Template[] {
+  const q = query.trim().toLocaleLowerCase();
+  const list = templates.filter(t =>
+    (category === 'all' || t.category === category)
+    && (subcategory === 'all' || t.subcategory === subcategory)
+    && (!q || `${t.title} ${t.category} ${t.subcategory}`.toLocaleLowerCase().includes(q)));
+  if (sort === 'az') return [...list].sort((a, b) => a.title.localeCompare(b.title));
+  if (sort === 'newest') return [...list].reverse();
+  return [...list].sort((a, b) => Number(b.featured ?? false) - Number(a.featured ?? false));
+}
 export function getTemplate(id: string): Template | undefined { return templates.find(t => t.id === id); }
 
 export function castName(cast: CastSnapshot): string {
