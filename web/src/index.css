@@ -112,7 +112,16 @@
 .template-scene.compact .template-fictional{display:none}
 @media(max-width:360px){.template-grid{grid-template-columns:repeat(auto-fill,minmax(8.4rem,1fr))}.template-bubble{right:22%}}
 
-.music-picker{padding:.8rem 1rem;background:#fff8;border-radius:1rem;margin:.6rem}
-.music-picker h3{margin:.2rem 0}.music-note,.music-credit{font-size:.8rem;opacity:.75}
-.music-choice{display:inline-flex;gap:.25rem;align-items:stretch}
-.music-choice button small{display:block;font-size:.65rem;opacity:.7}
+.music-picker{padding:.8rem;background:#fff;border:1px solid #ccdccc;border-radius:1rem;margin:.8rem 0;color:#273c32}
+.music-picker h3{margin:.2rem 0}.music-note,.music-credit{font-size:.8rem;color:#637565}
+.music-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.music-none{grid-column:1/-1;border:1px solid #ccdccc;background:#f6f8ed;color:#344b3b;border-radius:.8rem;padding:.7rem;min-height:48px;font-weight:700}
+.music-none[aria-pressed=true]{background:#dbeed3;border-color:#639466}
+.music-choice{display:flex;gap:.35rem;align-items:stretch;min-width:0}
+.music-select{flex:1;min-width:0;text-align:left;border:1px solid #ccdccc;background:#f6f8ed;color:#273c32;border-radius:.8rem;padding:.6rem;min-height:56px;font-weight:800;overflow-wrap:anywhere}
+.music-select small{display:block;font-size:.65rem;font-weight:600;color:#637565;margin-top:.15rem}
+.music-choice.selected .music-select{background:#b6e39e;border:2px solid #3f7a3a;color:#183a29}
+.music-choice.selected .music-select small{color:#2c5a2e}
+.music-preview{flex:0 0 48px;border:1px solid #ccdccc;background:white;color:#344b3b;border-radius:.8rem;min-height:56px;font-size:1rem}
+.music-preview[aria-pressed=true]{background:#ffe783;border-color:#c9a227}
+@media(max-width:360px){.music-grid{grid-template-columns:1fr}}

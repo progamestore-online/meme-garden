@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import type { ReactNode } from 'react';
 import { Art } from './Art';
 import { CharacterArt } from './CharacterArt';
 import { snapshotCharacter } from './characters';
@@ -58,12 +59,13 @@ export function TemplateScene({ recipe, paused = false, compact = false }: { rec
 }
 
 type Source = 'celebrity' | 'pet' | 'own';
-export function Templates({ myCharacters, initial, onPost, onDesignNew, onClose }: {
+export function Templates({ myCharacters, initial, onPost, onDesignNew, onClose, musicPicker }: {
   myCharacters: CharacterArtifact[];
   initial?: TemplateRecipe | null;
   onPost: (recipe: TemplateRecipe) => void;
   onDesignNew: () => void;
   onClose: () => void;
+  musicPicker?: ReactNode;
 }) {
   const [category, setCategory] = useState('all');
   const [template, setTemplate] = useState<Template | null>(initial ? getTemplate(initial.templateId) ?? null : null);
@@ -89,6 +91,7 @@ export function Templates({ myCharacters, initial, onPost, onDesignNew, onClose 
       <header><button onClick={onClose} aria-label="Close templates">×</button>
         <div><small>ANIMATED SCENES • CAST YOUR FAVOURITES</small><h1>Templates</h1></div></header>
       <p>Pick a scene, substitute the cast from celebrities, pets or your own characters, choose the lines, post.</p>
+      {musicPicker}
       <div className="chips" aria-label="Template category">
         <button aria-pressed={category === 'all'} onClick={() => setCategory('all')}>All</button>
         {templateCategories.map(c => <button key={c} aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</button>)}
@@ -166,6 +169,7 @@ export function Templates({ myCharacters, initial, onPost, onDesignNew, onClose 
               onClick={() => setLines(l => ({ ...l, [step.id]: line.id }))}>{line.text}</button>)}
       </div>
     </div>)}
+    {musicPicker}
     <footer className="template-footer">
       <button onClick={() => setTemplate(null)}>Back</button>
       <button className="primary" onClick={() => onPost(recipe)}>Post template meme</button>

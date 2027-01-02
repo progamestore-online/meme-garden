@@ -70,10 +70,13 @@ function drum(kind: string, time: number) {
 }
 export function playMusic(clipId: string): boolean {
   const found = getMusicClip(clipId);
-  if (!found || typeof AudioContext === 'undefined') return false;
+  const AudioCtor = typeof AudioContext !== 'undefined' ? AudioContext
+    : (globalThis as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  if (!found || !AudioCtor) return false;
   stopMusic();
-  ctx ??= new AudioContext();
-  void ctx.resume();
+  ctx ??= new AudioCtor();
+  // iOS Safari starts the context suspended; resume inside the tap gesture.
+  if (ctx.state === 'suspended') void ctx.resume();
   currentId = found.id;
   const step = 60 / found.bpm / 2;
   const scheduleBar = (start: number) => {

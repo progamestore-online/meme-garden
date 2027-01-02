@@ -137,6 +137,36 @@ try {
     await page.getByLabel('Back to templates').tap();
     await page.getByLabel('Close templates').tap();
     await page.getByLabel('Remove your meme').tap();
+
+    // Music selection regression: every entry point must be tappable and show selection.
+    await page.getByText('Library', { exact: true }).tap();
+    const bubble = page.getByRole('button', { name: 'Select Bubble Pop as background music' });
+    await bubble.scrollIntoViewIfNeeded(); await bubble.tap();
+    assert.equal(await bubble.getAttribute('aria-pressed'), 'true', 'library music selects');
+    assert.match(await page.locator('.music-credit').innerText(), /Bubble Pop will play/);
+    await page.getByText('Create', { exact: true }).tap();
+    await page.getByRole('button', { name: 'Browse templates' }).tap();
+    assert.equal(await page.locator('.templates .music-picker').count(), 1, 'picker inside templates scroll area');
+    const rain = page.getByRole('button', { name: 'Select Garden Rain as background music' });
+    await rain.scrollIntoViewIfNeeded(); await rain.tap();
+    assert.equal(await rain.getAttribute('aria-pressed'), 'true', 'templates music selects');
+    await page.getByRole('button', { name: 'Use template' }).first().tap();
+    const rainCast = page.getByRole('button', { name: 'Select Garden Rain as background music' });
+    await rainCast.scrollIntoViewIfNeeded();
+    assert.equal(await rainCast.getAttribute('aria-pressed'), 'true', 'selection persists into casting');
+    await page.getByLabel('Back to templates').tap();
+    await page.getByLabel('Close templates').tap();
+    await page.getByText('Create', { exact: true }).tap();
+    for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Next', exact: true }).tap();
+    const sparkle = page.getByRole('button', { name: 'Select Sparkle Beat as background music' });
+    await sparkle.scrollIntoViewIfNeeded(); await sparkle.tap();
+    assert.equal(await sparkle.getAttribute('aria-pressed'), 'true', 'create music selects');
+    await page.getByRole('button', { name: 'Post to garden' }).tap();
+    assert.match(await page.locator('.post-meta').innerText(), /♪ Sparkle Beat/, 'music attaches to post');
+    await page.getByLabel('Play music').tap();
+    assert.equal(await page.getByLabel('Mute music').count(), 1, 'feed music toggle plays');
+    await page.getByLabel('Mute music').tap();
+    await page.getByLabel('Remove your meme').tap();
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     assert.deepEqual(writes, []);
     await context.close();
