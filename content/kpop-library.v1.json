@@ -3762,6 +3762,432 @@
    "artId": "bm-chiquita",
    "text": "Me and my BABYMONSTER playlist against the Monday blues.",
    "note": "Fictional fan point of view — a joke, not a fact about the artist."
+  },
+  {
+   "id": "quiz-bp-debut-date",
+   "type": "quiz",
+   "format": "fact-recall",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": "square-one",
+   "songId": null,
+   "artId": "bp-group",
+   "question": "BLACKPINK debuted with SQUARE ONE on which date?",
+   "choices": [
+    "8 August 2016",
+    "2 October 2020",
+    "16 September 2022",
+    "25 March 2024"
+   ],
+   "answerIndex": 0,
+   "explanation": "SQUARE ONE arrived on 8 August 2016.",
+   "sourceUrl": "https://www.ygfamily.com/en/artists/blackpink/discography/228",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-bp-first-full",
+   "type": "trivia",
+   "format": "fact-recall",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": "the-album",
+   "songId": "lovesick-girls",
+   "artId": "bp-group",
+   "question": "Which release was BLACKPINK’s first full album?",
+   "choices": [
+    "BORN PINK",
+    "THE ALBUM",
+    "SQUARE ONE",
+    "ME"
+   ],
+   "answerIndex": 1,
+   "explanation": "THE ALBUM (2020) was their first full album.",
+   "sourceUrl": "https://m.ygfamily.com/en/artists/blackpink/discography/249",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-bp-ice-cream",
+   "type": "quiz",
+   "format": "fact-recall",
+   "groupId": "blackpink",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "ice-cream",
+   "artId": "bp-group",
+   "question": "BLACKPINK’s Ice Cream is a collaboration with whom?",
+   "choices": [
+    "Charlie Puth",
+    "Ed Sheeran",
+    "Selena Gomez",
+    "AKMU"
+   ],
+   "answerIndex": 2,
+   "explanation": "Ice Cream features Selena Gomez.",
+   "sourceUrl": "https://ygfamily.com/en/artists/blackpink/discography/246",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-jisoo-flower",
+   "type": "trivia",
+   "format": "fact-recall",
+   "groupId": "blackpink",
+   "memberIds": [
+    "Jisoo"
+   ],
+   "releaseId": "me",
+   "songId": "flower",
+   "artId": "bp-jisoo",
+   "question": "Jisoo’s solo single album ME is led by which song?",
+   "choices": [
+    "FLOWER",
+    "SOLO",
+    "LALISA",
+    "Gone"
+   ],
+   "answerIndex": 0,
+   "explanation": "FLOWER leads Jisoo’s ME.",
+   "sourceUrl": "https://www.ygfamily.com/en/artists/jisoo/discography/492",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-jennie-solo-name",
+   "type": "quiz",
+   "format": "fact-recall",
+   "groupId": "blackpink",
+   "memberIds": [
+    "Jennie"
+   ],
+   "releaseId": null,
+   "songId": "solo",
+   "artId": "bp-jennie",
+   "question": "Jennie’s solo debut song is called what?",
+   "choices": [
+    "FLOWER",
+    "SOLO",
+    "On the Ground",
+    "SHEESH"
+   ],
+   "answerIndex": 1,
+   "explanation": "It is literally called SOLO.",
+   "sourceUrl": "https://ygex.jp/blackpink/news/detail.php?id=1067226",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-lisa-lalisa-date",
+   "type": "trivia",
+   "format": "fact-recall",
+   "groupId": "blackpink",
+   "memberIds": [
+    "Lisa"
+   ],
+   "releaseId": "lalisa",
+   "songId": "lalisa",
+   "artId": "bp-lisa",
+   "question": "Lisa’s LALISA was released in which year?",
+   "choices": [
+    "2016",
+    "2020",
+    "2021",
+    "2024"
+   ],
+   "answerIndex": 2,
+   "explanation": "LALISA was released on 10 September 2021.",
+   "sourceUrl": "https://ygex.jp/blackpink/discography/detail.php?id=1018559",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-illit-debut-song",
+   "type": "quiz",
+   "format": "fact-recall",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": "super-real-me",
+   "songId": "magnetic",
+   "artId": "illit-group",
+   "question": "ILLIT’s debut mini album SUPER REAL ME is led by which song?",
+   "choices": [
+    "Cherish (My Love)",
+    "Magnetic",
+    "Do the Dance",
+    "Touch"
+   ],
+   "answerIndex": 1,
+   "explanation": "Magnetic leads SUPER REAL ME.",
+   "sourceUrl": "https://beliftlab.com/artist/discography/ILLIT/8",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-illit-like-lead",
+   "type": "trivia",
+   "format": "fact-recall",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": "ill-like-you",
+   "songId": "cherish-my-love",
+   "artId": "illit-group",
+   "question": "ILLIT’s I’LL LIKE YOU is led by which song?",
+   "choices": [
+    "Magnetic",
+    "Lucky Girl Syndrome",
+    "Cherish (My Love)",
+    "Almond Chocolate"
+   ],
+   "answerIndex": 2,
+   "explanation": "Cherish (My Love) leads I’LL LIKE YOU.",
+   "sourceUrl": "https://beliftlab.com/artist/discography/ILLIT/11",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-illit-fandom",
+   "type": "quiz",
+   "format": "fact-recall",
+   "groupId": "illit",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "illit-group",
+   "question": "What is ILLIT’s fandom name?",
+   "choices": [
+    "MONSTIEZ",
+    "GLLIT",
+    "BLINK",
+    "ARMY"
+   ],
+   "answerIndex": 1,
+   "explanation": "ILLIT’s fandom is GLLIT.",
+   "sourceUrl": "https://weverse.io/illit/notice/40453",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-bm-debut-single",
+   "type": "trivia",
+   "format": "fact-recall",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "batter-up",
+   "artId": "bm-group",
+   "question": "BABYMONSTER’s debut digital single was called what?",
+   "choices": [
+    "SHEESH",
+    "DRIP",
+    "BATTER UP",
+    "FOREVER"
+   ],
+   "answerIndex": 2,
+   "explanation": "BATTER UP was released on 27 November 2023.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1594",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-bm-seven",
+   "type": "quiz",
+   "format": "fact-recall",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": "babymons7er",
+   "songId": "sheesh",
+   "artId": "bm-group",
+   "question": "BABYMONS7ER presented BABYMONSTER as how many members?",
+   "choices": [
+    "Four",
+    "Five",
+    "Six",
+    "Seven"
+   ],
+   "answerIndex": 3,
+   "explanation": "BABYMONS7ER presented them as seven.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1594",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-bm-drip-tracks",
+   "type": "trivia",
+   "format": "fact-recall",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": "drip",
+   "songId": null,
+   "artId": "bm-group",
+   "question": "BABYMONSTER’s first full album DRIP has how many tracks?",
+   "choices": [
+    "Seven",
+    "Eight",
+    "Nine",
+    "Twelve"
+   ],
+   "answerIndex": 2,
+   "explanation": "DRIP has nine tracks.",
+   "sourceUrl": "https://ygfamily.com/en/artists/babymonster/discography/1615",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-bm-fandom",
+   "type": "quiz",
+   "format": "fact-recall",
+   "groupId": "babymonster",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "bm-group",
+   "question": "What is BABYMONSTER’s fandom name?",
+   "choices": [
+    "GLLIT",
+    "MONSTIEZ",
+    "MIDZY",
+    "ONCE"
+   ],
+   "answerIndex": 1,
+   "explanation": "BABYMONSTER’s fandom is MONSTIEZ.",
+   "sourceUrl": "https://www.ygfamily.com/en/news/report/6352",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-bts-dynamite-first",
+   "type": "trivia",
+   "format": "fact-recall",
+   "groupId": "bts",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "dynamite",
+   "artId": "bts-group",
+   "question": "Which BTS song was their first fully English-language song?",
+   "choices": [
+    "Butter",
+    "Permission to Dance",
+    "Dynamite",
+    "Spring Day"
+   ],
+   "answerIndex": 2,
+   "explanation": "Dynamite was the first.",
+   "sourceUrl": "https://ibighit.com/legacy/bts/dynamite-en.html",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-bts-ptd-writer",
+   "type": "quiz",
+   "format": "fact-recall",
+   "groupId": "bts",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": "permission-to-dance",
+   "artId": "bts-group",
+   "question": "Who has a songwriting credit on BTS’s Permission to Dance?",
+   "choices": [
+    "Selena Gomez",
+    "Ed Sheeran",
+    "Charlie Puth",
+    "AKMU"
+   ],
+   "answerIndex": 1,
+   "explanation": "Ed Sheeran co-wrote Permission to Dance.",
+   "sourceUrl": "https://ibighit.com/legacy/bts/butter-2-en.html",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-skz-oddinary-lead",
+   "type": "trivia",
+   "format": "fact-recall",
+   "groupId": "skz",
+   "memberIds": [],
+   "releaseId": "oddinary",
+   "songId": "maniac",
+   "artId": "skz-group",
+   "question": "Stray Kids’ ODDINARY is led by which song?",
+   "choices": [
+    "S-Class",
+    "MANIAC",
+    "Chk Chk Boom",
+    "LALALALA"
+   ],
+   "answerIndex": 1,
+   "explanation": "MANIAC leads ODDINARY.",
+   "sourceUrl": "https://straykids.jype.com/discography/i8f7p3s8",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-ive-first-single",
+   "type": "quiz",
+   "format": "fact-recall",
+   "groupId": "ive",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "ive-group",
+   "question": "What was IVE’s first single, before LOVE DIVE and After LIKE?",
+   "choices": [
+    "I AM",
+    "ELEVEN",
+    "Kitsch",
+    "Baddie"
+   ],
+   "answerIndex": 1,
+   "explanation": "ELEVEN came first.",
+   "sourceUrl": "https://www.starship-ent.com/musician/ive?page=1&tab=2",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-lsf-anagram",
+   "type": "trivia",
+   "format": "fact-recall",
+   "groupId": "lsf",
+   "memberIds": [],
+   "releaseId": null,
+   "songId": null,
+   "artId": "lsf-group",
+   "question": "LE SSERAFIM’s name is an anagram of what phrase?",
+   "choices": [
+    "I’M FEARLESS",
+    "FEARLESS FIVE",
+    "LESS IS MORE",
+    "FIVE STARS"
+   ],
+   "answerIndex": 0,
+   "explanation": "LE SSERAFIM rearranges I’M FEARLESS.",
+   "sourceUrl": "https://sourcemusic.com/en/lesserafim/profile",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "quiz-aes-armageddon-titles",
+   "type": "quiz",
+   "format": "fact-recall",
+   "groupId": "aes",
+   "memberIds": [],
+   "releaseId": "armageddon",
+   "songId": null,
+   "artId": "aes-group",
+   "question": "aespa’s Armageddon album has how many title tracks?",
+   "choices": [
+    "One",
+    "Two",
+    "Three",
+    "Four"
+   ],
+   "answerIndex": 1,
+   "explanation": "Supernova and Armageddon are both title tracks.",
+   "sourceUrl": "https://global.shop.smtown.com/products/the-1st-album-armageddon-lp-ver",
+   "reviewedAt": "2027-01-02"
+  },
+  {
+   "id": "trivia-kse-chaos-song",
+   "type": "trivia",
+   "format": "fact-recall",
+   "groupId": "kse",
+   "memberIds": [],
+   "releaseId": "beautiful-chaos",
+   "songId": null,
+   "artId": "kse-group",
+   "question": "Which of these is on KATSEYE’s BEAUTIFUL CHAOS EP?",
+   "choices": [
+    "Touch",
+    "Gnarly",
+    "Magnetic",
+    "SHEESH"
+   ],
+   "answerIndex": 1,
+   "explanation": "Gnarly is on BEAUTIFUL CHAOS.",
+   "sourceUrl": "https://shop.katseye.world/collections/music/products/beautiful-chaos-digital-ep",
+   "reviewedAt": "2027-01-02"
   }
  ]
 }

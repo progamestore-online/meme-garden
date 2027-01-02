@@ -51,7 +51,7 @@ describe('K-pop pack', () => {
     const id = addPost({version:'1',topicId:'pets',patternId:'pet-pattern-1',choices:{animal:'cat',mood:'napping'},artId:'cat'});
     toggleLike(id); addReply(id,'haha');
     expect(getPosts().find(p => p.postId === id)).toMatchObject({liked:true,replies:[{text:'That made me smile!'}]});
-    expect(getPosts().filter(p => p.topicId === 'kpop')).toHaveLength(28);
+    expect(getPosts().filter(p => p.topicId === 'kpop')).toHaveLength(29);
     expect(resolvePattern('1','food','food-pattern-1',{food:'pizza',meal:'lunch'})).toBeTruthy();
     expect(resolvePattern('1','school','school-pattern-1',{tool:'book',verdict:'iconic'})).toBeTruthy();
   });

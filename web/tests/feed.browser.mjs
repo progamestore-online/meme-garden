@@ -339,8 +339,8 @@ try {
     await page.getByLabel('Sort templates').selectOption('az');
     assert.match(await page.locator('.template-card h2').first().innerText(), /Album Unboxing/, 'A-Z sort');
     await page.getByLabel('Sort templates').selectOption('featured');
-    await page.getByRole('button', { name: /^Conversations \(5\)$/ }).tap();
-    assert.equal(await page.locator('.template-card').count(), 5, 'category filter');
+    await page.getByRole('button', { name: /^Conversations \(7\)$/ }).tap();
+    assert.equal(await page.locator('.template-card').count(), 7, 'category filter');
     await page.getByRole('button', { name: /Template type filter/ }).tap();
     await page.getByRole('button', { name: 'Group chat', exact: true }).tap();
     assert.equal(await page.locator('.template-card').count(), 1, 'subcategory filter');
